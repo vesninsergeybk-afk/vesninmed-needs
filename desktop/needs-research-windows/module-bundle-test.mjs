@@ -1,0 +1,24 @@
+import assert from 'node:assert/strict';
+import {runInNewContext,Script} from 'node:vm';
+import {assembleRestrictedBundle} from './module-bundle.mjs';
+let checks=0;
+const build=(sources,api=[['main',null]])=>assembleRestrictedBundle(new Map(Object.entries(sources)),api);
+const run=(sources,api)=>runInNewContext(build(sources,api)+'\nNeedsResearch;');
+const check=(condition)=>{assert(condition);checks++;};
+const reject=(fn,re)=>{assert.throws(fn,re);checks++;};
+const main='import {value as v} from "./dep.mjs";\nexport function calculate(){return v+1;}\nexport function literal(){return "export function preserved";}\nexport function receiver(){return (function(){return this;})();}\n';
+const dep='const n=4;\nexport {n as value};\n';
+const result=run({main,dep});check(result.calculate()===5);check(result.literal()==='export function preserved');check(result.receiver()===undefined);check(Object.isFrozen(result));check(build({main,dep})===build({main,dep}));
+reject(()=>build({main}),/Module not in build inputs/);
+reject(()=>build({main,dep:'export function other(){}\n'}),/Missing export/);
+reject(()=>build({main:'import {other} from "./dep.mjs";\nexport function calculate(){}\n',dep:'import {calculate} from "./main.mjs";\nexport function other(){}\n'}),/Cyclic/);
+reject(()=>build({main:'export function a(){}\nexport {a};\n'}),/Duplicate export/);
+reject(()=>build({main:'export function a(){}\n',dep:'export function a(){}\n'},[['main',null],['dep',null]]),/Duplicate public export/);
+reject(()=>build({main:'export function a(){}\n'},[['main',['missing']]]),/Unknown public export/);
+for(const raw of ['export default 1;','export const a=1;','import * as d from "./dep.mjs";\nexport function a(){}','const a=1;\n  export {a};','let a=1;\nexport {a};'])reject(()=>build({main:raw}),/Unsupported|local const/);
+for(const raw of ['const text=`\nexport function fake(){}\n`;\nexport function a(){}','/*\nexport function fake(){}\n*/\nexport function a(){}','const text="a\\\nexport function fake(){}";\nexport function a(){}'])reject(()=>build({main:raw}),/Unsupported multiline/);
+for(const raw of ['export function a(){return import("x");}','export function a(){return import.meta.url;}'])reject(()=>build({main:raw}),/Dynamic import/);
+reject(()=>new Script(build({main:'export function a( {}'})),/Unexpected/);
+// Synthetic extension: consumers can precede a newly introduced dependency.
+const extension=run({main:'import {measurement} from "./new-measurement.mjs";\nexport function value(){return measurement();}\n','new-measurement':'export function measurement(){return 42;}\n'});check(extension.value()===42);
+console.log('PASS: '+checks+' restricted bundle checks');

@@ -1,0 +1,4 @@
+import fs from 'node:fs';
+import {reviewClinicalCase} from './clinical-case.mjs';
+function run(data){const failures=[];for(const c of data.cases){const x=reviewClinicalCase({renal:{...data.base.renal,...c.renal},nutrition:{...data.base.nutrition,...c.nutrition},review:{...data.base.review,...c.review}});if(x.nutrients.protein.status!==c.expect||c.urgent&&x.nutrients.potassium.status!=="urgent"||c.noEgfr&&x.egfr!==null||Object.hasOwn(c,"category")&&x.category!==c.category||c.noPerKg&&Object.keys(x.perKg).length!==0||c.sodium&&x.nutrients.sodium.status!==c.sodium)failures.push({label:c.label,actual:x.nutrients.protein.status,errors:x.errors,risk:x.nutritionAssessment.risk});}return {cases:data.cases.length,failures}}
+const result=run(JSON.parse(fs.readFileSync(new URL('./clinical-case-cases.json',import.meta.url),'utf8')));console.log(JSON.stringify(result,null,2));if(result.failures.length)process.exitCode=1;

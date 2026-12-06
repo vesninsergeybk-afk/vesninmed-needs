@@ -1,0 +1,33 @@
+{
+  "invalidVersions": [
+    "../bad",
+    "0.8.7\n",
+    "0.08.7",
+    "0.8.7.1",
+    "0.8.7-beta",
+    "10000.0.0",
+    " 0.8.7"
+  ],
+  "invalidHashes": [
+    "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+    "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n",
+    "gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg"
+  ],
+  "invalidNotes": [
+    null,
+    7
+  ],
+  "invalidZipPaths": [
+    "../escape.txt",
+    "C:/escape.txt",
+    "nested/CON.txt",
+    "nested/file.",
+    "nested\\file",
+    "vesninmed-needs-research.exe",
+    "VesninMed-Needs-Research.exe/child.txt",
+    "nested/",
+    "nested//file",
+    "nested/LPT1.txt"
+  ]
+}

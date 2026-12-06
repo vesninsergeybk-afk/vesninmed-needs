@@ -1,0 +1,677 @@
+{
+  "date": "2026-12-05",
+  "purpose": "Synthetic acceptance cases fixed before implementation; expected values independently calculated from source coefficients; not patient treatment.",
+  "sources": {
+    "ru": "https://bazanpa.ru/minzdrav-rossii-klinicheskie-rekomendatsii-ot01012024-h6561830/",
+    "niddk": "https://www.niddk.nih.gov/research-funding/research-programs/kidney-clinical-research-epidemiology/laboratory/glomerular-filtration-rate-equations/adults",
+    "kdoqi": "https://pubmed.ncbi.nlm.nih.gov/32829751/",
+    "nice": "https://www.ncbi.nlm.nih.gov/sites/books/NBK553310/?report=classic"
+  },
+  "base": {
+    "age": 65,
+    "sex": "male",
+    "pregnancy": "no",
+    "lactation": "no",
+    "ckd": "confirmed",
+    "modality": "none",
+    "stage": "G5",
+    "stable": "yes",
+    "aki": "no",
+    "pew": "no",
+    "catabolic": "no",
+    "frailty": "no",
+    "sarcopenia": "no",
+    "otherConflict": "no",
+    "edema": "no",
+    "diabetes": "no",
+    "weight": 70,
+    "height": 175,
+    "referenceMass": 70,
+    "weightBasis": "actual",
+    "lossPct": 0,
+    "lowIntakeDays": 0,
+    "expectedLowIntake": "no",
+    "lowElectrolytes": "no",
+    "refeedingHistory": "no",
+    "kidneyEstimateReliable": "yes",
+    "creatinine": 530.4,
+    "creatinineUnit": "umol/L",
+    "egfrMethod": "2021-cr",
+    "potassium": 4.5,
+    "potassiumUnit": "mmol/L",
+    "ecgChanges": "no",
+    "saltWasting": "no",
+    "labsCurrent": "yes"
+  },
+  "cases": [
+    {
+      "id": "CKD5-pre-dialysis",
+      "patch": {},
+      "expect": {
+        "category": "G5",
+        "egfr": 9.728197116665159,
+        "risk": "not_high",
+        "protein": {
+          "status": "candidate",
+          "max": 56,
+          "maxExclusive": true
+        },
+        "energy": {
+          "status": "candidate",
+          "min": 2100,
+          "max": 2450
+        },
+        "water": {
+          "status": "review"
+        }
+      }
+    },
+    {
+      "id": "G5D-hemodialysis",
+      "patch": {
+        "modality": "hd",
+        "stage": "G5D",
+        "weightBasis": "dry"
+      },
+      "expect": {
+        "egfr": null,
+        "protein": {
+          "status": "candidate",
+          "min": 70,
+          "max": 84
+        },
+        "energy": {
+          "status": "candidate",
+          "min": 1750,
+          "max": 2450
+        }
+      }
+    },
+    {
+      "id": "G5D-peritoneal",
+      "patch": {
+        "modality": "pd",
+        "stage": "G5D",
+        "weightBasis": "dry"
+      },
+      "expect": {
+        "egfr": null,
+        "protein": {
+          "status": "candidate",
+          "min": 70,
+          "max": 84
+        },
+        "energy": {
+          "status": "candidate",
+          "min": 1750,
+          "max": 2450
+        }
+      }
+    },
+    {
+      "id": "G5D-no-dry-weight",
+      "patch": {
+        "modality": "hd",
+        "stage": "G5D",
+        "referenceMass": null,
+        "weightBasis": null
+      },
+      "expect": {
+        "protein": {
+          "status": "missing"
+        },
+        "energy": {
+          "status": "missing"
+        }
+      }
+    },
+    {
+      "id": "G5-unknown-dialysis",
+      "patch": {
+        "modality": null
+      },
+      "expect": {
+        "protein": {
+          "status": "missing"
+        },
+        "energy": {
+          "status": "missing"
+        }
+      }
+    },
+    {
+      "id": "G5-sarcopenia",
+      "patch": {
+        "sarcopenia": "yes"
+      },
+      "expect": {
+        "protein": {
+          "status": "conflict"
+        },
+        "energy": {
+          "status": "conflict"
+        }
+      }
+    },
+    {
+      "id": "G5-PEW",
+      "patch": {
+        "pew": "yes"
+      },
+      "expect": {
+        "protein": {
+          "status": "conflict"
+        },
+        "energy": {
+          "status": "conflict"
+        }
+      }
+    },
+    {
+      "id": "G5-uncertain-PEW",
+      "patch": {
+        "pew": null
+      },
+      "expect": {
+        "protein": {
+          "status": "missing"
+        },
+        "energy": {
+          "status": "missing"
+        }
+      }
+    },
+    {
+      "id": "G5-acute",
+      "patch": {
+        "aki": "yes"
+      },
+      "expect": {
+        "egfr": null,
+        "protein": {
+          "status": "blocked"
+        },
+        "energy": {
+          "status": "blocked"
+        }
+      }
+    },
+    {
+      "id": "G5-pregnancy",
+      "patch": {
+        "sex": "female",
+        "pregnancy": "yes"
+      },
+      "expect": {
+        "egfr": null,
+        "protein": {
+          "status": "blocked"
+        },
+        "energy": {
+          "status": "blocked"
+        }
+      }
+    },
+    {
+      "id": "G5-unstable",
+      "patch": {
+        "stable": "no"
+      },
+      "expect": {
+        "protein": {
+          "status": "blocked"
+        },
+        "energy": {
+          "status": "blocked"
+        }
+      }
+    },
+    {
+      "id": "G5-unknown-stability",
+      "patch": {
+        "stable": null
+      },
+      "expect": {
+        "protein": {
+          "status": "missing"
+        },
+        "energy": {
+          "status": "missing"
+        }
+      }
+    },
+    {
+      "id": "G5-stage-mismatch",
+      "patch": {
+        "creatinine": 176.8
+      },
+      "expect": {
+        "category": "G3b",
+        "protein": {
+          "status": "conflict"
+        },
+        "energy": {
+          "status": "conflict"
+        }
+      }
+    },
+    {
+      "id": "G5-no-creatinine-stage-confirmed",
+      "patch": {
+        "creatinine": null,
+        "creatinineUnit": null,
+        "egfrMethod": null
+      },
+      "expect": {
+        "egfr": null,
+        "protein": {
+          "status": "candidate",
+          "max": 56
+        },
+        "energy": {
+          "status": "candidate",
+          "min": 2100,
+          "max": 2450
+        }
+      }
+    },
+    {
+      "id": "not-confirmed",
+      "patch": {
+        "ckd": "suspected"
+      },
+      "expect": {
+        "category": "G5",
+        "protein": {
+          "status": "missing"
+        },
+        "energy": {
+          "status": "missing"
+        }
+      }
+    },
+    {
+      "id": "G5-refeeding",
+      "patch": {
+        "lossPct": 20,
+        "lowIntakeDays": 12,
+        "lowElectrolytes": "yes"
+      },
+      "expect": {
+        "risk": "high",
+        "protein": {
+          "status": "blocked"
+        },
+        "energy": {
+          "status": "blocked"
+        }
+      }
+    },
+    {
+      "id": "G5-low-intake-six",
+      "patch": {
+        "lowIntakeDays": 6
+      },
+      "expect": {
+        "risk": "not_high",
+        "protein": {
+          "status": "blocked"
+        },
+        "energy": {
+          "status": "blocked"
+        }
+      }
+    },
+    {
+      "id": "G5-risk-incomplete",
+      "patch": {
+        "lowElectrolytes": null
+      },
+      "expect": {
+        "risk": "uncertain",
+        "protein": {
+          "status": "missing"
+        },
+        "energy": {
+          "status": "missing"
+        }
+      }
+    },
+    {
+      "id": "G5-hyperK",
+      "patch": {
+        "potassium": 6.1
+      },
+      "expect": {
+        "protein": {
+          "status": "blocked"
+        },
+        "energy": {
+          "status": "blocked"
+        },
+        "potassium": {
+          "status": "urgent"
+        }
+      }
+    },
+    {
+      "id": "G5-ECG",
+      "patch": {
+        "potassium": 5.7,
+        "ecgChanges": "yes"
+      },
+      "expect": {
+        "potassium": {
+          "status": "urgent"
+        },
+        "protein": {
+          "status": "blocked"
+        }
+      }
+    },
+    {
+      "id": "G5-K-5.3",
+      "patch": {
+        "potassium": 5.3
+      },
+      "expect": {
+        "potassium": {
+          "status": "candidate",
+          "min": 2,
+          "max": 3
+        }
+      }
+    },
+    {
+      "id": "G5-no-K",
+      "patch": {
+        "potassium": null,
+        "potassiumUnit": null
+      },
+      "expect": {
+        "potassium": {
+          "status": "missing"
+        },
+        "protein": {
+          "status": "candidate",
+          "max": 56
+        }
+      }
+    },
+    {
+      "id": "G5-K-low",
+      "patch": {
+        "potassium": 3.2
+      },
+      "expect": {
+        "potassium": {
+          "status": "review"
+        }
+      }
+    },
+    {
+      "id": "G5-edema-current-weight",
+      "patch": {
+        "edema": "yes",
+        "weight": 85
+      },
+      "expect": {
+        "protein": {
+          "status": "blocked"
+        },
+        "energy": {
+          "status": "blocked"
+        }
+      }
+    },
+    {
+      "id": "G5-other-comorbidity",
+      "patch": {
+        "otherConflict": "yes"
+      },
+      "expect": {
+        "protein": {
+          "status": "conflict"
+        }
+      }
+    },
+    {
+      "id": "G5-diabetes",
+      "patch": {
+        "diabetes": "yes"
+      },
+      "expect": {
+        "protein": {
+          "status": "candidate",
+          "max": 56
+        }
+      }
+    },
+    {
+      "id": "G5-no-renal-marker",
+      "patch": {
+        "kidneyEstimateReliable": "no"
+      },
+      "expect": {
+        "egfr": null,
+        "protein": {
+          "status": "candidate",
+          "max": 56
+        }
+      }
+    },
+    {
+      "id": "G5-salt-wasting",
+      "patch": {
+        "saltWasting": "yes"
+      },
+      "expect": {
+        "sodium": {
+          "status": "review"
+        }
+      }
+    },
+    {
+      "id": "G3a-stable",
+      "patch": {
+        "age": 70,
+        "creatinine": null,
+        "creatinineUnit": null,
+        "egfrMethod": null,
+        "stage": "G3a",
+        "reportedEgfr": 50
+      },
+      "expect": {
+        "protein": {
+          "status": "review"
+        },
+        "energy": {
+          "status": "review"
+        }
+      }
+    },
+    {
+      "id": "G1-confirmed",
+      "patch": {
+        "creatinine": null,
+        "creatinineUnit": null,
+        "egfrMethod": null,
+        "stage": "G1",
+        "reportedEgfr": 95
+      },
+      "expect": {
+        "protein": {
+          "status": "review"
+        }
+      }
+    },
+    {
+      "id": "G5-no-stage",
+      "patch": {
+        "stage": null
+      },
+      "expect": {
+        "category": "G5",
+        "protein": {
+          "status": "missing"
+        }
+      }
+    },
+    {
+      "id": "G5-ACR",
+      "patch": {
+        "acr": 2500,
+        "acrUnit": "mg/g"
+      },
+      "expect": {
+        "acrCategory": "A4"
+      }
+    },
+    {
+      "id": "G5-ACR-300",
+      "patch": {
+        "acr": 300,
+        "acrUnit": "mg/g"
+      },
+      "expect": {
+        "acrCategory": "A2"
+      }
+    },
+    {
+      "id": "G5-ACR-30",
+      "patch": {
+        "acr": 30,
+        "acrUnit": "mg/g"
+      },
+      "expect": {
+        "acrCategory": "A2"
+      }
+    },
+    {
+      "id": "G5-albumin-only",
+      "patch": {
+        "serumAlbumin": 26,
+        "serumAlbuminUnit": "g/L"
+      },
+      "expect": {
+        "acrCategory": null,
+        "protein": {
+          "status": "review"
+        }
+      }
+    },
+    {
+      "id": "G5-PD-contradiction",
+      "patch": {
+        "modality": "pd",
+        "stage": "G4"
+      },
+      "expect": {
+        "protein": {
+          "status": "conflict"
+        }
+      }
+    },
+    {
+      "id": "G5-labs-old",
+      "patch": {
+        "labsCurrent": "no"
+      },
+      "expect": {
+        "egfr": null,
+        "potassium": {
+          "status": "missing"
+        },
+        "protein": {
+          "status": "missing"
+        }
+      }
+    },
+    {
+      "id": "G5-child",
+      "patch": {
+        "age": 12
+      },
+      "expect": {
+        "egfr": null,
+        "protein": {
+          "status": "blocked"
+        }
+      }
+    },
+    {
+      "id": "G5-high-BMI",
+      "patch": {
+        "weight": 130,
+        "referenceMass": 130
+      },
+      "expect": {
+        "protein": {
+          "status": "review"
+        },
+        "energy": {
+          "status": "review"
+        }
+      }
+    },
+    {
+      "id": "G5-lactation",
+      "patch": {
+        "sex": "female",
+        "lactation": "yes"
+      },
+      "expect": {
+        "protein": {
+          "status": "blocked"
+        },
+        "energy": {
+          "status": "blocked"
+        }
+      }
+    }
+  ],
+  "equations": [
+    {
+      "age": 65,
+      "sex": "male",
+      "creatinine": 530.4,
+      "unit": "umol/L",
+      "expect": 9.728197116665159
+    },
+    {
+      "age": 50,
+      "sex": "female",
+      "creatinine": 1,
+      "unit": "mg/dL",
+      "expect": 68.63349665880087
+    },
+    {
+      "age": 70,
+      "sex": "male",
+      "creatinine": 176.8,
+      "unit": "umol/L",
+      "expect": 35.24299672901596
+    },
+    {
+      "age": 60,
+      "sex": "male",
+      "creatinine": 79.56,
+      "unit": "umol/L",
+      "expect": 97.77501448289098
+    },
+    {
+      "age": 60,
+      "sex": "female",
+      "creatinine": 61.88,
+      "unit": "umol/L",
+      "expect": 98.94831465668567
+    },
+    {
+      "age": 75,
+      "sex": "female",
+      "creatinine": 176.8,
+      "unit": "umol/L",
+      "expect": 25.57260325366092
+    }
+  ]
+}

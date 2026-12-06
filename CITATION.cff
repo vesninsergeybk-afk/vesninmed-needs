@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this research software, please cite it."
+title: "VesninMed Needs"
+type: software
+authors:
+  - family-names: Vesnin
+    given-names: Sergey
+version: 0.8.7
+url: "https://vesninmed.ru/tools/needs/runtime/0.8.7/"

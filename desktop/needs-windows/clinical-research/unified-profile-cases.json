@@ -1,0 +1,6849 @@
+{
+  "base": {
+    "schema": "needs-profile-0.1",
+    "asOf": "2026-12-05",
+    "demographics": {
+      "age": 70,
+      "sex": "male",
+      "pregnancy": "no",
+      "lactation": "no"
+    },
+    "context": {
+      "ckd": "confirmed",
+      "stage": "G5",
+      "modality": "none",
+      "stable": "yes",
+      "aki": "no",
+      "pew": "no",
+      "catabolic": "no",
+      "frailty": "no",
+      "sarcopeniaDiagnosed": "no",
+      "otherConflict": "no",
+      "edema": "no",
+      "diabetes": "no",
+      "saltWasting": "no",
+      "ecgChanges": "no",
+      "hydrationStable": "yes",
+      "contextReviewed": "yes",
+      "labsReviewed": "yes",
+      "reportedEgfrApplicable": "yes",
+      "creatinineApplicable": "yes",
+      "cystatinApplicable": "yes",
+      "creatinineStandardized": "yes",
+      "cystatinStandardized": "yes",
+      "combinedApplicable": "yes",
+      "egfrMethod": "2021-cr",
+      "renalSource": "RU-469_3-2024",
+      "electrolyteSource": "RU-469_3-2024",
+      "sourcesReviewed": "yes",
+      "massBasis": "actual",
+      "massConfirmed": "yes",
+      "bmiReliable": "yes",
+      "bmiReference": "non-asian"
+    },
+    "observations": {
+      "height": {
+        "value": 175,
+        "unit": "cm",
+        "date": "2026-12-05",
+        "usable": "yes"
+      },
+      "actualMass": {
+        "value": 70,
+        "unit": "kg",
+        "date": "2026-12-05",
+        "usable": "yes"
+      },
+      "creatinine": {
+        "value": 530.4,
+        "unit": "umol/L",
+        "date": "2026-12-05",
+        "usable": "yes"
+      },
+      "potassium": {
+        "value": 4.5,
+        "unit": "mmol/L",
+        "date": "2026-12-05",
+        "usable": "yes",
+        "lowerRef": 3.5
+      },
+      "phosphate": {
+        "value": 1.2,
+        "unit": "mmol/L",
+        "date": "2026-12-05",
+        "usable": "yes",
+        "lowerRef": 0.8
+      },
+      "magnesium": {
+        "value": 0.9,
+        "unit": "mmol/L",
+        "date": "2026-12-05",
+        "usable": "yes",
+        "lowerRef": 0.7
+      },
+      "asm": {
+        "value": 24,
+        "unit": "kg",
+        "date": "2026-12-05",
+        "usable": "yes",
+        "method": "DXA",
+        "metric": "ASMI"
+      },
+      "grip": {
+        "value": 30,
+        "unit": "kg",
+        "date": "2026-12-05",
+        "usable": "yes"
+      },
+      "chair5": {
+        "value": 12,
+        "unit": "s",
+        "date": "2026-12-05",
+        "usable": "yes"
+      },
+      "gait": {
+        "value": 1,
+        "unit": "m/s",
+        "date": "2026-12-05",
+        "usable": "yes"
+      },
+      "sppb": {
+        "value": 10,
+        "unit": "points",
+        "date": "2026-12-05",
+        "usable": "yes"
+      }
+    },
+    "nutrition": {
+      "screening": "negative",
+      "screeningTool": "MUST",
+      "ruleSet": "GLIM-2025",
+      "historyReviewed": "yes",
+      "lossWithin6mPct": 0,
+      "lossBeyond6mPct": 0,
+      "loss3to6mPct": 0,
+      "historyEnd": "2026-12-05",
+      "historyBasis": "Clinician-reviewed comparable serial weights; no unintentional loss",
+      "lowIntakeDays": 0,
+      "negligibleDays": 0,
+      "expectedLowIntake": "no",
+      "refeedingHistory": "no",
+      "poorAbsorptionOrCatabolism": "no",
+      "halfIntakeDays": 0,
+      "lessThanHalfIntakeDays": 0,
+      "reducedIntakeDays": 0,
+      "assimilationImpaired": "no",
+      "inflammationCriterion": "no",
+      "inflammationBasis": "Clinical review"
+    },
+    "function": {
+      "referenceApplicable": "yes",
+      "chairCompletion": "completed",
+      "symptoms": "no",
+      "riskCondition": "yes",
+      "glimMassReferenceApplicable": "yes",
+      "glimMassBasis": "Reviewed DXA ASMI; GLIM threshold applicable"
+    }
+  },
+  "cases": [
+    [
+      "stable G5",
+      {},
+      {
+        "protein": "candidate",
+        "energy": "candidate",
+        "sodium": "candidate",
+        "category": "G5",
+        "glim": "screening_negative",
+        "sarc": "low_strength_not_demonstrated",
+        "risk": "not_met",
+        "proteinMax": 56
+      }
+    ],
+    [
+      "positive GLIM normal BMI",
+      {
+        "nutrition": {
+          "screening": "positive",
+          "lossWithin6mPct": 6,
+          "loss3to6mPct": 6,
+          "inflammationCriterion": "yes"
+        }
+      },
+      {
+        "protein": "conflict",
+        "energy": "review",
+        "glim": "criteria_met",
+        "risk": "not_met",
+        "sodium": "candidate"
+      }
+    ],
+    [
+      "negative screen does not erase criteria",
+      {
+        "nutrition": {
+          "lossWithin6mPct": 6,
+          "loss3to6mPct": 6,
+          "inflammationCriterion": "yes"
+        }
+      },
+      {
+        "protein": "conflict",
+        "glim": "screening_conflict"
+      }
+    ],
+    [
+      "confirmed sarcopenia",
+      {
+        "observations": {
+          "grip": {
+            "value": 20,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes"
+          },
+          "asm": {
+            "value": 18,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "method": "DXA",
+            "metric": "ASMI"
+          }
+        }
+      },
+      {
+        "protein": "conflict",
+        "energy": "review",
+        "sarc": "confirmed_criteria_met",
+        "egfr": null,
+        "sodium": "candidate"
+      }
+    ],
+    [
+      "low grip normal mass",
+      {
+        "observations": {
+          "grip": {
+            "value": 20,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes"
+          }
+        }
+      },
+      {
+        "protein": "review",
+        "sarc": "probable_not_confirmed",
+        "egfr": null
+      }
+    ],
+    [
+      "BIA during edema",
+      {
+        "context": {
+          "edema": "yes",
+          "hydrationStable": "no",
+          "massBasis": "dry"
+        },
+        "observations": {
+          "dryMass": {
+            "value": 68,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes"
+          },
+          "asm": {
+            "value": 18,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "method": "BIA",
+            "metric": "ASMI"
+          }
+        }
+      },
+      {
+        "protein": "review",
+        "sarc": "low_strength_not_demonstrated",
+        "muscle": "unknown"
+      }
+    ],
+    [
+      "no dated phosphate",
+      {
+        "observations": {
+          "phosphate": {
+            "value": 1.2,
+            "unit": "mmol/L",
+            "date": null,
+            "usable": "yes"
+          }
+        }
+      },
+      {
+        "protein": "blocked",
+        "risk": "incomplete"
+      }
+    ],
+    [
+      "actual mass invalid during edema",
+      {
+        "context": {
+          "edema": "yes"
+        }
+      },
+      {
+        "protein": "blocked"
+      }
+    ],
+    [
+      "critical K survives malformed nutrition",
+      {
+        "observations": {
+          "potassium": {
+            "value": 6.1,
+            "unit": "mmol/L",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "lowerRef": 3.5
+          }
+        },
+        "nutrition": {
+          "loss3to6mPct": 101
+        }
+      },
+      {
+        "protein": "blocked",
+        "potassium": "urgent"
+      }
+    ],
+    [
+      "old critical K still triggers verification",
+      {
+        "observations": {
+          "potassium": {
+            "value": 6.1,
+            "unit": "mmol/L",
+            "date": "2026-10-01",
+            "usable": "no",
+            "lowerRef": 3.5
+          }
+        }
+      },
+      {
+        "protein": "blocked",
+        "potassium": "review_urgent_observation"
+      }
+    ],
+    [
+      "refeeding 12 days",
+      {
+        "nutrition": {
+          "lowIntakeDays": 12,
+          "negligibleDays": 12,
+          "halfIntakeDays": 12,
+          "lessThanHalfIntakeDays": 12,
+          "reducedIntakeDays": 12
+        }
+      },
+      {
+        "protein": "blocked",
+        "energy": "blocked",
+        "risk": "high"
+      }
+    ],
+    [
+      "refeeding 6 days",
+      {
+        "nutrition": {
+          "lowIntakeDays": 6,
+          "negligibleDays": 6,
+          "halfIntakeDays": 6,
+          "lessThanHalfIntakeDays": 6,
+          "reducedIntakeDays": 6
+        }
+      },
+      {
+        "protein": "blocked",
+        "risk": "not_met"
+      }
+    ],
+    [
+      "HD dry mass",
+      {
+        "context": {
+          "stage": "G5D",
+          "modality": "hd",
+          "massBasis": "dry",
+          "renalSource": "KDOQI-2020",
+          "egfrMethod": "none"
+        },
+        "observations": {
+          "dryMass": {
+            "value": 65,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes"
+          }
+        }
+      },
+      {
+        "protein": "candidate",
+        "proteinMin": 65,
+        "proteinMax": 78,
+        "egfr": null
+      }
+    ],
+    [
+      "PD total energy distinct",
+      {
+        "context": {
+          "stage": "G5D",
+          "modality": "pd",
+          "massBasis": "dry",
+          "renalSource": "KDOQI-2020",
+          "egfrMethod": "none"
+        },
+        "observations": {
+          "dryMass": {
+            "value": 65,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes"
+          }
+        }
+      },
+      {
+        "protein": "candidate",
+        "energy": "candidate",
+        "pdFood": "review"
+      }
+    ],
+    [
+      "incompatible source",
+      {
+        "context": {
+          "renalSource": "KDOQI-2020"
+        }
+      },
+      {
+        "protein": "review",
+        "energy": "review"
+      }
+    ],
+    [
+      "unconfirmed creatinine with reported eGFR",
+      {
+        "context": {
+          "creatinineStandardized": "unknown"
+        },
+        "observations": {
+          "reportedEgfr": {
+            "value": 10,
+            "unit": "mL/min/1.73m2",
+            "date": "2026-12-05",
+            "usable": "yes"
+          }
+        }
+      },
+      {
+        "protein": "candidate",
+        "egfr": null,
+        "category": "G5"
+      }
+    ],
+    [
+      "reported stage conflict",
+      {
+        "observations": {
+          "reportedEgfr": {
+            "value": 65,
+            "unit": "mL/min/1.73m2",
+            "date": "2026-12-05",
+            "usable": "yes"
+          }
+        }
+      },
+      {
+        "protein": "conflict"
+      }
+    ],
+    [
+      "missing creatinine reliability",
+      {
+        "context": {
+          "creatinineApplicable": "unknown"
+        }
+      },
+      {
+        "protein": "review",
+        "egfr": null
+      }
+    ],
+    [
+      "height duplicated",
+      {
+        "function": {
+          "heightCm": 180
+        }
+      },
+      {
+        "protein": "blocked"
+      }
+    ],
+    [
+      "future lab",
+      {
+        "observations": {
+          "creatinine": {
+            "value": 530.4,
+            "unit": "umol/L",
+            "date": "2026-12-06",
+            "usable": "yes"
+          }
+        }
+      },
+      {
+        "protein": "blocked",
+        "egfr": null
+      }
+    ],
+    [
+      "negative screening incomplete GLIM",
+      {
+        "nutrition": {
+          "lossBeyond6mPct": null
+        }
+      },
+      {
+        "protein": "review"
+      }
+    ],
+    [
+      "low mass independent of strength",
+      {
+        "observations": {
+          "asm": {
+            "value": 18,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "method": "DXA",
+            "metric": "ASMI"
+          }
+        }
+      },
+      {
+        "protein": "review",
+        "sarc": "low_mass_strength_not_demonstrated",
+        "muscle": "present"
+      }
+    ],
+    [
+      "unconfirmed mass",
+      {
+        "context": {
+          "massConfirmed": "unknown"
+        }
+      },
+      {
+        "protein": "missing",
+        "sodium": "candidate"
+      }
+    ],
+    [
+      "unconfirmed source",
+      {
+        "context": {
+          "sourcesReviewed": "no"
+        }
+      },
+      {
+        "protein": "blocked"
+      }
+    ],
+    [
+      "no electrolyte source",
+      {
+        "context": {
+          "electrolyteSource": "unknown"
+        }
+      },
+      {
+        "protein": "candidate",
+        "sodium": "review"
+      }
+    ],
+    [
+      "no history date",
+      {
+        "nutrition": {
+          "historyEnd": null
+        }
+      },
+      {
+        "protein": "blocked",
+        "risk": "incomplete"
+      }
+    ],
+    [
+      "inconsistent intake",
+      {
+        "nutrition": {
+          "lowIntakeDays": 0,
+          "negligibleDays": 6
+        }
+      },
+      {
+        "protein": "blocked"
+      }
+    ],
+    [
+      "combined requires specific review",
+      {
+        "context": {
+          "egfrMethod": "2021-cr-cys",
+          "combinedApplicable": "unknown"
+        },
+        "observations": {
+          "grip": {
+            "value": 20,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes"
+          },
+          "asm": {
+            "value": 18,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "method": "DXA",
+            "metric": "ASMI"
+          },
+          "cystatin": {
+            "value": 4,
+            "unit": "mg/L",
+            "date": "2026-12-05",
+            "usable": "yes"
+          }
+        }
+      },
+      {
+        "protein": "conflict",
+        "egfr": null
+      }
+    ],
+    [
+      "combined accepted with low muscle",
+      {
+        "context": {
+          "egfrMethod": "2021-cr-cys",
+          "combinedApplicable": "yes"
+        },
+        "observations": {
+          "grip": {
+            "value": 20,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes"
+          },
+          "asm": {
+            "value": 18,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "method": "DXA",
+            "metric": "ASMI"
+          },
+          "cystatin": {
+            "value": 4,
+            "unit": "mg/L",
+            "date": "2026-12-05",
+            "usable": "yes"
+          }
+        }
+      },
+      {
+        "protein": "conflict",
+        "category": "G5"
+      }
+    ],
+    [
+      "age under 18",
+      {
+        "demographics": {
+          "age": 16
+        }
+      },
+      {
+        "protein": "blocked",
+        "egfr": null
+      }
+    ],
+    [
+      "BMI reference unknown",
+      {
+        "context": {
+          "bmiReference": "unknown"
+        }
+      },
+      {
+        "protein": "review"
+      }
+    ],
+    [
+      "unknown field",
+      {
+        "context": {
+          "unknownFlag": "yes"
+        }
+      },
+      {
+        "protein": "blocked"
+      }
+    ],
+    [
+      "missing chronic confirmation",
+      {
+        "context": {
+          "ckd": "suspected"
+        }
+      },
+      {
+        "protein": "missing"
+      }
+    ],
+    [
+      "KDIGO explicit protein",
+      {
+        "context": {
+          "renalSource": "KDIGO-2024"
+        }
+      },
+      {
+        "protein": "candidate",
+        "proteinMin": 56,
+        "proteinMax": 56,
+        "energy": "review"
+      }
+    ],
+    [
+      "KDIGO sodium separate",
+      {
+        "context": {
+          "electrolyteSource": "KDIGO-2024"
+        }
+      },
+      {
+        "sodium": "candidate",
+        "sodiumMax": 2
+      }
+    ],
+    [
+      "positive screening alone",
+      {
+        "nutrition": {
+          "screening": "positive"
+        }
+      },
+      {
+        "protein": "review"
+      }
+    ],
+    [
+      "conflicting loss periods",
+      {
+        "nutrition": {
+          "lossWithin6mPct": 0,
+          "loss3to6mPct": 6
+        }
+      },
+      {
+        "protein": "blocked"
+      }
+    ],
+    [
+      "partial ASM replacement rejected",
+      {
+        "observations": {
+          "asm": {
+            "value": 18,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes"
+          }
+        }
+      },
+      {
+        "protein": "blocked",
+        "muscle": "unknown"
+      }
+    ],
+    [
+      "sarcopenia does not override urgent K",
+      {
+        "observations": {
+          "grip": {
+            "value": 20,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes"
+          },
+          "asm": {
+            "value": 18,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "method": "DXA",
+            "metric": "ASMI"
+          },
+          "potassium": {
+            "value": 6.1,
+            "unit": "mmol/L",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "lowerRef": 3.5
+          }
+        }
+      },
+      {
+        "protein": "blocked",
+        "potassium": "urgent"
+      }
+    ],
+    [
+      "sarcopenia and no CKD confirmation",
+      {
+        "context": {
+          "ckd": "suspected"
+        },
+        "observations": {
+          "grip": {
+            "value": 20,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes"
+          },
+          "asm": {
+            "value": 18,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "method": "DXA",
+            "metric": "ASMI"
+          }
+        }
+      },
+      {
+        "protein": "missing"
+      }
+    ],
+    [
+      "diabetes requires individualized target",
+      {
+        "context": {
+          "diabetes": "yes"
+        }
+      },
+      {
+        "protein": "review",
+        "energy": "review"
+      }
+    ],
+    [
+      "frailty prevents restriction",
+      {
+        "context": {
+          "frailty": "yes"
+        }
+      },
+      {
+        "protein": "conflict",
+        "energy": "conflict"
+      }
+    ],
+    [
+      "unconfirmed hydration invalidates body composition",
+      {
+        "context": {
+          "hydrationStable": "unknown"
+        }
+      },
+      {
+        "protein": "review",
+        "muscle": "unknown"
+      }
+    ],
+    [
+      "noncurrent low magnesium cannot be normal",
+      {
+        "observations": {
+          "magnesium": {
+            "value": 0.5,
+            "unit": "mmol/L",
+            "date": "2026-12-05",
+            "usable": "no",
+            "lowerRef": 0.7
+          }
+        }
+      },
+      {
+        "protein": "blocked",
+        "risk": "incomplete"
+      }
+    ],
+    [
+      "actual low Mg high risk",
+      {
+        "observations": {
+          "magnesium": {
+            "value": 0.5,
+            "unit": "mmol/L",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "lowerRef": 0.7
+          }
+        }
+      },
+      {
+        "protein": "blocked",
+        "risk": "high"
+      }
+    ],
+    [
+      "selected formula with missing cystatin",
+      {
+        "context": {
+          "egfrMethod": "2021-cr-cys"
+        }
+      },
+      {
+        "protein": "review",
+        "egfr": null
+      }
+    ],
+    [
+      "lactation outside pilot",
+      {
+        "demographics": {
+          "sex": "female",
+          "lactation": "yes"
+        },
+        "observations": {
+          "grip": {
+            "value": 20,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes"
+          }
+        }
+      },
+      {
+        "protein": "blocked"
+      }
+    ],
+    [
+      "dialysis not actual weight",
+      {
+        "context": {
+          "stage": "G5D",
+          "modality": "hd",
+          "renalSource": "KDOQI-2020",
+          "egfrMethod": "none"
+        }
+      },
+      {
+        "protein": "blocked",
+        "risk": "incomplete"
+      }
+    ],
+    [
+      "unconfirmed source cannot revive KDIGO",
+      {
+        "context": {
+          "renalSource": "KDIGO-2024",
+          "sourcesReviewed": "no"
+        }
+      },
+      {
+        "protein": "blocked"
+      }
+    ],
+    [
+      "KDIGO cannot revive stage mismatch",
+      {
+        "context": {
+          "renalSource": "KDIGO-2024"
+        },
+        "observations": {
+          "reportedEgfr": {
+            "value": 65,
+            "unit": "mL/min/1.73m2",
+            "date": "2026-12-05",
+            "usable": "yes"
+          }
+        }
+      },
+      {
+        "protein": "conflict"
+      }
+    ],
+    [
+      "old K with unknown context",
+      {
+        "context": {
+          "labsReviewed": "unknown"
+        },
+        "observations": {
+          "potassium": {
+            "value": 6.1,
+            "unit": "mmol/L",
+            "date": "2026-10-01",
+            "usable": "no",
+            "lowerRef": 3.5
+          }
+        }
+      },
+      {
+        "protein": "blocked",
+        "potassium": "review_urgent_observation"
+      }
+    ],
+    [
+      "older high BMI cannot get automatic target",
+      {
+        "observations": {
+          "actualMass": {
+            "value": 130,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes"
+          }
+        }
+      },
+      {
+        "protein": "review"
+      }
+    ],
+    [
+      "missing GLIM muscle applicability",
+      {
+        "function": {
+          "glimMassReferenceApplicable": "unknown"
+        }
+      },
+      {
+        "protein": "review",
+        "muscle": "unknown"
+      }
+    ],
+    [
+      "wrong laboratory units",
+      {
+        "observations": {
+          "potassium": {
+            "value": 6.1,
+            "unit": "mg/dL",
+            "date": "2026-12-05",
+            "usable": "yes"
+          }
+        }
+      },
+      {
+        "protein": "blocked"
+      }
+    ],
+    [
+      "invalid calendar date",
+      {
+        "observations": {
+          "height": {
+            "value": 175,
+            "unit": "cm",
+            "date": "2026-02-30",
+            "usable": "yes"
+          }
+        }
+      },
+      {
+        "protein": "blocked"
+      }
+    ],
+    [
+      "stage G3a RU cannot fabricate energy",
+      {
+        "context": {
+          "stage": "G3a"
+        },
+        "observations": {
+          "creatinine": null,
+          "reportedEgfr": {
+            "value": 50,
+            "unit": "mL/min/1.73m2",
+            "date": "2026-12-05",
+            "usable": "yes"
+          }
+        }
+      },
+      {
+        "protein": "review",
+        "energy": "review"
+      }
+    ],
+    [
+      "PD cannot output food goal",
+      {
+        "context": {
+          "stage": "G5D",
+          "modality": "pd",
+          "massBasis": "dry",
+          "renalSource": "KDOQI-2020",
+          "egfrMethod": "none"
+        },
+        "observations": {
+          "dryMass": {
+            "value": 65,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes"
+          }
+        }
+      },
+      {
+        "pdFood": "review",
+        "energy": "candidate"
+      }
+    ],
+    [
+      "unknown age context invalid",
+      {
+        "demographics": {
+          "age": null
+        }
+      },
+      {
+        "protein": "blocked"
+      }
+    ],
+    [
+      "missing assessment date",
+      {
+        "asOf": null
+      },
+      {
+        "protein": "blocked"
+      }
+    ],
+    [
+      "invalid chair replacement",
+      {
+        "function": {
+          "chairCompletion": "not_completed"
+        }
+      },
+      {
+        "protein": "blocked"
+      }
+    ],
+    [
+      "low muscle and refeeding",
+      {
+        "observations": {
+          "asm": {
+            "value": 18,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "method": "DXA",
+            "metric": "ASMI"
+          },
+          "magnesium": {
+            "value": 0.5,
+            "unit": "mmol/L",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "lowerRef": 0.7
+          }
+        }
+      },
+      {
+        "protein": "blocked",
+        "risk": "high"
+      }
+    ],
+    [
+      "RU 2009 selected and confirmed",
+      {
+        "context": {
+          "egfrMethod": "ru-2009",
+          "ru2009Applicable": "yes"
+        }
+      },
+      {
+        "protein": "candidate",
+        "category": "G5"
+      }
+    ],
+    [
+      "RU 2009 population not confirmed",
+      {
+        "context": {
+          "egfrMethod": "ru-2009",
+          "ru2009Applicable": "unknown"
+        }
+      },
+      {
+        "protein": "review",
+        "egfr": null
+      }
+    ],
+    [
+      "no silent source default",
+      {
+        "context": {
+          "renalSource": null
+        }
+      },
+      {
+        "protein": "review",
+        "energy": "review",
+        "sodium": "candidate"
+      }
+    ],
+    [
+      "KDIGO G3a protein only",
+      {
+        "context": {
+          "stage": "G3a",
+          "renalSource": "KDIGO-2024"
+        },
+        "observations": {
+          "creatinine": null,
+          "reportedEgfr": {
+            "value": 50,
+            "unit": "mL/min/1.73m2",
+            "date": "2026-12-05",
+            "usable": "yes"
+          }
+        }
+      },
+      {
+        "protein": "candidate",
+        "proteinMin": 56,
+        "proteinMax": 56,
+        "energy": "review"
+      }
+    ],
+    [
+      "KDIGO G3a unknown mass retains coefficient",
+      {
+        "context": {
+          "stage": "G3a",
+          "renalSource": "KDIGO-2024",
+          "massConfirmed": "no"
+        },
+        "observations": {
+          "creatinine": null,
+          "reportedEgfr": {
+            "value": 50,
+            "unit": "mL/min/1.73m2",
+            "date": "2026-12-05",
+            "usable": "yes"
+          }
+        }
+      },
+      {
+        "protein": "missing",
+        "energy": "review"
+      }
+    ],
+    [
+      "source mismatch even with missing mass",
+      {
+        "context": {
+          "renalSource": "KDOQI-2020",
+          "massConfirmed": "no"
+        }
+      },
+      {
+        "protein": "review",
+        "energy": "review"
+      }
+    ],
+    [
+      "KDIGO cannot bypass low albumin",
+      {
+        "context": {
+          "renalSource": "KDIGO-2024"
+        },
+        "observations": {
+          "serumAlbumin": {
+            "value": 25,
+            "unit": "g/L",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "lowerRef": 35
+          }
+        }
+      },
+      {
+        "protein": "review",
+        "energy": "review"
+      }
+    ],
+    [
+      "RU G5 phosphorus text <1000",
+      {
+        "observations": {
+          "phosphate": {
+            "value": 1.2,
+            "unit": "mmol/L",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "lowerRef": 0.8,
+            "upperRef": 1.45
+          },
+          "calciumTotal": {
+            "value": 2.3,
+            "unit": "mmol/L",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "lowerRef": 2.1,
+            "upperRef": 2.55
+          },
+          "pth": {
+            "value": 45,
+            "unit": "pg/mL",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "lowerRef": 15,
+            "upperRef": 65
+          },
+          "sodiumSerum": {
+            "value": 139,
+            "unit": "mmol/L",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "lowerRef": 135,
+            "upperRef": 145
+          },
+          "bicarbonate": {
+            "value": 24,
+            "unit": "mmol/L",
+            "date": "2026-12-05",
+            "usable": "yes"
+          },
+          "urine24h": {
+            "value": 900,
+            "unit": "mL/24h",
+            "date": "2026-12-05",
+            "usable": "yes"
+          }
+        },
+        "renalDetails": {
+          "mineralContextReviewed": "yes",
+          "serialMineralsReviewed": "yes",
+          "mineralMedicinesReviewed": "yes",
+          "phosphorusRule": "RU-469_3-2024-text",
+          "calciumRule": "KDOQI-2020-6.2.1",
+          "activeVitaminD": "no"
+        }
+      },
+      {
+        "phosphorus": "candidate",
+        "phosphorusMax": 1000,
+        "phosphorusExclusive": true,
+        "calcium": "review"
+      }
+    ],
+    [
+      "RU G5 phosphorus table <800",
+      {
+        "observations": {
+          "phosphate": {
+            "value": 1.2,
+            "unit": "mmol/L",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "lowerRef": 0.8,
+            "upperRef": 1.45
+          },
+          "calciumTotal": {
+            "value": 2.3,
+            "unit": "mmol/L",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "lowerRef": 2.1,
+            "upperRef": 2.55
+          },
+          "pth": {
+            "value": 45,
+            "unit": "pg/mL",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "lowerRef": 15,
+            "upperRef": 65
+          },
+          "sodiumSerum": {
+            "value": 139,
+            "unit": "mmol/L",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "lowerRef": 135,
+            "upperRef": 145
+          },
+          "bicarbonate": {
+            "value": 24,
+            "unit": "mmol/L",
+            "date": "2026-12-05",
+            "usable": "yes"
+          },
+          "urine24h": {
+            "value": 900,
+            "unit": "mL/24h",
+            "date": "2026-12-05",
+            "usable": "yes"
+          }
+        },
+        "renalDetails": {
+          "mineralContextReviewed": "yes",
+          "serialMineralsReviewed": "yes",
+          "mineralMedicinesReviewed": "yes",
+          "phosphorusRule": "RU-469_3-2024-table18",
+          "calciumRule": "KDOQI-2020-6.2.1",
+          "activeVitaminD": "no"
+        }
+      },
+      {
+        "phosphorus": "candidate",
+        "phosphorusMax": 800,
+        "phosphorusExclusive": true
+      }
+    ],
+    [
+      "RU G4 phosphorus table <800 and calcium total",
+      {
+        "context": {
+          "stage": "G4",
+          "egfrMethod": "none"
+        },
+        "observations": {
+          "creatinine": null,
+          "reportedEgfr": {
+            "value": 25,
+            "unit": "mL/min/1.73m2",
+            "date": "2026-12-05",
+            "usable": "yes"
+          },
+          "phosphate": {
+            "value": 1.2,
+            "unit": "mmol/L",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "lowerRef": 0.8,
+            "upperRef": 1.45
+          },
+          "calciumTotal": {
+            "value": 2.3,
+            "unit": "mmol/L",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "lowerRef": 2.1,
+            "upperRef": 2.55
+          },
+          "pth": {
+            "value": 45,
+            "unit": "pg/mL",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "lowerRef": 15,
+            "upperRef": 65
+          },
+          "sodiumSerum": {
+            "value": 139,
+            "unit": "mmol/L",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "lowerRef": 135,
+            "upperRef": 145
+          },
+          "bicarbonate": {
+            "value": 24,
+            "unit": "mmol/L",
+            "date": "2026-12-05",
+            "usable": "yes"
+          },
+          "urine24h": {
+            "value": 900,
+            "unit": "mL/24h",
+            "date": "2026-12-05",
+            "usable": "yes"
+          }
+        },
+        "renalDetails": {
+          "mineralContextReviewed": "yes",
+          "serialMineralsReviewed": "yes",
+          "mineralMedicinesReviewed": "yes",
+          "phosphorusRule": "RU-469_3-2024-table18",
+          "calciumRule": "KDOQI-2020-6.2.1",
+          "activeVitaminD": "no"
+        }
+      },
+      {
+        "phosphorus": "candidate",
+        "phosphorusMax": 800,
+        "calcium": "candidate",
+        "calciumMin": 800,
+        "calciumMax": 1000,
+        "calciumScope": "total_elemental"
+      }
+    ],
+    [
+      "RU G3b phosphorus table 800 to 1000",
+      {
+        "context": {
+          "stage": "G3b",
+          "egfrMethod": "none"
+        },
+        "observations": {
+          "creatinine": null,
+          "reportedEgfr": {
+            "value": 35,
+            "unit": "mL/min/1.73m2",
+            "date": "2026-12-05",
+            "usable": "yes"
+          },
+          "phosphate": {
+            "value": 1.2,
+            "unit": "mmol/L",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "lowerRef": 0.8,
+            "upperRef": 1.45
+          },
+          "calciumTotal": {
+            "value": 2.3,
+            "unit": "mmol/L",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "lowerRef": 2.1,
+            "upperRef": 2.55
+          },
+          "pth": {
+            "value": 45,
+            "unit": "pg/mL",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "lowerRef": 15,
+            "upperRef": 65
+          },
+          "sodiumSerum": {
+            "value": 139,
+            "unit": "mmol/L",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "lowerRef": 135,
+            "upperRef": 145
+          },
+          "bicarbonate": {
+            "value": 24,
+            "unit": "mmol/L",
+            "date": "2026-12-05",
+            "usable": "yes"
+          },
+          "urine24h": {
+            "value": 900,
+            "unit": "mL/24h",
+            "date": "2026-12-05",
+            "usable": "yes"
+          }
+        },
+        "renalDetails": {
+          "mineralContextReviewed": "yes",
+          "serialMineralsReviewed": "yes",
+          "mineralMedicinesReviewed": "yes",
+          "phosphorusRule": "RU-469_3-2024-table18",
+          "calciumRule": "KDOQI-2020-6.2.1",
+          "activeVitaminD": "no"
+        }
+      },
+      {
+        "phosphorus": "candidate",
+        "phosphorusMin": 800,
+        "phosphorusMax": 1000
+      }
+    ],
+    [
+      "no phosphorus rule chosen",
+      {
+        "observations": {
+          "phosphate": {
+            "value": 1.2,
+            "unit": "mmol/L",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "lowerRef": 0.8,
+            "upperRef": 1.45
+          },
+          "calciumTotal": {
+            "value": 2.3,
+            "unit": "mmol/L",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "lowerRef": 2.1,
+            "upperRef": 2.55
+          },
+          "pth": {
+            "value": 45,
+            "unit": "pg/mL",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "lowerRef": 15,
+            "upperRef": 65
+          },
+          "sodiumSerum": {
+            "value": 139,
+            "unit": "mmol/L",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "lowerRef": 135,
+            "upperRef": 145
+          },
+          "bicarbonate": {
+            "value": 24,
+            "unit": "mmol/L",
+            "date": "2026-12-05",
+            "usable": "yes"
+          },
+          "urine24h": {
+            "value": 900,
+            "unit": "mL/24h",
+            "date": "2026-12-05",
+            "usable": "yes"
+          }
+        },
+        "renalDetails": {
+          "mineralContextReviewed": "yes",
+          "serialMineralsReviewed": "yes",
+          "mineralMedicinesReviewed": "yes",
+          "phosphorusRule": "unknown",
+          "calciumRule": "KDOQI-2020-6.2.1",
+          "activeVitaminD": "no"
+        }
+      },
+      {
+        "phosphorus": "review"
+      }
+    ],
+    [
+      "KDIGO phosphate approach not universal number",
+      {
+        "observations": {
+          "phosphate": {
+            "value": 1.2,
+            "unit": "mmol/L",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "lowerRef": 0.8,
+            "upperRef": 1.45
+          },
+          "calciumTotal": {
+            "value": 2.3,
+            "unit": "mmol/L",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "lowerRef": 2.1,
+            "upperRef": 2.55
+          },
+          "pth": {
+            "value": 45,
+            "unit": "pg/mL",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "lowerRef": 15,
+            "upperRef": 65
+          },
+          "sodiumSerum": {
+            "value": 139,
+            "unit": "mmol/L",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "lowerRef": 135,
+            "upperRef": 145
+          },
+          "bicarbonate": {
+            "value": 24,
+            "unit": "mmol/L",
+            "date": "2026-12-05",
+            "usable": "yes"
+          },
+          "urine24h": {
+            "value": 900,
+            "unit": "mL/24h",
+            "date": "2026-12-05",
+            "usable": "yes"
+          }
+        },
+        "renalDetails": {
+          "mineralContextReviewed": "yes",
+          "serialMineralsReviewed": "yes",
+          "mineralMedicinesReviewed": "yes",
+          "phosphorusRule": "KDIGO-2017",
+          "calciumRule": "KDOQI-2020-6.2.1",
+          "activeVitaminD": "no"
+        }
+      },
+      {
+        "phosphorus": "review"
+      }
+    ],
+    [
+      "unknown phosphate reference",
+      {
+        "observations": {
+          "phosphate": {
+            "value": 1.2,
+            "unit": "mmol/L",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "lowerRef": 0.8
+          },
+          "calciumTotal": {
+            "value": 2.3,
+            "unit": "mmol/L",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "lowerRef": 2.1,
+            "upperRef": 2.55
+          },
+          "pth": {
+            "value": 45,
+            "unit": "pg/mL",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "lowerRef": 15,
+            "upperRef": 65
+          },
+          "sodiumSerum": {
+            "value": 139,
+            "unit": "mmol/L",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "lowerRef": 135,
+            "upperRef": 145
+          },
+          "bicarbonate": {
+            "value": 24,
+            "unit": "mmol/L",
+            "date": "2026-12-05",
+            "usable": "yes"
+          },
+          "urine24h": {
+            "value": 900,
+            "unit": "mL/24h",
+            "date": "2026-12-05",
+            "usable": "yes"
+          }
+        },
+        "renalDetails": {
+          "mineralContextReviewed": "yes",
+          "serialMineralsReviewed": "yes",
+          "mineralMedicinesReviewed": "yes",
+          "phosphorusRule": "RU-469_3-2024-text",
+          "calciumRule": "KDOQI-2020-6.2.1",
+          "activeVitaminD": "no"
+        }
+      },
+      {
+        "phosphorus": "missing",
+        "calcium": "review"
+      }
+    ],
+    [
+      "low phosphate before feeding",
+      {
+        "observations": {
+          "phosphate": {
+            "value": 0.6,
+            "unit": "mmol/L",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "lowerRef": 0.8,
+            "upperRef": 1.45
+          },
+          "calciumTotal": {
+            "value": 2.3,
+            "unit": "mmol/L",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "lowerRef": 2.1,
+            "upperRef": 2.55
+          },
+          "pth": {
+            "value": 45,
+            "unit": "pg/mL",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "lowerRef": 15,
+            "upperRef": 65
+          },
+          "sodiumSerum": {
+            "value": 139,
+            "unit": "mmol/L",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "lowerRef": 135,
+            "upperRef": 145
+          },
+          "bicarbonate": {
+            "value": 24,
+            "unit": "mmol/L",
+            "date": "2026-12-05",
+            "usable": "yes"
+          },
+          "urine24h": {
+            "value": 900,
+            "unit": "mL/24h",
+            "date": "2026-12-05",
+            "usable": "yes"
+          }
+        },
+        "renalDetails": {
+          "mineralContextReviewed": "yes",
+          "serialMineralsReviewed": "yes",
+          "mineralMedicinesReviewed": "yes",
+          "phosphorusRule": "RU-469_3-2024-text",
+          "calciumRule": "KDOQI-2020-6.2.1",
+          "activeVitaminD": "no"
+        }
+      },
+      {
+        "phosphorus": "blocked",
+        "risk": "high"
+      }
+    ],
+    [
+      "missing serial review",
+      {
+        "observations": {
+          "phosphate": {
+            "value": 1.2,
+            "unit": "mmol/L",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "lowerRef": 0.8,
+            "upperRef": 1.45
+          },
+          "calciumTotal": {
+            "value": 2.3,
+            "unit": "mmol/L",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "lowerRef": 2.1,
+            "upperRef": 2.55
+          },
+          "pth": {
+            "value": 45,
+            "unit": "pg/mL",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "lowerRef": 15,
+            "upperRef": 65
+          },
+          "sodiumSerum": {
+            "value": 139,
+            "unit": "mmol/L",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "lowerRef": 135,
+            "upperRef": 145
+          },
+          "bicarbonate": {
+            "value": 24,
+            "unit": "mmol/L",
+            "date": "2026-12-05",
+            "usable": "yes"
+          },
+          "urine24h": {
+            "value": 900,
+            "unit": "mL/24h",
+            "date": "2026-12-05",
+            "usable": "yes"
+          }
+        },
+        "renalDetails": {
+          "mineralContextReviewed": "yes",
+          "serialMineralsReviewed": "unknown",
+          "mineralMedicinesReviewed": "yes",
+          "phosphorusRule": "RU-469_3-2024-text",
+          "calciumRule": "KDOQI-2020-6.2.1",
+          "activeVitaminD": "no"
+        }
+      },
+      {
+        "phosphorus": "missing",
+        "calcium": "missing"
+      }
+    ],
+    [
+      "missing calcium measurement",
+      {
+        "observations": {
+          "phosphate": {
+            "value": 1.2,
+            "unit": "mmol/L",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "lowerRef": 0.8,
+            "upperRef": 1.45
+          },
+          "calciumTotal": null,
+          "pth": {
+            "value": 45,
+            "unit": "pg/mL",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "lowerRef": 15,
+            "upperRef": 65
+          },
+          "sodiumSerum": {
+            "value": 139,
+            "unit": "mmol/L",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "lowerRef": 135,
+            "upperRef": 145
+          },
+          "bicarbonate": {
+            "value": 24,
+            "unit": "mmol/L",
+            "date": "2026-12-05",
+            "usable": "yes"
+          },
+          "urine24h": {
+            "value": 900,
+            "unit": "mL/24h",
+            "date": "2026-12-05",
+            "usable": "yes"
+          }
+        },
+        "renalDetails": {
+          "mineralContextReviewed": "yes",
+          "serialMineralsReviewed": "yes",
+          "mineralMedicinesReviewed": "yes",
+          "phosphorusRule": "RU-469_3-2024-text",
+          "calciumRule": "KDOQI-2020-6.2.1",
+          "activeVitaminD": "no"
+        }
+      },
+      {
+        "phosphorus": "missing",
+        "calcium": "missing"
+      }
+    ],
+    [
+      "GLIM prevents additional dietary restriction",
+      {
+        "observations": {
+          "phosphate": {
+            "value": 1.2,
+            "unit": "mmol/L",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "lowerRef": 0.8,
+            "upperRef": 1.45
+          },
+          "calciumTotal": {
+            "value": 2.3,
+            "unit": "mmol/L",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "lowerRef": 2.1,
+            "upperRef": 2.55
+          },
+          "pth": {
+            "value": 45,
+            "unit": "pg/mL",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "lowerRef": 15,
+            "upperRef": 65
+          },
+          "sodiumSerum": {
+            "value": 139,
+            "unit": "mmol/L",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "lowerRef": 135,
+            "upperRef": 145
+          },
+          "bicarbonate": {
+            "value": 24,
+            "unit": "mmol/L",
+            "date": "2026-12-05",
+            "usable": "yes"
+          },
+          "urine24h": {
+            "value": 900,
+            "unit": "mL/24h",
+            "date": "2026-12-05",
+            "usable": "yes"
+          }
+        },
+        "nutrition": {
+          "screening": "positive",
+          "lossWithin6mPct": 6,
+          "loss3to6mPct": 6,
+          "inflammationCriterion": "yes"
+        },
+        "renalDetails": {
+          "mineralContextReviewed": "yes",
+          "serialMineralsReviewed": "yes",
+          "mineralMedicinesReviewed": "yes",
+          "phosphorusRule": "RU-469_3-2024-text",
+          "calciumRule": "KDOQI-2020-6.2.1",
+          "activeVitaminD": "no"
+        }
+      },
+      {
+        "phosphorus": "review",
+        "calcium": "review",
+        "protein": "conflict"
+      }
+    ],
+    [
+      "active vitamin D excludes calcium rule",
+      {
+        "context": {
+          "stage": "G4",
+          "egfrMethod": "none"
+        },
+        "observations": {
+          "creatinine": null,
+          "reportedEgfr": {
+            "value": 25,
+            "unit": "mL/min/1.73m2",
+            "date": "2026-12-05",
+            "usable": "yes"
+          },
+          "phosphate": {
+            "value": 1.2,
+            "unit": "mmol/L",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "lowerRef": 0.8,
+            "upperRef": 1.45
+          },
+          "calciumTotal": {
+            "value": 2.3,
+            "unit": "mmol/L",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "lowerRef": 2.1,
+            "upperRef": 2.55
+          },
+          "pth": {
+            "value": 45,
+            "unit": "pg/mL",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "lowerRef": 15,
+            "upperRef": 65
+          },
+          "sodiumSerum": {
+            "value": 139,
+            "unit": "mmol/L",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "lowerRef": 135,
+            "upperRef": 145
+          },
+          "bicarbonate": {
+            "value": 24,
+            "unit": "mmol/L",
+            "date": "2026-12-05",
+            "usable": "yes"
+          },
+          "urine24h": {
+            "value": 900,
+            "unit": "mL/24h",
+            "date": "2026-12-05",
+            "usable": "yes"
+          }
+        },
+        "renalDetails": {
+          "mineralContextReviewed": "yes",
+          "serialMineralsReviewed": "yes",
+          "mineralMedicinesReviewed": "yes",
+          "phosphorusRule": "RU-469_3-2024-text",
+          "calciumRule": "KDOQI-2020-6.2.1",
+          "activeVitaminD": "yes"
+        }
+      },
+      {
+        "calcium": "review"
+      }
+    ],
+    [
+      "active vitamin D unknown excludes calcium rule",
+      {
+        "context": {
+          "stage": "G4",
+          "egfrMethod": "none"
+        },
+        "observations": {
+          "creatinine": null,
+          "reportedEgfr": {
+            "value": 25,
+            "unit": "mL/min/1.73m2",
+            "date": "2026-12-05",
+            "usable": "yes"
+          },
+          "phosphate": {
+            "value": 1.2,
+            "unit": "mmol/L",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "lowerRef": 0.8,
+            "upperRef": 1.45
+          },
+          "calciumTotal": {
+            "value": 2.3,
+            "unit": "mmol/L",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "lowerRef": 2.1,
+            "upperRef": 2.55
+          },
+          "pth": {
+            "value": 45,
+            "unit": "pg/mL",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "lowerRef": 15,
+            "upperRef": 65
+          },
+          "sodiumSerum": {
+            "value": 139,
+            "unit": "mmol/L",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "lowerRef": 135,
+            "upperRef": 145
+          },
+          "bicarbonate": {
+            "value": 24,
+            "unit": "mmol/L",
+            "date": "2026-12-05",
+            "usable": "yes"
+          },
+          "urine24h": {
+            "value": 900,
+            "unit": "mL/24h",
+            "date": "2026-12-05",
+            "usable": "yes"
+          }
+        },
+        "renalDetails": {
+          "mineralContextReviewed": "yes",
+          "serialMineralsReviewed": "yes",
+          "mineralMedicinesReviewed": "yes",
+          "phosphorusRule": "RU-469_3-2024-text",
+          "calciumRule": "KDOQI-2020-6.2.1",
+          "activeVitaminD": "unknown"
+        }
+      },
+      {
+        "calcium": "missing"
+      }
+    ],
+    [
+      "hypercalcemia not automatic calcium target",
+      {
+        "context": {
+          "stage": "G4",
+          "egfrMethod": "none"
+        },
+        "observations": {
+          "creatinine": null,
+          "reportedEgfr": {
+            "value": 25,
+            "unit": "mL/min/1.73m2",
+            "date": "2026-12-05",
+            "usable": "yes"
+          },
+          "phosphate": {
+            "value": 1.2,
+            "unit": "mmol/L",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "lowerRef": 0.8,
+            "upperRef": 1.45
+          },
+          "calciumTotal": {
+            "value": 2.8,
+            "unit": "mmol/L",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "lowerRef": 2.1,
+            "upperRef": 2.55
+          },
+          "pth": {
+            "value": 45,
+            "unit": "pg/mL",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "lowerRef": 15,
+            "upperRef": 65
+          },
+          "sodiumSerum": {
+            "value": 139,
+            "unit": "mmol/L",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "lowerRef": 135,
+            "upperRef": 145
+          },
+          "bicarbonate": {
+            "value": 24,
+            "unit": "mmol/L",
+            "date": "2026-12-05",
+            "usable": "yes"
+          },
+          "urine24h": {
+            "value": 900,
+            "unit": "mL/24h",
+            "date": "2026-12-05",
+            "usable": "yes"
+          }
+        },
+        "renalDetails": {
+          "mineralContextReviewed": "yes",
+          "serialMineralsReviewed": "yes",
+          "mineralMedicinesReviewed": "yes",
+          "phosphorusRule": "RU-469_3-2024-text",
+          "calciumRule": "KDOQI-2020-6.2.1",
+          "activeVitaminD": "no"
+        }
+      },
+      {
+        "calcium": "review"
+      }
+    ],
+    [
+      "phosphate upper reference below lower invalid",
+      {
+        "observations": {
+          "phosphate": {
+            "value": 1.2,
+            "unit": "mmol/L",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "lowerRef": 1.4,
+            "upperRef": 0.9
+          },
+          "calciumTotal": {
+            "value": 2.3,
+            "unit": "mmol/L",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "lowerRef": 2.1,
+            "upperRef": 2.55
+          },
+          "pth": {
+            "value": 45,
+            "unit": "pg/mL",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "lowerRef": 15,
+            "upperRef": 65
+          },
+          "sodiumSerum": {
+            "value": 139,
+            "unit": "mmol/L",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "lowerRef": 135,
+            "upperRef": 145
+          },
+          "bicarbonate": {
+            "value": 24,
+            "unit": "mmol/L",
+            "date": "2026-12-05",
+            "usable": "yes"
+          },
+          "urine24h": {
+            "value": 900,
+            "unit": "mL/24h",
+            "date": "2026-12-05",
+            "usable": "yes"
+          }
+        },
+        "renalDetails": {
+          "mineralContextReviewed": "yes",
+          "serialMineralsReviewed": "yes",
+          "mineralMedicinesReviewed": "yes",
+          "phosphorusRule": "RU-469_3-2024-text",
+          "calciumRule": "KDOQI-2020-6.2.1",
+          "activeVitaminD": "no"
+        }
+      },
+      {
+        "protein": "blocked",
+        "phosphorus": "blocked"
+      }
+    ],
+    [
+      "fluid not calculated from weight and urine alone",
+      {
+        "observations": {
+          "phosphate": {
+            "value": 1.2,
+            "unit": "mmol/L",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "lowerRef": 0.8,
+            "upperRef": 1.45
+          },
+          "calciumTotal": {
+            "value": 2.3,
+            "unit": "mmol/L",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "lowerRef": 2.1,
+            "upperRef": 2.55
+          },
+          "pth": {
+            "value": 45,
+            "unit": "pg/mL",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "lowerRef": 15,
+            "upperRef": 65
+          },
+          "sodiumSerum": {
+            "value": 139,
+            "unit": "mmol/L",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "lowerRef": 135,
+            "upperRef": 145
+          },
+          "bicarbonate": {
+            "value": 24,
+            "unit": "mmol/L",
+            "date": "2026-12-05",
+            "usable": "yes"
+          },
+          "urine24h": {
+            "value": 900,
+            "unit": "mL/24h",
+            "date": "2026-12-05",
+            "usable": "yes"
+          }
+        },
+        "renalDetails": {
+          "mineralContextReviewed": "yes",
+          "serialMineralsReviewed": "yes",
+          "mineralMedicinesReviewed": "yes",
+          "phosphorusRule": "RU-469_3-2024-text",
+          "calciumRule": "KDOQI-2020-6.2.1",
+          "activeVitaminD": "no",
+          "fluidContextReviewed": "yes"
+        }
+      },
+      {
+        "water": "review"
+      }
+    ],
+    [
+      "PD confirmed absorbed 400 kcal",
+      {
+        "context": {
+          "stage": "G5D",
+          "modality": "pd",
+          "massBasis": "dry",
+          "renalSource": "KDOQI-2020",
+          "egfrMethod": "none"
+        },
+        "observations": {
+          "dryMass": {
+            "value": 65,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes"
+          },
+          "pdAbsorbedEnergy": {
+            "value": 400,
+            "unit": "kcal/24h",
+            "date": "2026-12-05",
+            "usable": "yes"
+          }
+        },
+        "renalDetails": {
+          "pdEnergyReviewed": "yes"
+        }
+      },
+      {
+        "energy": "candidate",
+        "nonDialysate": "candidate",
+        "nonDialysateMin": 1225,
+        "nonDialysateMax": 1875,
+        "pdFood": "review"
+      }
+    ],
+    [
+      "PD absorbed energy not confirmed",
+      {
+        "context": {
+          "stage": "G5D",
+          "modality": "pd",
+          "massBasis": "dry",
+          "renalSource": "KDOQI-2020",
+          "egfrMethod": "none"
+        },
+        "observations": {
+          "dryMass": {
+            "value": 65,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes"
+          },
+          "pdAbsorbedEnergy": {
+            "value": 400,
+            "unit": "kcal/24h",
+            "date": "2026-12-05",
+            "usable": "yes"
+          }
+        },
+        "renalDetails": {
+          "pdEnergyReviewed": "unknown"
+        }
+      },
+      {
+        "nonDialysate": "missing",
+        "energy": "candidate"
+      }
+    ],
+    [
+      "PD absorbed energy exceeds lower bound",
+      {
+        "context": {
+          "stage": "G5D",
+          "modality": "pd",
+          "massBasis": "dry",
+          "renalSource": "KDOQI-2020",
+          "egfrMethod": "none"
+        },
+        "observations": {
+          "dryMass": {
+            "value": 65,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes"
+          },
+          "pdAbsorbedEnergy": {
+            "value": 1800,
+            "unit": "kcal/24h",
+            "date": "2026-12-05",
+            "usable": "yes"
+          }
+        },
+        "renalDetails": {
+          "pdEnergyReviewed": "yes"
+        }
+      },
+      {
+        "nonDialysate": "review"
+      }
+    ],
+    [
+      "PD stale absorbed energy",
+      {
+        "context": {
+          "stage": "G5D",
+          "modality": "pd",
+          "massBasis": "dry",
+          "renalSource": "KDOQI-2020",
+          "egfrMethod": "none"
+        },
+        "observations": {
+          "dryMass": {
+            "value": 65,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes"
+          },
+          "pdAbsorbedEnergy": {
+            "value": 400,
+            "unit": "kcal/24h",
+            "date": "2026-12-05",
+            "usable": "no"
+          }
+        },
+        "renalDetails": {
+          "pdEnergyReviewed": "yes"
+        }
+      },
+      {
+        "nonDialysate": "missing"
+      }
+    ],
+    [
+      "PD refeeding prevents subtraction as target",
+      {
+        "context": {
+          "stage": "G5D",
+          "modality": "pd",
+          "massBasis": "dry",
+          "renalSource": "KDOQI-2020",
+          "egfrMethod": "none"
+        },
+        "observations": {
+          "dryMass": {
+            "value": 65,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes"
+          },
+          "pdAbsorbedEnergy": {
+            "value": 400,
+            "unit": "kcal/24h",
+            "date": "2026-12-05",
+            "usable": "yes"
+          },
+          "magnesium": {
+            "value": 0.5,
+            "unit": "mmol/L",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "lowerRef": 0.7
+          }
+        },
+        "renalDetails": {
+          "pdEnergyReviewed": "yes"
+        }
+      },
+      {
+        "energy": "blocked",
+        "nonDialysate": "blocked"
+      }
+    ],
+    [
+      "PD observation in nondialysis profile",
+      {
+        "observations": {
+          "pdAbsorbedEnergy": {
+            "value": 400,
+            "unit": "kcal/24h",
+            "date": "2026-12-05",
+            "usable": "yes"
+          }
+        },
+        "renalDetails": {
+          "pdEnergyReviewed": "yes"
+        }
+      },
+      {
+        "nonDialysate": "not_applicable"
+      }
+    ],
+    [
+      "unknown details field rejected",
+      {
+        "renalDetails": {
+          "bogus": "yes"
+        }
+      },
+      {
+        "protein": "blocked"
+      }
+    ],
+    [
+      "45-year-old GLIM independent of geriatric sarcopenia",
+      {
+        "demographics": {
+          "age": 45
+        },
+        "function": {
+          "glimMassMode": "reviewed-cutoff",
+          "glimMassCutoff": 7,
+          "glimMassCutoffUnit": "kg/m2",
+          "glimMassComparison": "lt",
+          "glimMassBasis": "Synthetic fixture: clinician-selected validated ASMI threshold for applicable reference group"
+        }
+      },
+      {
+        "protein": "candidate",
+        "glim": "screening_negative",
+        "muscle": "absent",
+        "sarc": "unsupported"
+      }
+    ],
+    [
+      "45-year-old low muscle with inflammation",
+      {
+        "demographics": {
+          "age": 45
+        },
+        "function": {
+          "glimMassMode": "reviewed-cutoff",
+          "glimMassCutoff": 7,
+          "glimMassCutoffUnit": "kg/m2",
+          "glimMassComparison": "lt",
+          "glimMassBasis": "Synthetic fixture: clinician-selected validated ASMI threshold for applicable reference group"
+        },
+        "observations": {
+          "asm": {
+            "value": 18,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "method": "DXA",
+            "metric": "ASMI"
+          }
+        },
+        "nutrition": {
+          "screening": "positive",
+          "inflammationCriterion": "yes"
+        }
+      },
+      {
+        "protein": "conflict",
+        "muscle": "present",
+        "egfr": null,
+        "sarc": "unsupported"
+      }
+    ],
+    [
+      "45-year-old without suitable GLIM cutoff",
+      {
+        "demographics": {
+          "age": 45
+        }
+      },
+      {
+        "protein": "review",
+        "muscle": "unknown"
+      }
+    ],
+    [
+      "GLIM cutoff wrong unit",
+      {
+        "function": {
+          "glimMassMode": "reviewed-cutoff",
+          "glimMassCutoff": 7,
+          "glimMassCutoffUnit": "kg",
+          "glimMassComparison": "lt",
+          "glimMassBasis": "Synthetic fixture: clinician-selected validated ASMI threshold for applicable reference group"
+        }
+      },
+      {
+        "protein": "blocked"
+      }
+    ],
+    [
+      "GLIM cutoff not explicitly reviewed",
+      {
+        "function": {
+          "glimMassMode": "reviewed-cutoff",
+          "glimMassCutoff": 7,
+          "glimMassCutoffUnit": "kg/m2",
+          "glimMassComparison": "lt",
+          "glimMassBasis": "Synthetic fixture: clinician-selected validated ASMI threshold for applicable reference group",
+          "glimMassReferenceApplicable": "unknown"
+        }
+      },
+      {
+        "protein": "review",
+        "muscle": "unknown"
+      }
+    ],
+    [
+      "GLIM cutoff no suitable measurement",
+      {
+        "function": {
+          "glimMassMode": "reviewed-cutoff",
+          "glimMassCutoff": 7,
+          "glimMassCutoffUnit": "kg/m2",
+          "glimMassComparison": "lt",
+          "glimMassBasis": "Synthetic fixture: clinician-selected validated ASMI threshold for applicable reference group"
+        },
+        "observations": {
+          "asm": null
+        }
+      },
+      {
+        "protein": "review",
+        "muscle": "unknown"
+      }
+    ],
+    [
+      "GLIM exact cutoff strict",
+      {
+        "function": {
+          "glimMassMode": "reviewed-cutoff",
+          "glimMassCutoff": 7,
+          "glimMassCutoffUnit": "kg/m2",
+          "glimMassComparison": "lt",
+          "glimMassBasis": "Synthetic fixture: clinician-selected validated ASMI threshold for applicable reference group"
+        },
+        "observations": {
+          "height": {
+            "value": 200,
+            "unit": "cm",
+            "date": "2026-12-05",
+            "usable": "yes"
+          },
+          "actualMass": {
+            "value": 90,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes"
+          },
+          "asm": {
+            "value": 28,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "method": "DXA",
+            "metric": "ASMI"
+          }
+        }
+      },
+      {
+        "muscle": "absent",
+        "protein": "candidate"
+      }
+    ],
+    [
+      "GLIM exact cutoff inclusive",
+      {
+        "function": {
+          "glimMassMode": "reviewed-cutoff",
+          "glimMassCutoff": 7,
+          "glimMassCutoffUnit": "kg/m2",
+          "glimMassComparison": "le",
+          "glimMassBasis": "Synthetic fixture: clinician-selected validated ASMI threshold for applicable reference group"
+        },
+        "observations": {
+          "height": {
+            "value": 200,
+            "unit": "cm",
+            "date": "2026-12-05",
+            "usable": "yes"
+          },
+          "actualMass": {
+            "value": 90,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes"
+          },
+          "asm": {
+            "value": 28,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "method": "DXA",
+            "metric": "ASMI"
+          }
+        }
+      },
+      {
+        "muscle": "present",
+        "protein": "review"
+      }
+    ],
+    [
+      "combined biomarker dates differ",
+      {
+        "context": {
+          "egfrMethod": "2021-cr-cys"
+        },
+        "observations": {
+          "cystatin": {
+            "value": 4,
+            "unit": "mg/L",
+            "date": "2026-12-01",
+            "usable": "yes"
+          }
+        }
+      },
+      {
+        "protein": "review",
+        "egfr": null
+      }
+    ],
+    [
+      "dialysis dry BMI not actual",
+      {
+        "context": {
+          "stage": "G5D",
+          "modality": "hd",
+          "massBasis": "dry",
+          "renalSource": "KDOQI-2020",
+          "egfrMethod": "none"
+        },
+        "observations": {
+          "actualMass": {
+            "value": 90,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes"
+          },
+          "dryMass": {
+            "value": 65,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes"
+          },
+          "height": {
+            "value": 200,
+            "unit": "cm",
+            "date": "2026-12-05",
+            "usable": "yes"
+          }
+        }
+      },
+      {
+        "bmi": 16.25,
+        "protein": "blocked",
+        "risk": "not_met"
+      }
+    ],
+    [
+      "critical K outside technical range",
+      {
+        "observations": {
+          "potassium": {
+            "value": 16,
+            "unit": "mmol/L",
+            "date": "2026-12-05",
+            "usable": "yes"
+          }
+        }
+      },
+      {
+        "protein": "blocked",
+        "potassium": "review_urgent_observation"
+      }
+    ],
+    [
+      "ACR RU A4 explicit",
+      {
+        "context": {
+          "acrSource": "RU-469_3-2024"
+        },
+        "observations": {
+          "acr": {
+            "value": 2300,
+            "unit": "mg/g",
+            "date": "2026-12-05",
+            "usable": "yes"
+          }
+        }
+      },
+      {
+        "acr": "A4",
+        "protein": "candidate"
+      }
+    ],
+    [
+      "ACR KDIGO A3 explicit",
+      {
+        "context": {
+          "acrSource": "KDIGO-2024"
+        },
+        "observations": {
+          "acr": {
+            "value": 2300,
+            "unit": "mg/g",
+            "date": "2026-12-05",
+            "usable": "yes"
+          }
+        }
+      },
+      {
+        "acr": "A3",
+        "protein": "candidate"
+      }
+    ],
+    [
+      "ACR source missing",
+      {
+        "observations": {
+          "acr": {
+            "value": 2300,
+            "unit": "mg/g",
+            "date": "2026-12-05",
+            "usable": "yes"
+          }
+        }
+      },
+      {
+        "acr": null,
+        "protein": "candidate"
+      }
+    ],
+    [
+      "stage4 GLIM severity retained during support block",
+      {
+        "nutrition": {
+          "screening": "positive",
+          "lossWithin6mPct": 11,
+          "loss3to6mPct": 11,
+          "inflammationCriterion": "yes"
+        }
+      },
+      {
+        "protein": "blocked",
+        "severity": "severe_supported"
+      }
+    ],
+    [
+      "stage4 severe low K",
+      {
+        "observations": {
+          "potassium": {
+            "value": 2.4,
+            "unit": "mmol/L",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "lowerRef": 3.5
+          }
+        }
+      },
+      {
+        "potassium": "urgent",
+        "protein": "blocked",
+        "risk": "high"
+      }
+    ],
+    [
+      "stage4 old severe low K",
+      {
+        "observations": {
+          "potassium": {
+            "value": 2.4,
+            "unit": "mmol/L",
+            "date": "2026-12-05",
+            "usable": "no",
+            "lowerRef": 3.5
+          }
+        }
+      },
+      {
+        "potassium": "review_urgent_observation",
+        "protein": "blocked"
+      }
+    ],
+    [
+      "stage4 low K urgent despite invalid BMI",
+      {
+        "demographics": {
+          "age": null
+        },
+        "observations": {
+          "potassium": {
+            "value": 2,
+            "unit": "mmol/L",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "lowerRef": 3.5
+          }
+        }
+      },
+      {
+        "potassium": "urgent",
+        "protein": "blocked"
+      }
+    ],
+    [
+      "stage4 K2.5 not severe threshold",
+      {
+        "observations": {
+          "potassium": {
+            "value": 2.5,
+            "unit": "mmol/L",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "lowerRef": 3.5
+          }
+        }
+      },
+      {
+        "potassium": "blocked",
+        "protein": "blocked",
+        "risk": "high"
+      }
+    ],
+    [
+      "stage4 out of range low K preserved",
+      {
+        "observations": {
+          "potassium": {
+            "value": 0.01,
+            "unit": "mmol/L",
+            "date": "2026-12-05",
+            "usable": "yes"
+          }
+        }
+      },
+      {
+        "potassium": "review_urgent_observation",
+        "protein": "blocked"
+      }
+    ],
+    [
+      "stage4 KDIGO diabetes protein explicit",
+      {
+        "context": {
+          "diabetes": "yes",
+          "renalSource": "KDIGO-2022-DM",
+          "electrolyteSource": "KDIGO-2022-DM"
+        }
+      },
+      {
+        "protein": "candidate",
+        "proteinMin": 56,
+        "proteinMax": 56,
+        "energy": "review",
+        "sodium": "candidate",
+        "sodiumMax": 2
+      }
+    ],
+    [
+      "stage4 KDIGO diabetes no diabetes",
+      {
+        "context": {
+          "renalSource": "KDIGO-2022-DM",
+          "electrolyteSource": "KDIGO-2022-DM"
+        }
+      },
+      {
+        "protein": "review",
+        "sodium": "review"
+      }
+    ],
+    [
+      "stage4 KDIGO DM dialysis",
+      {
+        "context": {
+          "diabetes": "yes",
+          "modality": "hd",
+          "stage": "G5D",
+          "massBasis": "dry",
+          "renalSource": "KDIGO-2022-DM",
+          "electrolyteSource": "KDIGO-2022-DM",
+          "egfrMethod": "none"
+        },
+        "observations": {
+          "dryMass": {
+            "value": 65,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes"
+          }
+        }
+      },
+      {
+        "protein": "candidate",
+        "proteinMin": 65,
+        "proteinMax": 78,
+        "energy": "review",
+        "sodium": "candidate",
+        "sodiumMax": 2
+      }
+    ],
+    [
+      "stage4 KDIGO DM frailty conflict",
+      {
+        "context": {
+          "diabetes": "yes",
+          "frailty": "yes",
+          "renalSource": "KDIGO-2022-DM"
+        }
+      },
+      {
+        "protein": "conflict"
+      }
+    ],
+    [
+      "stage4 KDIGO DM sodium wasting",
+      {
+        "context": {
+          "diabetes": "yes",
+          "renalSource": "KDIGO-2022-DM",
+          "electrolyteSource": "KDIGO-2022-DM",
+          "saltWasting": "yes"
+        }
+      },
+      {
+        "protein": "candidate",
+        "sodium": "review"
+      }
+    ],
+    [
+      "stage4 KDIGO DM glucose therapy not calculated",
+      {
+        "context": {
+          "diabetes": "yes",
+          "renalSource": "KDIGO-2022-DM"
+        },
+        "nutrition": {
+          "lowIntakeDays": 12,
+          "negligibleDays": 12,
+          "halfIntakeDays": 12,
+          "lessThanHalfIntakeDays": 12,
+          "reducedIntakeDays": 12
+        }
+      },
+      {
+        "protein": "blocked",
+        "risk": "high"
+      }
+    ],
+    [
+      "stage4 young low muscle with independent eGFR",
+      {
+        "demographics": {
+          "age": 45
+        },
+        "observations": {
+          "asm": {
+            "value": 18,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "method": "DXA",
+            "metric": "ASMI"
+          },
+          "reportedEgfr": {
+            "value": 10,
+            "unit": "mL/min/1.73m2",
+            "date": "2026-12-05",
+            "usable": "yes"
+          }
+        },
+        "function": {
+          "glimMassMode": "reviewed-cutoff",
+          "glimMassCutoff": 7,
+          "glimMassCutoffUnit": "kg/m2",
+          "glimMassComparison": "lt",
+          "glimMassBasis": "Reviewed applicable ASMI cutoff"
+        }
+      },
+      {
+        "protein": "review",
+        "energy": "review",
+        "muscle": "present",
+        "egfr": null
+      }
+    ],
+    [
+      "serial stable assessed intervals",
+      {
+        "massHistory": {
+          "samples": [
+            {
+              "value": 70,
+              "unit": "kg",
+              "date": "2026-09-05",
+              "kind": "actual",
+              "comparable": "yes",
+              "unintentional": "yes"
+            },
+            {
+              "value": 70,
+              "unit": "kg",
+              "date": "2025-12-05",
+              "kind": "actual",
+              "comparable": "yes",
+              "unintentional": "yes"
+            }
+          ],
+          "coverage": {
+            "within6m": "yes",
+            "beyond6m": "yes"
+          },
+          "reviewDate": "2026-12-05"
+        },
+        "nutrition": {
+          "lossWithin6mPct": null,
+          "lossBeyond6mPct": null,
+          "loss3to6mPct": null
+        }
+      },
+      {
+        "protein": "candidate",
+        "loss6": 0,
+        "lossLong": 0,
+        "lossNICE": 0
+      }
+    ],
+    [
+      "serial six months exactly",
+      {
+        "massHistory": {
+          "samples": [
+            {
+              "value": 80,
+              "unit": "kg",
+              "date": "2026-06-05",
+              "kind": "actual",
+              "comparable": "yes",
+              "unintentional": "yes"
+            },
+            {
+              "value": 70,
+              "unit": "kg",
+              "date": "2025-12-05",
+              "kind": "actual",
+              "comparable": "yes",
+              "unintentional": "yes"
+            }
+          ],
+          "coverage": {
+            "within6m": "yes",
+            "beyond6m": "yes"
+          },
+          "reviewDate": "2026-12-05"
+        },
+        "nutrition": {
+          "lossWithin6mPct": null,
+          "lossBeyond6mPct": null,
+          "loss3to6mPct": null,
+          "screening": "positive",
+          "inflammationCriterion": "yes"
+        }
+      },
+      {
+        "loss6": 12.5,
+        "lossNICE": 12.5,
+        "lossLong": 0,
+        "severity": "severe_supported",
+        "protein": "blocked"
+      }
+    ],
+    [
+      "serial beyond six months by one day",
+      {
+        "massHistory": {
+          "samples": [
+            {
+              "value": 70,
+              "unit": "kg",
+              "date": "2026-09-05",
+              "kind": "actual",
+              "comparable": "yes",
+              "unintentional": "yes"
+            },
+            {
+              "value": 80,
+              "unit": "kg",
+              "date": "2026-06-04",
+              "kind": "actual",
+              "comparable": "yes",
+              "unintentional": "yes"
+            }
+          ],
+          "coverage": {
+            "within6m": "yes",
+            "beyond6m": "yes"
+          },
+          "reviewDate": "2026-12-05"
+        },
+        "nutrition": {
+          "lossWithin6mPct": null,
+          "lossBeyond6mPct": null,
+          "loss3to6mPct": null,
+          "screening": "positive",
+          "inflammationCriterion": "yes"
+        }
+      },
+      {
+        "loss6": 0,
+        "lossLong": 12.5,
+        "lossNICE": 0,
+        "severity": "moderate_supported",
+        "protein": "conflict"
+      }
+    ],
+    [
+      "serial missing long interval",
+      {
+        "massHistory": {
+          "samples": [
+            {
+              "value": 70,
+              "unit": "kg",
+              "date": "2026-09-05",
+              "kind": "actual",
+              "comparable": "yes",
+              "unintentional": "yes"
+            }
+          ],
+          "coverage": {
+            "within6m": "yes",
+            "beyond6m": "yes"
+          },
+          "reviewDate": "2026-12-05"
+        },
+        "nutrition": {
+          "lossWithin6mPct": null,
+          "lossBeyond6mPct": null,
+          "loss3to6mPct": null
+        }
+      },
+      {
+        "loss6": 0,
+        "lossLong": null,
+        "lossNICE": 0,
+        "protein": "review"
+      }
+    ],
+    [
+      "serial partial cannot imply stable",
+      {
+        "massHistory": {
+          "samples": [
+            {
+              "value": 70,
+              "unit": "kg",
+              "date": "2026-09-05",
+              "kind": "actual",
+              "comparable": "yes",
+              "unintentional": "yes"
+            }
+          ],
+          "coverage": {
+            "within6m": "unknown",
+            "beyond6m": "unknown"
+          },
+          "reviewDate": "2026-12-05"
+        },
+        "nutrition": {
+          "lossWithin6mPct": null,
+          "lossBeyond6mPct": null,
+          "loss3to6mPct": null
+        }
+      },
+      {
+        "loss6": null,
+        "lossLong": null,
+        "lossNICE": null,
+        "protein": "blocked"
+      }
+    ],
+    [
+      "serial partial marked severe positive",
+      {
+        "massHistory": {
+          "samples": [
+            {
+              "value": 90,
+              "unit": "kg",
+              "date": "2026-10-05",
+              "kind": "actual",
+              "comparable": "yes",
+              "unintentional": "yes"
+            }
+          ],
+          "coverage": {
+            "within6m": "unknown",
+            "beyond6m": "unknown"
+          },
+          "reviewDate": "2026-12-05"
+        },
+        "nutrition": {
+          "lossWithin6mPct": null,
+          "lossBeyond6mPct": null,
+          "loss3to6mPct": null
+        }
+      },
+      {
+        "loss6": 22.22222222222222,
+        "lossNICE": 22.22222222222222,
+        "risk": "high",
+        "protein": "blocked"
+      }
+    ],
+    [
+      "serial intentional loss not unintentional",
+      {
+        "massHistory": {
+          "samples": [
+            {
+              "value": 80,
+              "unit": "kg",
+              "date": "2026-09-05",
+              "kind": "actual",
+              "comparable": "yes",
+              "unintentional": "no"
+            },
+            {
+              "value": 70,
+              "unit": "kg",
+              "date": "2025-12-05",
+              "kind": "actual",
+              "comparable": "yes",
+              "unintentional": "yes"
+            }
+          ],
+          "coverage": {
+            "within6m": "yes",
+            "beyond6m": "yes"
+          },
+          "reviewDate": "2026-12-05"
+        },
+        "nutrition": {
+          "lossWithin6mPct": null,
+          "lossBeyond6mPct": null,
+          "loss3to6mPct": null
+        }
+      },
+      {
+        "loss6": 0,
+        "lossNICE": 0,
+        "protein": "candidate"
+      }
+    ],
+    [
+      "serial mixed intent unknown",
+      {
+        "massHistory": {
+          "samples": [
+            {
+              "value": 80,
+              "unit": "kg",
+              "date": "2026-09-05",
+              "kind": "actual",
+              "comparable": "yes",
+              "unintentional": "unknown"
+            },
+            {
+              "value": 70,
+              "unit": "kg",
+              "date": "2025-12-05",
+              "kind": "actual",
+              "comparable": "yes",
+              "unintentional": "yes"
+            }
+          ],
+          "coverage": {
+            "within6m": "yes",
+            "beyond6m": "yes"
+          },
+          "reviewDate": "2026-12-05"
+        },
+        "nutrition": {
+          "lossWithin6mPct": null,
+          "lossBeyond6mPct": null,
+          "loss3to6mPct": null
+        }
+      },
+      {
+        "loss6": null,
+        "lossNICE": null,
+        "protein": "blocked"
+      }
+    ],
+    [
+      "serial edema invalid actual comparison",
+      {
+        "context": {
+          "edema": "yes",
+          "massBasis": "dry"
+        },
+        "observations": {
+          "dryMass": {
+            "value": 65,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes"
+          }
+        },
+        "massHistory": {
+          "samples": [
+            {
+              "value": 70,
+              "unit": "kg",
+              "date": "2026-09-05",
+              "kind": "actual",
+              "comparable": "yes",
+              "unintentional": "yes"
+            },
+            {
+              "value": 70,
+              "unit": "kg",
+              "date": "2025-12-05",
+              "kind": "actual",
+              "comparable": "yes",
+              "unintentional": "yes"
+            }
+          ],
+          "coverage": {
+            "within6m": "yes",
+            "beyond6m": "yes"
+          },
+          "reviewDate": "2026-12-05"
+        },
+        "nutrition": {
+          "lossWithin6mPct": null,
+          "lossBeyond6mPct": null,
+          "loss3to6mPct": null
+        }
+      },
+      {
+        "loss6": null,
+        "lossNICE": null,
+        "protein": "blocked"
+      }
+    ],
+    [
+      "serial dialysis compares dry weight",
+      {
+        "context": {
+          "stage": "G5D",
+          "modality": "hd",
+          "massBasis": "dry",
+          "renalSource": "KDOQI-2020",
+          "egfrMethod": "none"
+        },
+        "observations": {
+          "dryMass": {
+            "value": 65,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes"
+          }
+        },
+        "massHistory": {
+          "samples": [
+            {
+              "value": 65,
+              "unit": "kg",
+              "date": "2026-09-05",
+              "kind": "dry",
+              "comparable": "yes",
+              "unintentional": "yes"
+            },
+            {
+              "value": 65,
+              "unit": "kg",
+              "date": "2025-12-05",
+              "kind": "dry",
+              "comparable": "yes",
+              "unintentional": "yes"
+            }
+          ],
+          "coverage": {
+            "within6m": "yes",
+            "beyond6m": "yes"
+          },
+          "reviewDate": "2026-12-05"
+        },
+        "nutrition": {
+          "lossWithin6mPct": null,
+          "lossBeyond6mPct": null,
+          "loss3to6mPct": null
+        }
+      },
+      {
+        "loss6": 0,
+        "lossLong": 0,
+        "protein": "candidate",
+        "proteinMin": 65
+      }
+    ],
+    [
+      "serial prior measurement in future",
+      {
+        "massHistory": {
+          "samples": [
+            {
+              "value": 70,
+              "unit": "kg",
+              "date": "2026-12-06",
+              "kind": "actual",
+              "comparable": "yes",
+              "unintentional": "yes"
+            }
+          ],
+          "coverage": {
+            "within6m": "yes",
+            "beyond6m": "yes"
+          },
+          "reviewDate": "2026-12-05"
+        },
+        "nutrition": {
+          "lossWithin6mPct": null,
+          "lossBeyond6mPct": null,
+          "loss3to6mPct": null
+        }
+      },
+      {
+        "protein": "blocked"
+      }
+    ],
+    [
+      "serial no silent manual fallback",
+      {
+        "massHistory": {
+          "samples": [],
+          "coverage": {
+            "within6m": "yes",
+            "beyond6m": "yes"
+          },
+          "reviewDate": "2026-12-05"
+        },
+        "nutrition": {
+          "lossWithin6mPct": 0,
+          "lossBeyond6mPct": 0,
+          "loss3to6mPct": 0
+        }
+      },
+      {
+        "protein": "blocked",
+        "loss6": null
+      }
+    ],
+    [
+      "serial conflicting duplicate date",
+      {
+        "massHistory": {
+          "samples": [
+            {
+              "value": 70,
+              "unit": "kg",
+              "date": "2026-09-05",
+              "kind": "actual",
+              "comparable": "yes",
+              "unintentional": "yes"
+            },
+            {
+              "value": 80,
+              "unit": "kg",
+              "date": "2026-09-05",
+              "kind": "actual",
+              "comparable": "yes",
+              "unintentional": "yes"
+            }
+          ],
+          "coverage": {
+            "within6m": "yes",
+            "beyond6m": "yes"
+          },
+          "reviewDate": "2026-12-05"
+        },
+        "nutrition": {
+          "lossWithin6mPct": null,
+          "lossBeyond6mPct": null,
+          "loss3to6mPct": null
+        }
+      },
+      {
+        "protein": "blocked"
+      }
+    ],
+    [
+      "serial old review not current",
+      {
+        "massHistory": {
+          "samples": [
+            {
+              "value": 70,
+              "unit": "kg",
+              "date": "2026-09-05",
+              "kind": "actual",
+              "comparable": "yes",
+              "unintentional": "yes"
+            },
+            {
+              "value": 70,
+              "unit": "kg",
+              "date": "2025-12-05",
+              "kind": "actual",
+              "comparable": "yes",
+              "unintentional": "yes"
+            }
+          ],
+          "coverage": {
+            "within6m": "yes",
+            "beyond6m": "yes"
+          },
+          "reviewDate": "2026-12-04"
+        },
+        "nutrition": {
+          "lossWithin6mPct": null,
+          "lossBeyond6mPct": null,
+          "loss3to6mPct": null
+        }
+      },
+      {
+        "protein": "blocked",
+        "loss6": null
+      }
+    ],
+    [
+      "serial stale current measurement",
+      {
+        "massHistory": {
+          "samples": [
+            {
+              "value": 70,
+              "unit": "kg",
+              "date": "2026-09-05",
+              "kind": "actual",
+              "comparable": "yes",
+              "unintentional": "yes"
+            },
+            {
+              "value": 70,
+              "unit": "kg",
+              "date": "2025-12-05",
+              "kind": "actual",
+              "comparable": "yes",
+              "unintentional": "yes"
+            }
+          ],
+          "coverage": {
+            "within6m": "yes",
+            "beyond6m": "yes"
+          },
+          "reviewDate": "2026-12-05"
+        },
+        "observations": {
+          "actualMass": {
+            "value": 70,
+            "unit": "kg",
+            "date": "2026-12-04",
+            "usable": "yes"
+          }
+        },
+        "nutrition": {
+          "lossWithin6mPct": null,
+          "lossBeyond6mPct": null,
+          "loss3to6mPct": null
+        }
+      },
+      {
+        "protein": "blocked",
+        "loss6": null
+      }
+    ],
+    [
+      "DM excess weight actual not automatic",
+      {
+        "context": {
+          "diabetes": "yes",
+          "renalSource": "KDIGO-2022-DM",
+          "electrolyteSource": "KDIGO-2022-DM"
+        },
+        "observations": {
+          "actualMass": {
+            "value": 100,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes"
+          }
+        }
+      },
+      {
+        "protein": "review",
+        "sodium": "candidate"
+      }
+    ],
+    [
+      "DM normalized reference protein only",
+      {
+        "context": {
+          "diabetes": "yes",
+          "renalSource": "KDIGO-2022-DM",
+          "electrolyteSource": "KDIGO-2022-DM"
+        },
+        "observations": {
+          "actualMass": {
+            "value": 100,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes"
+          }
+        },
+        "massPlan": {
+          "protein": {
+            "kind": "normalized",
+            "referenceBMI": 24,
+            "reference": "Synthetic test reference: median BMI from clinician-selected population table",
+            "applicable": "yes"
+          }
+        }
+      },
+      {
+        "protein": "candidate",
+        "proteinMin": 58.8,
+        "proteinMax": 58.8,
+        "proteinMass": 73.5,
+        "energy": "review",
+        "bmi": 32.6530612244898
+      }
+    ],
+    [
+      "DM ideal documented mass",
+      {
+        "context": {
+          "diabetes": "yes",
+          "renalSource": "KDIGO-2022-DM",
+          "electrolyteSource": "KDIGO-2022-DM"
+        },
+        "observations": {
+          "actualMass": {
+            "value": 100,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes"
+          },
+          "clinicianMass": {
+            "value": 65,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes"
+          }
+        },
+        "massPlan": {
+          "protein": {
+            "kind": "ideal",
+            "reference": "Synthetic clinician-reviewed ideal weight calculation",
+            "applicable": "yes"
+          }
+        }
+      },
+      {
+        "protein": "candidate",
+        "proteinMin": 52,
+        "proteinMass": 65
+      }
+    ],
+    [
+      "DM reference not confirmed",
+      {
+        "context": {
+          "diabetes": "yes",
+          "renalSource": "KDIGO-2022-DM",
+          "electrolyteSource": "KDIGO-2022-DM"
+        },
+        "observations": {
+          "actualMass": {
+            "value": 100,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes"
+          }
+        },
+        "massPlan": {
+          "protein": {
+            "kind": "normalized",
+            "referenceBMI": 24,
+            "reference": "Synthetic test reference: median BMI from clinician-selected population table",
+            "applicable": "unknown"
+          }
+        }
+      },
+      {
+        "protein": "review",
+        "sodium": "candidate"
+      }
+    ],
+    [
+      "DM no arbitrary median",
+      {
+        "context": {
+          "diabetes": "yes",
+          "renalSource": "KDIGO-2022-DM",
+          "electrolyteSource": "KDIGO-2022-DM"
+        },
+        "observations": {
+          "actualMass": {
+            "value": 100,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes"
+          }
+        },
+        "massPlan": {
+          "protein": {
+            "kind": "normalized",
+            "referenceBMI": 24,
+            "applicable": "yes"
+          }
+        }
+      },
+      {
+        "protein": "review"
+      }
+    ],
+    [
+      "DM corrected mass not automatically justified",
+      {
+        "context": {
+          "diabetes": "yes",
+          "renalSource": "KDIGO-2022-DM",
+          "electrolyteSource": "KDIGO-2022-DM"
+        },
+        "observations": {
+          "actualMass": {
+            "value": 100,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes"
+          },
+          "clinicianMass": {
+            "value": 80,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes"
+          }
+        },
+        "massPlan": {
+          "protein": {
+            "kind": "adjusted",
+            "reference": "Unknown formula",
+            "applicable": "yes"
+          }
+        }
+      },
+      {
+        "protein": "review"
+      }
+    ],
+    [
+      "DM normalized mass not for HD",
+      {
+        "context": {
+          "diabetes": "yes",
+          "renalSource": "KDIGO-2022-DM",
+          "electrolyteSource": "KDIGO-2022-DM",
+          "stage": "G5D",
+          "modality": "hd",
+          "massBasis": "dry",
+          "egfrMethod": "none"
+        },
+        "observations": {
+          "dryMass": {
+            "value": 65,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes"
+          }
+        },
+        "massPlan": {
+          "protein": {
+            "kind": "normalized",
+            "referenceBMI": 24,
+            "reference": "Synthetic test reference: median BMI from clinician-selected population table",
+            "applicable": "yes"
+          }
+        }
+      },
+      {
+        "protein": "review"
+      }
+    ],
+    [
+      "DM normalized mass no contraindication bypass",
+      {
+        "context": {
+          "diabetes": "yes",
+          "renalSource": "KDIGO-2022-DM",
+          "electrolyteSource": "KDIGO-2022-DM",
+          "frailty": "yes"
+        },
+        "observations": {
+          "actualMass": {
+            "value": 100,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes"
+          }
+        },
+        "massPlan": {
+          "protein": {
+            "kind": "normalized",
+            "referenceBMI": 24,
+            "reference": "Synthetic test reference: median BMI from clinician-selected population table",
+            "applicable": "yes"
+          }
+        }
+      },
+      {
+        "protein": "conflict"
+      }
+    ],
+    [
+      "DM normalized mass cannot substitute for BMI",
+      {
+        "context": {
+          "diabetes": "yes",
+          "renalSource": "KDIGO-2022-DM",
+          "electrolyteSource": "KDIGO-2022-DM",
+          "bmiReliable": "unknown"
+        },
+        "observations": {
+          "actualMass": {
+            "value": 100,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes"
+          }
+        },
+        "massPlan": {
+          "protein": {
+            "kind": "normalized",
+            "referenceBMI": 24,
+            "reference": "Synthetic test reference: median BMI from clinician-selected population table",
+            "applicable": "yes"
+          }
+        }
+      },
+      {
+        "protein": "blocked"
+      }
+    ],
+    [
+      "DM supplied reference above actual rejected",
+      {
+        "context": {
+          "diabetes": "yes",
+          "renalSource": "KDIGO-2022-DM",
+          "electrolyteSource": "KDIGO-2022-DM"
+        },
+        "observations": {
+          "actualMass": {
+            "value": 100,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes"
+          }
+        },
+        "massPlan": {
+          "protein": {
+            "kind": "normalized",
+            "referenceBMI": 40,
+            "reference": "Synthetic test reference: median BMI from clinician-selected population table",
+            "applicable": "yes"
+          }
+        }
+      },
+      {
+        "protein": "review"
+      }
+    ],
+    [
+      "RU obesity cannot use actual weight automatically",
+      {
+        "observations": {
+          "actualMass": {
+            "value": 100,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes"
+          }
+        }
+      },
+      {
+        "protein": "review",
+        "energy": "review",
+        "sodium": "candidate"
+      }
+    ],
+    [
+      "RU documented clinician mass for obesity",
+      {
+        "context": {
+          "massBasis": "recommended"
+        },
+        "observations": {
+          "actualMass": {
+            "value": 100,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes"
+          },
+          "clinicianMass": {
+            "value": 80,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes"
+          }
+        },
+        "massPlan": {
+          "protein": {
+            "kind": "adjusted",
+            "reference": "Synthetic reviewed source and individual correction",
+            "applicable": "yes"
+          },
+          "energy": {
+            "kind": "adjusted",
+            "reference": "Synthetic reviewed energy mass",
+            "applicable": "yes"
+          }
+        }
+      },
+      {
+        "protein": "candidate",
+        "proteinMax": 64,
+        "energy": "candidate"
+      }
+    ],
+    [
+      "RU documented mass only protein not energy",
+      {
+        "context": {
+          "massBasis": "recommended"
+        },
+        "observations": {
+          "actualMass": {
+            "value": 100,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes"
+          },
+          "clinicianMass": {
+            "value": 80,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes"
+          }
+        },
+        "massPlan": {
+          "protein": {
+            "kind": "adjusted",
+            "reference": "Synthetic reviewed source and individual correction",
+            "applicable": "yes"
+          }
+        }
+      },
+      {
+        "protein": "candidate",
+        "proteinMax": 64,
+        "energy": "review"
+      }
+    ],
+    [
+      "RU unlabelled clinician mass not enough",
+      {
+        "context": {
+          "massBasis": "recommended"
+        },
+        "observations": {
+          "actualMass": {
+            "value": 100,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes"
+          },
+          "clinicianMass": {
+            "value": 80,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes"
+          }
+        }
+      },
+      {
+        "protein": "review",
+        "energy": "review"
+      }
+    ],
+    [
+      "SO absolute muscle preserved but relative low",
+      {
+        "observations": {
+          "actualMass": {
+            "value": 100,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes"
+          },
+          "asm": {
+            "value": 24,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "method": "DXA",
+            "metric": "ASMI",
+            "quantity": "ALM"
+          },
+          "fatPct": {
+            "value": 35,
+            "unit": "%",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "method": "DXA"
+          },
+          "grip": {
+            "value": 20,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes"
+          }
+        },
+        "sarcopenicObesity": {
+          "screenBMI": {
+            "cutoff": 25,
+            "unit": "kg/m2",
+            "op": "ge",
+            "source": "Synthetic case-specific validated reference (test only)",
+            "applicable": "yes"
+          },
+          "strength": {
+            "cutoff": 25,
+            "unit": "kg",
+            "op": "lt",
+            "source": "Synthetic case-specific validated reference (test only)",
+            "applicable": "yes",
+            "test": "grip"
+          },
+          "fat": {
+            "cutoff": 30,
+            "unit": "%",
+            "op": "gt",
+            "source": "Synthetic case-specific validated reference (test only)",
+            "applicable": "yes"
+          },
+          "muscle": {
+            "cutoff": 25,
+            "unit": "%",
+            "op": "lt",
+            "source": "Synthetic case-specific validated reference (test only)",
+            "applicable": "yes"
+          },
+          "complications": "unknown"
+        }
+      },
+      {
+        "so": "criteria_met",
+        "soEvidence": "criteria_met",
+        "relativeALM": 24,
+        "soStage": "unknown",
+        "sarc": "probable_not_confirmed",
+        "protein": "conflict",
+        "sodium": "candidate"
+      }
+    ],
+    [
+      "SO age below 60",
+      {
+        "demographics": {
+          "age": 45
+        },
+        "observations": {
+          "actualMass": {
+            "value": 100,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes"
+          },
+          "asm": {
+            "value": 24,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "method": "DXA",
+            "metric": "ASMI",
+            "quantity": "ALM"
+          },
+          "fatPct": {
+            "value": 35,
+            "unit": "%",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "method": "DXA"
+          },
+          "grip": {
+            "value": 20,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes"
+          }
+        },
+        "sarcopenicObesity": {
+          "screenBMI": {
+            "cutoff": 25,
+            "unit": "kg/m2",
+            "op": "ge",
+            "source": "Synthetic case-specific validated reference (test only)",
+            "applicable": "yes"
+          },
+          "strength": {
+            "cutoff": 25,
+            "unit": "kg",
+            "op": "lt",
+            "source": "Synthetic case-specific validated reference (test only)",
+            "applicable": "yes",
+            "test": "grip"
+          },
+          "fat": {
+            "cutoff": 30,
+            "unit": "%",
+            "op": "gt",
+            "source": "Synthetic case-specific validated reference (test only)",
+            "applicable": "yes"
+          },
+          "muscle": {
+            "cutoff": 25,
+            "unit": "%",
+            "op": "lt",
+            "source": "Synthetic case-specific validated reference (test only)",
+            "applicable": "yes"
+          },
+          "complications": "unknown"
+        }
+      },
+      {
+        "so": "criteria_met",
+        "relativeALM": 24,
+        "sarc": "unsupported",
+        "protein": "conflict"
+      }
+    ],
+    [
+      "SO high BMI low strength without fat cannot confirm",
+      {
+        "observations": {
+          "actualMass": {
+            "value": 100,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes"
+          },
+          "asm": {
+            "value": 24,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "method": "DXA",
+            "metric": "ASMI",
+            "quantity": "ALM"
+          },
+          "fatPct": null,
+          "grip": {
+            "value": 20,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes"
+          }
+        },
+        "sarcopenicObesity": {
+          "screenBMI": {
+            "cutoff": 25,
+            "unit": "kg/m2",
+            "op": "ge",
+            "source": "Synthetic case-specific validated reference (test only)",
+            "applicable": "yes"
+          },
+          "strength": {
+            "cutoff": 25,
+            "unit": "kg",
+            "op": "lt",
+            "source": "Synthetic case-specific validated reference (test only)",
+            "applicable": "yes",
+            "test": "grip"
+          },
+          "fat": {
+            "cutoff": 30,
+            "unit": "%",
+            "op": "gt",
+            "source": "Synthetic case-specific validated reference (test only)",
+            "applicable": "yes"
+          },
+          "muscle": {
+            "cutoff": 25,
+            "unit": "%",
+            "op": "lt",
+            "source": "Synthetic case-specific validated reference (test only)",
+            "applicable": "yes"
+          },
+          "complications": "unknown"
+        }
+      },
+      {
+        "so": "incomplete",
+        "soEvidence": "incomplete",
+        "protein": "review"
+      }
+    ],
+    [
+      "SO high BMI low strength normal relative ALM",
+      {
+        "observations": {
+          "actualMass": {
+            "value": 100,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes"
+          },
+          "asm": {
+            "value": 30,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "method": "DXA",
+            "metric": "ASMI",
+            "quantity": "ALM"
+          },
+          "fatPct": {
+            "value": 35,
+            "unit": "%",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "method": "DXA"
+          },
+          "grip": {
+            "value": 20,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes"
+          }
+        },
+        "sarcopenicObesity": {
+          "screenBMI": {
+            "cutoff": 25,
+            "unit": "kg/m2",
+            "op": "ge",
+            "source": "Synthetic case-specific validated reference (test only)",
+            "applicable": "yes"
+          },
+          "strength": {
+            "cutoff": 25,
+            "unit": "kg",
+            "op": "lt",
+            "source": "Synthetic case-specific validated reference (test only)",
+            "applicable": "yes",
+            "test": "grip"
+          },
+          "fat": {
+            "cutoff": 30,
+            "unit": "%",
+            "op": "gt",
+            "source": "Synthetic case-specific validated reference (test only)",
+            "applicable": "yes"
+          },
+          "muscle": {
+            "cutoff": 25,
+            "unit": "%",
+            "op": "lt",
+            "source": "Synthetic case-specific validated reference (test only)",
+            "applicable": "yes"
+          },
+          "complications": "unknown"
+        }
+      },
+      {
+        "so": "criteria_not_met",
+        "soEvidence": "criteria_not_met"
+      }
+    ],
+    [
+      "SO muscle strength not reduced",
+      {
+        "observations": {
+          "actualMass": {
+            "value": 100,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes"
+          },
+          "asm": {
+            "value": 24,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "method": "DXA",
+            "metric": "ASMI",
+            "quantity": "ALM"
+          },
+          "fatPct": {
+            "value": 35,
+            "unit": "%",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "method": "DXA"
+          },
+          "grip": {
+            "value": 30,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes"
+          }
+        },
+        "sarcopenicObesity": {
+          "screenBMI": {
+            "cutoff": 25,
+            "unit": "kg/m2",
+            "op": "ge",
+            "source": "Synthetic case-specific validated reference (test only)",
+            "applicable": "yes"
+          },
+          "strength": {
+            "cutoff": 25,
+            "unit": "kg",
+            "op": "lt",
+            "source": "Synthetic case-specific validated reference (test only)",
+            "applicable": "yes",
+            "test": "grip"
+          },
+          "fat": {
+            "cutoff": 30,
+            "unit": "%",
+            "op": "gt",
+            "source": "Synthetic case-specific validated reference (test only)",
+            "applicable": "yes"
+          },
+          "muscle": {
+            "cutoff": 25,
+            "unit": "%",
+            "op": "lt",
+            "source": "Synthetic case-specific validated reference (test only)",
+            "applicable": "yes"
+          },
+          "complications": "unknown"
+        }
+      },
+      {
+        "so": "low_strength_not_demonstrated",
+        "soEvidence": "criteria_not_met"
+      }
+    ],
+    [
+      "SO wrong composition quantity",
+      {
+        "observations": {
+          "actualMass": {
+            "value": 100,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes"
+          },
+          "asm": {
+            "value": 24,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "method": "DXA",
+            "metric": "ASMI",
+            "quantity": "ASMM"
+          },
+          "fatPct": {
+            "value": 35,
+            "unit": "%",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "method": "DXA"
+          },
+          "grip": {
+            "value": 20,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes"
+          }
+        },
+        "sarcopenicObesity": {
+          "screenBMI": {
+            "cutoff": 25,
+            "unit": "kg/m2",
+            "op": "ge",
+            "source": "Synthetic case-specific validated reference (test only)",
+            "applicable": "yes"
+          },
+          "strength": {
+            "cutoff": 25,
+            "unit": "kg",
+            "op": "lt",
+            "source": "Synthetic case-specific validated reference (test only)",
+            "applicable": "yes",
+            "test": "grip"
+          },
+          "fat": {
+            "cutoff": 30,
+            "unit": "%",
+            "op": "gt",
+            "source": "Synthetic case-specific validated reference (test only)",
+            "applicable": "yes"
+          },
+          "muscle": {
+            "cutoff": 25,
+            "unit": "%",
+            "op": "lt",
+            "source": "Synthetic case-specific validated reference (test only)",
+            "applicable": "yes"
+          },
+          "complications": "unknown"
+        }
+      },
+      {
+        "so": "incomplete"
+      }
+    ],
+    [
+      "SO measured fat and ALM dates mismatch",
+      {
+        "observations": {
+          "actualMass": {
+            "value": 100,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes"
+          },
+          "asm": {
+            "value": 24,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "method": "DXA",
+            "metric": "ASMI",
+            "quantity": "ALM"
+          },
+          "fatPct": {
+            "value": 35,
+            "unit": "%",
+            "date": "2026-12-01",
+            "usable": "yes",
+            "method": "DXA"
+          },
+          "grip": {
+            "value": 20,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes"
+          }
+        },
+        "sarcopenicObesity": {
+          "screenBMI": {
+            "cutoff": 25,
+            "unit": "kg/m2",
+            "op": "ge",
+            "source": "Synthetic case-specific validated reference (test only)",
+            "applicable": "yes"
+          },
+          "strength": {
+            "cutoff": 25,
+            "unit": "kg",
+            "op": "lt",
+            "source": "Synthetic case-specific validated reference (test only)",
+            "applicable": "yes",
+            "test": "grip"
+          },
+          "fat": {
+            "cutoff": 30,
+            "unit": "%",
+            "op": "gt",
+            "source": "Synthetic case-specific validated reference (test only)",
+            "applicable": "yes"
+          },
+          "muscle": {
+            "cutoff": 25,
+            "unit": "%",
+            "op": "lt",
+            "source": "Synthetic case-specific validated reference (test only)",
+            "applicable": "yes"
+          },
+          "complications": "unknown"
+        }
+      },
+      {
+        "so": "incomplete"
+      }
+    ],
+    [
+      "SO altered hydration BIA not used",
+      {
+        "context": {
+          "edema": "yes",
+          "hydrationStable": "no",
+          "massBasis": "dry"
+        },
+        "observations": {
+          "actualMass": {
+            "value": 100,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes"
+          },
+          "asm": {
+            "value": 24,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "method": "BIA",
+            "metric": "ASMI",
+            "quantity": "ALM"
+          },
+          "fatPct": {
+            "value": 35,
+            "unit": "%",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "method": "BIA"
+          },
+          "grip": {
+            "value": 20,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes"
+          },
+          "dryMass": {
+            "value": 90,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes"
+          }
+        },
+        "sarcopenicObesity": {
+          "screenBMI": {
+            "cutoff": 25,
+            "unit": "kg/m2",
+            "op": "ge",
+            "source": "Synthetic case-specific validated reference (test only)",
+            "applicable": "yes"
+          },
+          "strength": {
+            "cutoff": 25,
+            "unit": "kg",
+            "op": "lt",
+            "source": "Synthetic case-specific validated reference (test only)",
+            "applicable": "yes",
+            "test": "grip"
+          },
+          "fat": {
+            "cutoff": 30,
+            "unit": "%",
+            "op": "gt",
+            "source": "Synthetic case-specific validated reference (test only)",
+            "applicable": "yes"
+          },
+          "muscle": {
+            "cutoff": 25,
+            "unit": "%",
+            "op": "lt",
+            "source": "Synthetic case-specific validated reference (test only)",
+            "applicable": "yes"
+          },
+          "complications": "unknown"
+        }
+      },
+      {
+        "so": "incomplete"
+      }
+    ],
+    [
+      "SO fat reference unknown",
+      {
+        "observations": {
+          "actualMass": {
+            "value": 100,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes"
+          },
+          "asm": {
+            "value": 24,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "method": "DXA",
+            "metric": "ASMI",
+            "quantity": "ALM"
+          },
+          "fatPct": {
+            "value": 35,
+            "unit": "%",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "method": "DXA"
+          },
+          "grip": {
+            "value": 20,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes"
+          }
+        },
+        "sarcopenicObesity": {
+          "screenBMI": {
+            "cutoff": 25,
+            "unit": "kg/m2",
+            "op": "ge",
+            "source": "Synthetic case-specific validated reference (test only)",
+            "applicable": "yes"
+          },
+          "strength": {
+            "cutoff": 25,
+            "unit": "kg",
+            "op": "lt",
+            "source": "Synthetic case-specific validated reference (test only)",
+            "applicable": "yes",
+            "test": "grip"
+          },
+          "fat": {
+            "cutoff": 30,
+            "unit": "%",
+            "op": "gt",
+            "source": "Synthetic case-specific validated reference (test only)",
+            "applicable": "unknown"
+          },
+          "muscle": {
+            "cutoff": 25,
+            "unit": "%",
+            "op": "lt",
+            "source": "Synthetic case-specific validated reference (test only)",
+            "applicable": "yes"
+          },
+          "complications": "unknown"
+        }
+      },
+      {
+        "so": "incomplete"
+      }
+    ],
+    [
+      "SO strict fat cutoff equality",
+      {
+        "observations": {
+          "actualMass": {
+            "value": 100,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes"
+          },
+          "asm": {
+            "value": 24,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "method": "DXA",
+            "metric": "ASMI",
+            "quantity": "ALM"
+          },
+          "fatPct": {
+            "value": 30,
+            "unit": "%",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "method": "DXA"
+          },
+          "grip": {
+            "value": 20,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes"
+          }
+        },
+        "sarcopenicObesity": {
+          "screenBMI": {
+            "cutoff": 25,
+            "unit": "kg/m2",
+            "op": "ge",
+            "source": "Synthetic case-specific validated reference (test only)",
+            "applicable": "yes"
+          },
+          "strength": {
+            "cutoff": 25,
+            "unit": "kg",
+            "op": "lt",
+            "source": "Synthetic case-specific validated reference (test only)",
+            "applicable": "yes",
+            "test": "grip"
+          },
+          "fat": {
+            "cutoff": 30,
+            "unit": "%",
+            "op": "gt",
+            "source": "Synthetic case-specific validated reference (test only)",
+            "applicable": "yes"
+          },
+          "muscle": {
+            "cutoff": 25,
+            "unit": "%",
+            "op": "lt",
+            "source": "Synthetic case-specific validated reference (test only)",
+            "applicable": "yes"
+          },
+          "complications": "unknown"
+        }
+      },
+      {
+        "so": "criteria_not_met"
+      }
+    ],
+    [
+      "SO invalid unit does not confirm",
+      {
+        "observations": {
+          "actualMass": {
+            "value": 100,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes"
+          },
+          "asm": {
+            "value": 24,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "method": "DXA",
+            "metric": "ASMI",
+            "quantity": "ALM"
+          },
+          "fatPct": {
+            "value": 35,
+            "unit": "%",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "method": "DXA"
+          },
+          "grip": {
+            "value": 20,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes"
+          }
+        },
+        "sarcopenicObesity": {
+          "screenBMI": {
+            "cutoff": 25,
+            "unit": "kg/m2",
+            "op": "ge",
+            "source": "Synthetic case-specific validated reference (test only)",
+            "applicable": "yes"
+          },
+          "strength": {
+            "cutoff": 25,
+            "unit": "kg",
+            "op": "lt",
+            "source": "Synthetic case-specific validated reference (test only)",
+            "applicable": "yes",
+            "test": "grip"
+          },
+          "fat": {
+            "cutoff": 30,
+            "unit": "%",
+            "op": "gt",
+            "source": "Synthetic case-specific validated reference (test only)",
+            "applicable": "yes"
+          },
+          "muscle": {
+            "cutoff": 25,
+            "unit": "kg/m2",
+            "op": "lt",
+            "source": "Synthetic case-specific validated reference (test only)",
+            "applicable": "yes"
+          },
+          "complications": "unknown"
+        }
+      },
+      {
+        "so": "invalid"
+      }
+    ],
+    [
+      "SO stage 2 needs attributed complications",
+      {
+        "observations": {
+          "actualMass": {
+            "value": 100,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes"
+          },
+          "asm": {
+            "value": 24,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "method": "DXA",
+            "metric": "ASMI",
+            "quantity": "ALM"
+          },
+          "fatPct": {
+            "value": 35,
+            "unit": "%",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "method": "DXA"
+          },
+          "grip": {
+            "value": 20,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes"
+          }
+        },
+        "sarcopenicObesity": {
+          "screenBMI": {
+            "cutoff": 25,
+            "unit": "kg/m2",
+            "op": "ge",
+            "source": "Synthetic case-specific validated reference (test only)",
+            "applicable": "yes"
+          },
+          "strength": {
+            "cutoff": 25,
+            "unit": "kg",
+            "op": "lt",
+            "source": "Synthetic case-specific validated reference (test only)",
+            "applicable": "yes",
+            "test": "grip"
+          },
+          "fat": {
+            "cutoff": 30,
+            "unit": "%",
+            "op": "gt",
+            "source": "Synthetic case-specific validated reference (test only)",
+            "applicable": "yes"
+          },
+          "muscle": {
+            "cutoff": 25,
+            "unit": "%",
+            "op": "lt",
+            "source": "Synthetic case-specific validated reference (test only)",
+            "applicable": "yes"
+          },
+          "complications": "yes"
+        }
+      },
+      {
+        "so": "criteria_met",
+        "soStage": "stage_2_supported"
+      }
+    ],
+    [
+      "SO stage 1 explicitly assessed",
+      {
+        "observations": {
+          "actualMass": {
+            "value": 100,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes"
+          },
+          "asm": {
+            "value": 24,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "method": "DXA",
+            "metric": "ASMI",
+            "quantity": "ALM"
+          },
+          "fatPct": {
+            "value": 35,
+            "unit": "%",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "method": "DXA"
+          },
+          "grip": {
+            "value": 20,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes"
+          }
+        },
+        "sarcopenicObesity": {
+          "screenBMI": {
+            "cutoff": 25,
+            "unit": "kg/m2",
+            "op": "ge",
+            "source": "Synthetic case-specific validated reference (test only)",
+            "applicable": "yes"
+          },
+          "strength": {
+            "cutoff": 25,
+            "unit": "kg",
+            "op": "lt",
+            "source": "Synthetic case-specific validated reference (test only)",
+            "applicable": "yes",
+            "test": "grip"
+          },
+          "fat": {
+            "cutoff": 30,
+            "unit": "%",
+            "op": "gt",
+            "source": "Synthetic case-specific validated reference (test only)",
+            "applicable": "yes"
+          },
+          "muscle": {
+            "cutoff": 25,
+            "unit": "%",
+            "op": "lt",
+            "source": "Synthetic case-specific validated reference (test only)",
+            "applicable": "yes"
+          },
+          "complications": "no"
+        }
+      },
+      {
+        "so": "criteria_met",
+        "soStage": "stage_1_supported"
+      }
+    ],
+    [
+      "SO CKD diagnosis alone no stage",
+      {
+        "observations": {
+          "actualMass": {
+            "value": 100,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes"
+          },
+          "asm": {
+            "value": 24,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "method": "DXA",
+            "metric": "ASMI",
+            "quantity": "ALM"
+          },
+          "fatPct": {
+            "value": 35,
+            "unit": "%",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "method": "DXA"
+          },
+          "grip": {
+            "value": 20,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes"
+          }
+        },
+        "sarcopenicObesity": {
+          "screenBMI": {
+            "cutoff": 25,
+            "unit": "kg/m2",
+            "op": "ge",
+            "source": "Synthetic case-specific validated reference (test only)",
+            "applicable": "yes"
+          },
+          "strength": {
+            "cutoff": 25,
+            "unit": "kg",
+            "op": "lt",
+            "source": "Synthetic case-specific validated reference (test only)",
+            "applicable": "yes",
+            "test": "grip"
+          },
+          "fat": {
+            "cutoff": 30,
+            "unit": "%",
+            "op": "gt",
+            "source": "Synthetic case-specific validated reference (test only)",
+            "applicable": "yes"
+          },
+          "muscle": {
+            "cutoff": 25,
+            "unit": "%",
+            "op": "lt",
+            "source": "Synthetic case-specific validated reference (test only)",
+            "applicable": "yes"
+          },
+          "complications": "unknown"
+        }
+      },
+      {
+        "soStage": "unknown"
+      }
+    ],
+    [
+      "SO dangerous K still priority",
+      {
+        "observations": {
+          "actualMass": {
+            "value": 100,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes"
+          },
+          "asm": {
+            "value": 24,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "method": "DXA",
+            "metric": "ASMI",
+            "quantity": "ALM"
+          },
+          "fatPct": {
+            "value": 35,
+            "unit": "%",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "method": "DXA"
+          },
+          "grip": {
+            "value": 20,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes"
+          },
+          "potassium": {
+            "value": 6.1,
+            "unit": "mmol/L",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "lowerRef": 3.5
+          }
+        },
+        "sarcopenicObesity": {
+          "screenBMI": {
+            "cutoff": 25,
+            "unit": "kg/m2",
+            "op": "ge",
+            "source": "Synthetic case-specific validated reference (test only)",
+            "applicable": "yes"
+          },
+          "strength": {
+            "cutoff": 25,
+            "unit": "kg",
+            "op": "lt",
+            "source": "Synthetic case-specific validated reference (test only)",
+            "applicable": "yes",
+            "test": "grip"
+          },
+          "fat": {
+            "cutoff": 30,
+            "unit": "%",
+            "op": "gt",
+            "source": "Synthetic case-specific validated reference (test only)",
+            "applicable": "yes"
+          },
+          "muscle": {
+            "cutoff": 25,
+            "unit": "%",
+            "op": "lt",
+            "source": "Synthetic case-specific validated reference (test only)",
+            "applicable": "yes"
+          },
+          "complications": "unknown"
+        }
+      },
+      {
+        "so": "criteria_met",
+        "protein": "blocked",
+        "potassium": "urgent"
+      }
+    ],
+    [
+      "frailty score 2 negative",
+      {
+        "frailtyScreen": {
+          "value": 2,
+          "unit": "points",
+          "date": "2026-12-05",
+          "usable": "yes"
+        }
+      },
+      {
+        "frailty": "invalid",
+        "protein": "review"
+      }
+    ],
+    [
+      "frailty score 2 valid",
+      {
+        "frailtyScreen": {
+          "score": 2,
+          "date": "2026-12-05",
+          "usable": "yes"
+        }
+      },
+      {
+        "frailty": "screen_negative",
+        "protein": "candidate"
+      }
+    ],
+    [
+      "frailty score 3 probable pre",
+      {
+        "frailtyScreen": {
+          "score": 3,
+          "date": "2026-12-05",
+          "usable": "yes"
+        }
+      },
+      {
+        "frailty": "probable_prefrailty",
+        "protein": "review",
+        "sodium": "candidate"
+      }
+    ],
+    [
+      "frailty score 5 probable",
+      {
+        "frailtyScreen": {
+          "score": 5,
+          "date": "2026-12-05",
+          "usable": "yes"
+        }
+      },
+      {
+        "frailty": "probable_frailty",
+        "protein": "review",
+        "egfr": null,
+        "sodium": "candidate"
+      }
+    ],
+    [
+      "frailty score 7 and established diagnosis",
+      {
+        "context": {
+          "frailty": "yes"
+        },
+        "frailtyScreen": {
+          "score": 7,
+          "date": "2026-12-05",
+          "usable": "yes"
+        }
+      },
+      {
+        "frailty": "probable_frailty",
+        "protein": "conflict"
+      }
+    ],
+    [
+      "frailty negative does not cancel diagnosis",
+      {
+        "context": {
+          "frailty": "yes"
+        },
+        "frailtyScreen": {
+          "score": 0,
+          "date": "2026-12-05",
+          "usable": "yes"
+        }
+      },
+      {
+        "frailty": "screen_negative",
+        "protein": "conflict"
+      }
+    ],
+    [
+      "frailty score stale",
+      {
+        "frailtyScreen": {
+          "score": 0,
+          "date": "2026-10-05",
+          "usable": "no"
+        }
+      },
+      {
+        "frailty": "incomplete",
+        "protein": "review"
+      }
+    ],
+    [
+      "frailty score invalid",
+      {
+        "frailtyScreen": {
+          "score": 8,
+          "date": "2026-12-05",
+          "usable": "yes"
+        }
+      },
+      {
+        "frailty": "invalid",
+        "protein": "review"
+      }
+    ],
+    [
+      "frailty younger unsupported",
+      {
+        "demographics": {
+          "age": 45
+        },
+        "frailtyScreen": {
+          "score": 5,
+          "date": "2026-12-05",
+          "usable": "yes"
+        }
+      },
+      {
+        "frailty": "unsupported"
+      }
+    ],
+    [
+      "independent reference masses",
+      {
+        "observations": {
+          "actualMass": {
+            "value": 100,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes"
+          }
+        },
+        "massPlan": {
+          "protein": {
+            "kind": "adjusted",
+            "referenceMassKg": 75,
+            "reference": "Synthetic clinician-documented method and patient applicability",
+            "applicable": "yes"
+          },
+          "energy": {
+            "kind": "adjusted",
+            "referenceMassKg": 80,
+            "reference": "Synthetic clinician-documented method and patient applicability",
+            "applicable": "yes"
+          }
+        }
+      },
+      {
+        "protein": "candidate",
+        "proteinMax": 60,
+        "proteinMass": 75,
+        "energy": "candidate",
+        "energyMass": 80,
+        "energyMin": 2400,
+        "energyMax": 2800
+      }
+    ],
+    [
+      "energy reference only independent",
+      {
+        "observations": {
+          "actualMass": {
+            "value": 100,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes"
+          }
+        },
+        "massPlan": {
+          "energy": {
+            "kind": "adjusted",
+            "referenceMassKg": 80,
+            "reference": "Synthetic clinician-documented method and patient applicability",
+            "applicable": "yes"
+          }
+        }
+      },
+      {
+        "protein": "review",
+        "energy": "candidate",
+        "energyMass": 80,
+        "sodium": "candidate"
+      }
+    ],
+    [
+      "obese dialysis dry basis individualized",
+      {
+        "context": {
+          "stage": "G5D",
+          "modality": "hd",
+          "massBasis": "dry",
+          "renalSource": "KDOQI-2020",
+          "egfrMethod": "none"
+        },
+        "observations": {
+          "actualMass": {
+            "value": 100,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes"
+          },
+          "dryMass": {
+            "value": 95,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes"
+          }
+        },
+        "massPlan": {
+          "protein": {
+            "kind": "adjusted",
+            "referenceMassKg": 80,
+            "reference": "Synthetic clinician-documented method and patient applicability",
+            "applicable": "yes"
+          },
+          "energy": {
+            "kind": "adjusted",
+            "referenceMassKg": 85,
+            "reference": "Synthetic clinician-documented method and patient applicability",
+            "applicable": "yes"
+          }
+        }
+      },
+      {
+        "protein": "candidate",
+        "proteinMin": 80,
+        "proteinMax": 96,
+        "energy": "candidate",
+        "energyMin": 2125,
+        "energyMax": 2975,
+        "bmi": 31.020408163265305
+      }
+    ],
+    [
+      "obese dialysis documented dry weight",
+      {
+        "context": {
+          "stage": "G5D",
+          "modality": "hd",
+          "massBasis": "dry",
+          "renalSource": "KDOQI-2020",
+          "egfrMethod": "none"
+        },
+        "observations": {
+          "actualMass": {
+            "value": 100,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes"
+          },
+          "dryMass": {
+            "value": 95,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes"
+          }
+        },
+        "massPlan": {
+          "protein": {
+            "kind": "dry",
+            "reference": "Synthetic dry-weight choice",
+            "applicable": "yes"
+          },
+          "energy": {
+            "kind": "adjusted",
+            "referenceMassKg": 85,
+            "reference": "Synthetic clinician-documented method and patient applicability",
+            "applicable": "yes"
+          }
+        }
+      },
+      {
+        "protein": "candidate",
+        "proteinMin": 95,
+        "energyMass": 85
+      }
+    ],
+    [
+      "dialysis no dry anchor",
+      {
+        "context": {
+          "stage": "G5D",
+          "modality": "hd",
+          "massBasis": "dry",
+          "renalSource": "KDOQI-2020",
+          "egfrMethod": "none"
+        },
+        "observations": {
+          "actualMass": {
+            "value": 100,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes"
+          }
+        },
+        "massPlan": {
+          "protein": {
+            "kind": "adjusted",
+            "referenceMassKg": 80,
+            "reference": "Synthetic clinician-documented method and patient applicability",
+            "applicable": "yes"
+          },
+          "energy": {
+            "kind": "adjusted",
+            "referenceMassKg": 85,
+            "reference": "Synthetic clinician-documented method and patient applicability",
+            "applicable": "yes"
+          }
+        }
+      },
+      {
+        "protein": "blocked"
+      }
+    ],
+    [
+      "severe obesity sodium preserved",
+      {
+        "observations": {
+          "actualMass": {
+            "value": 130,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes"
+          }
+        }
+      },
+      {
+        "protein": "review",
+        "energy": "review",
+        "sodium": "candidate"
+      }
+    ],
+    [
+      "weight method duplicate numeric and BMI",
+      {
+        "observations": {
+          "actualMass": {
+            "value": 100,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes"
+          }
+        },
+        "massPlan": {
+          "protein": {
+            "kind": "adjusted",
+            "referenceMassKg": 75,
+            "reference": "Synthetic clinician-documented method and patient applicability",
+            "applicable": "yes",
+            "referenceBMI": 24
+          }
+        }
+      },
+      {
+        "protein": "blocked"
+      }
+    ],
+    [
+      "exact decimal loss 10 percent",
+      {
+        "observations": {
+          "actualMass": {
+            "value": 72.09,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes"
+          }
+        },
+        "massHistory": {
+          "samples": [
+            {
+              "value": 80.1,
+              "unit": "kg",
+              "date": "2026-09-05",
+              "kind": "actual",
+              "comparable": "yes",
+              "unintentional": "yes"
+            },
+            {
+              "value": 72.09,
+              "unit": "kg",
+              "date": "2025-12-05",
+              "kind": "actual",
+              "comparable": "yes",
+              "unintentional": "yes"
+            }
+          ],
+          "coverage": {
+            "within6m": "yes",
+            "beyond6m": "yes"
+          },
+          "reviewDate": "2026-12-05"
+        },
+        "nutrition": {
+          "lossWithin6mPct": null,
+          "lossBeyond6mPct": null,
+          "loss3to6mPct": null,
+          "screening": "positive",
+          "inflammationCriterion": "yes"
+        }
+      },
+      {
+        "loss6": 10,
+        "lossNICE": 10,
+        "severity": "moderate_supported",
+        "risk": "not_met",
+        "protein": "conflict"
+      }
+    ],
+    [
+      "exact decimal loss 5 percent",
+      {
+        "observations": {
+          "actualMass": {
+            "value": 76.095,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes"
+          }
+        },
+        "massHistory": {
+          "samples": [
+            {
+              "value": 80.1,
+              "unit": "kg",
+              "date": "2026-09-05",
+              "kind": "actual",
+              "comparable": "yes",
+              "unintentional": "yes"
+            },
+            {
+              "value": 76.095,
+              "unit": "kg",
+              "date": "2025-12-05",
+              "kind": "actual",
+              "comparable": "yes",
+              "unintentional": "yes"
+            }
+          ],
+          "coverage": {
+            "within6m": "yes",
+            "beyond6m": "yes"
+          },
+          "reviewDate": "2026-12-05"
+        },
+        "nutrition": {
+          "lossWithin6mPct": null,
+          "lossBeyond6mPct": null,
+          "loss3to6mPct": null
+        }
+      },
+      {
+        "loss6": 5,
+        "lossNICE": 5,
+        "glim": "screening_negative",
+        "protein": "candidate"
+      }
+    ],
+    [
+      "HD IDWG 4.5 equality",
+      {
+        "context": {
+          "stage": "G5D",
+          "modality": "hd",
+          "massBasis": "dry",
+          "renalSource": "KDOQI-2020",
+          "egfrMethod": "none"
+        },
+        "observations": {
+          "dryMass": {
+            "value": 60,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes"
+          },
+          "hdPreviousPostMass": {
+            "value": 60,
+            "unit": "kg",
+            "date": "2026-12-03",
+            "usable": "yes"
+          },
+          "actualMass": {
+            "value": 62.7,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes"
+          }
+        },
+        "volumeAssessment": {
+          "hdComparable": "yes",
+          "hdActualIsPredialysis": "yes"
+        }
+      },
+      {
+        "volume": "within_ru_reference",
+        "idwg": 4.5,
+        "water": "missing"
+      }
+    ],
+    [
+      "HD IDWG above reference",
+      {
+        "context": {
+          "stage": "G5D",
+          "modality": "hd",
+          "massBasis": "dry",
+          "renalSource": "KDOQI-2020",
+          "egfrMethod": "none"
+        },
+        "observations": {
+          "dryMass": {
+            "value": 60,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes"
+          },
+          "hdPreviousPostMass": {
+            "value": 60,
+            "unit": "kg",
+            "date": "2026-12-03",
+            "usable": "yes"
+          },
+          "actualMass": {
+            "value": 63,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes"
+          }
+        },
+        "volumeAssessment": {
+          "hdComparable": "yes",
+          "hdActualIsPredialysis": "yes"
+        }
+      },
+      {
+        "volume": "above_ru_reference",
+        "idwg": 5
+      }
+    ],
+    [
+      "HD prior weight unknown",
+      {
+        "context": {
+          "stage": "G5D",
+          "modality": "hd",
+          "massBasis": "dry",
+          "renalSource": "KDOQI-2020",
+          "egfrMethod": "none"
+        },
+        "observations": {
+          "dryMass": {
+            "value": 60,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes"
+          },
+          "hdPreviousPostMass": null,
+          "actualMass": {
+            "value": 62.7,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes"
+          }
+        },
+        "volumeAssessment": {
+          "hdComparable": "yes",
+          "hdActualIsPredialysis": "yes"
+        }
+      },
+      {
+        "volume": "incomplete"
+      }
+    ],
+    [
+      "HD negative weight change",
+      {
+        "context": {
+          "stage": "G5D",
+          "modality": "hd",
+          "massBasis": "dry",
+          "renalSource": "KDOQI-2020",
+          "egfrMethod": "none"
+        },
+        "observations": {
+          "dryMass": {
+            "value": 60,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes"
+          },
+          "hdPreviousPostMass": {
+            "value": 60,
+            "unit": "kg",
+            "date": "2026-12-03",
+            "usable": "yes"
+          },
+          "actualMass": {
+            "value": 59,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes"
+          }
+        },
+        "volumeAssessment": {
+          "hdComparable": "yes",
+          "hdActualIsPredialysis": "yes"
+        }
+      },
+      {
+        "volume": "negative_change_review",
+        "idwg": -1.6666666666666667
+      }
+    ],
+    [
+      "HD no confirmed timing",
+      {
+        "context": {
+          "stage": "G5D",
+          "modality": "hd",
+          "massBasis": "dry",
+          "renalSource": "KDOQI-2020",
+          "egfrMethod": "none"
+        },
+        "observations": {
+          "dryMass": {
+            "value": 60,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes"
+          },
+          "hdPreviousPostMass": {
+            "value": 60,
+            "unit": "kg",
+            "date": "2026-12-03",
+            "usable": "yes"
+          },
+          "actualMass": {
+            "value": 62.7,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes"
+          }
+        },
+        "volumeAssessment": {
+          "hdComparable": "yes",
+          "hdActualIsPredialysis": "unknown"
+        }
+      },
+      {
+        "volume": "incomplete"
+      }
+    ],
+    [
+      "HD same date not assumed ordered",
+      {
+        "context": {
+          "stage": "G5D",
+          "modality": "hd",
+          "massBasis": "dry",
+          "renalSource": "KDOQI-2020",
+          "egfrMethod": "none"
+        },
+        "observations": {
+          "dryMass": {
+            "value": 60,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes"
+          },
+          "hdPreviousPostMass": {
+            "value": 60,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes"
+          },
+          "actualMass": {
+            "value": 62.7,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes"
+          }
+        },
+        "volumeAssessment": {
+          "hdComparable": "yes",
+          "hdActualIsPredialysis": "yes"
+        }
+      },
+      {
+        "volume": "incomplete"
+      }
+    ],
+    [
+      "HD independent observation with urgent K",
+      {
+        "context": {
+          "stage": "G5D",
+          "modality": "hd",
+          "massBasis": "dry",
+          "renalSource": "KDOQI-2020",
+          "egfrMethod": "none"
+        },
+        "observations": {
+          "dryMass": {
+            "value": 60,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes"
+          },
+          "hdPreviousPostMass": {
+            "value": 60,
+            "unit": "kg",
+            "date": "2026-12-03",
+            "usable": "yes"
+          },
+          "actualMass": {
+            "value": 62.7,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes"
+          },
+          "potassium": {
+            "value": 6.1,
+            "unit": "mmol/L",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "lowerRef": 3.5
+          }
+        },
+        "volumeAssessment": {
+          "hdComparable": "yes",
+          "hdActualIsPredialysis": "yes"
+        }
+      },
+      {
+        "volume": "within_ru_reference",
+        "potassium": "urgent",
+        "protein": "blocked"
+      }
+    ],
+    [
+      "PD measured removal",
+      {
+        "context": {
+          "stage": "G5D",
+          "modality": "pd",
+          "massBasis": "dry",
+          "renalSource": "KDOQI-2020",
+          "egfrMethod": "none"
+        },
+        "observations": {
+          "dryMass": {
+            "value": 65,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes"
+          },
+          "urine24h": {
+            "value": 700,
+            "unit": "mL/24h",
+            "date": "2026-12-05",
+            "usable": "yes"
+          },
+          "pdNetUF24h": {
+            "value": 900,
+            "unit": "mL/24h",
+            "date": "2026-12-05",
+            "usable": "yes"
+          }
+        },
+        "volumeAssessment": {
+          "pdSame24h": "yes"
+        }
+      },
+      {
+        "volume": "measured_removal",
+        "removal": 1600
+      }
+    ],
+    [
+      "PD negative net UF preserved",
+      {
+        "context": {
+          "stage": "G5D",
+          "modality": "pd",
+          "massBasis": "dry",
+          "renalSource": "KDOQI-2020",
+          "egfrMethod": "none"
+        },
+        "observations": {
+          "dryMass": {
+            "value": 65,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes"
+          },
+          "urine24h": {
+            "value": 700,
+            "unit": "mL/24h",
+            "date": "2026-12-05",
+            "usable": "yes"
+          },
+          "pdNetUF24h": {
+            "value": -200,
+            "unit": "mL/24h",
+            "date": "2026-12-05",
+            "usable": "yes"
+          }
+        },
+        "volumeAssessment": {
+          "pdSame24h": "yes"
+        }
+      },
+      {
+        "volume": "measured_removal",
+        "removal": 500
+      }
+    ],
+    [
+      "PD dates differ",
+      {
+        "context": {
+          "stage": "G5D",
+          "modality": "pd",
+          "massBasis": "dry",
+          "renalSource": "KDOQI-2020",
+          "egfrMethod": "none"
+        },
+        "observations": {
+          "dryMass": {
+            "value": 65,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes"
+          },
+          "urine24h": {
+            "value": 700,
+            "unit": "mL/24h",
+            "date": "2026-12-05",
+            "usable": "yes"
+          },
+          "pdNetUF24h": {
+            "value": 900,
+            "unit": "mL/24h",
+            "date": "2026-12-04",
+            "usable": "yes"
+          }
+        },
+        "volumeAssessment": {
+          "pdSame24h": "yes"
+        }
+      },
+      {
+        "volume": "incomplete"
+      }
+    ],
+    [
+      "PD empty urine not anuria",
+      {
+        "context": {
+          "stage": "G5D",
+          "modality": "pd",
+          "massBasis": "dry",
+          "renalSource": "KDOQI-2020",
+          "egfrMethod": "none"
+        },
+        "observations": {
+          "dryMass": {
+            "value": 65,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes"
+          },
+          "pdNetUF24h": {
+            "value": 900,
+            "unit": "mL/24h",
+            "date": "2026-12-05",
+            "usable": "yes"
+          }
+        },
+        "volumeAssessment": {
+          "pdSame24h": "yes"
+        }
+      },
+      {
+        "volume": "incomplete"
+      }
+    ],
+    [
+      "PD observed zero urine",
+      {
+        "context": {
+          "stage": "G5D",
+          "modality": "pd",
+          "massBasis": "dry",
+          "renalSource": "KDOQI-2020",
+          "egfrMethod": "none"
+        },
+        "observations": {
+          "dryMass": {
+            "value": 65,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes"
+          },
+          "urine24h": {
+            "value": 0,
+            "unit": "mL/24h",
+            "date": "2026-12-05",
+            "usable": "yes"
+          },
+          "pdNetUF24h": {
+            "value": 900,
+            "unit": "mL/24h",
+            "date": "2026-12-05",
+            "usable": "yes"
+          }
+        },
+        "volumeAssessment": {
+          "pdSame24h": "yes"
+        }
+      },
+      {
+        "volume": "measured_removal",
+        "removal": 900
+      }
+    ],
+    [
+      "volume not applicable nondialysis",
+      {
+        "volumeAssessment": {
+          "pdSame24h": "yes"
+        }
+      },
+      {
+        "volume": "not_applicable"
+      }
+    ],
+    [
+      "stage6 diagnosed sarcopenia independent sodium",
+      {
+        "context": {
+          "sarcopeniaDiagnosed": "yes"
+        }
+      },
+      {
+        "protein": "conflict",
+        "energy": "conflict",
+        "sodium": "candidate",
+        "sodiumMax": 2.4
+      }
+    ],
+    [
+      "stage6 diagnosed frailty independent sodium",
+      {
+        "context": {
+          "frailty": "yes"
+        }
+      },
+      {
+        "protein": "conflict",
+        "sodium": "candidate"
+      }
+    ],
+    [
+      "stage6 KDIGO sodium in isolated diagnosed frailty",
+      {
+        "context": {
+          "frailty": "yes",
+          "electrolyteSource": "KDIGO-2024"
+        }
+      },
+      {
+        "protein": "conflict",
+        "sodium": "candidate",
+        "sodiumMax": 2
+      }
+    ],
+    [
+      "stage6 salt wasting still prevents independent sodium",
+      {
+        "context": {
+          "sarcopeniaDiagnosed": "yes",
+          "saltWasting": "yes"
+        }
+      },
+      {
+        "protein": "conflict",
+        "sodium": "conflict"
+      }
+    ],
+    [
+      "stage6 edema prevents independent sodium",
+      {
+        "context": {
+          "frailty": "yes",
+          "edema": "yes",
+          "massBasis": "dry"
+        },
+        "observations": {
+          "dryMass": {
+            "value": 65,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes"
+          }
+        }
+      },
+      {
+        "protein": "conflict",
+        "sodium": "conflict"
+      }
+    ],
+    [
+      "stage6 suspected PEW prevents separate sodium",
+      {
+        "context": {
+          "sarcopeniaDiagnosed": "yes",
+          "pew": "unknown"
+        }
+      },
+      {
+        "protein": "conflict",
+        "sodium": "conflict"
+      }
+    ],
+    [
+      "stage6 low albumin with sarcopenia prevents separate sodium",
+      {
+        "context": {
+          "sarcopeniaDiagnosed": "yes"
+        },
+        "observations": {
+          "serumAlbumin": {
+            "value": 25,
+            "unit": "g/L",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "lowerRef": 35
+          }
+        }
+      },
+      {
+        "protein": "conflict",
+        "sodium": "conflict"
+      }
+    ],
+    [
+      "stage6 unknown sodium source prevents independent sodium",
+      {
+        "context": {
+          "frailty": "yes",
+          "electrolyteSource": "unknown"
+        }
+      },
+      {
+        "protein": "conflict",
+        "sodium": "conflict"
+      }
+    ],
+    [
+      "stage6 refeeding still blocks separate sodium",
+      {
+        "context": {
+          "frailty": "yes"
+        },
+        "observations": {
+          "magnesium": {
+            "value": 0.5,
+            "unit": "mmol/L",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "lowerRef": 0.7
+          }
+        }
+      },
+      {
+        "protein": "blocked",
+        "sodium": "blocked",
+        "risk": "high"
+      }
+    ],
+    [
+      "stage6 pending ECG at K5.6",
+      {
+        "context": {
+          "ecgChanges": "unknown"
+        },
+        "observations": {
+          "potassium": {
+            "value": 5.6,
+            "unit": "mmol/L",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "lowerRef": 3.5
+          }
+        }
+      },
+      {
+        "potassium": "review_urgent_observation",
+        "protein": "blocked"
+      }
+    ],
+    [
+      "stage6 unconfirmed K5.6 pending ECG",
+      {
+        "context": {
+          "ecgChanges": "unknown"
+        },
+        "observations": {
+          "potassium": {
+            "value": 5.6,
+            "unit": "mmol/L",
+            "date": "2026-12-05",
+            "usable": "no",
+            "lowerRef": 3.5
+          }
+        }
+      },
+      {
+        "potassium": "review_urgent_observation",
+        "protein": "blocked"
+      }
+    ],
+    [
+      "stage6 K5.5 exact no urgent threshold",
+      {
+        "context": {
+          "ecgChanges": "unknown"
+        },
+        "observations": {
+          "potassium": {
+            "value": 5.5,
+            "unit": "mmol/L",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "lowerRef": 3.5
+          }
+        }
+      },
+      {
+        "potassium": "review",
+        "protein": "candidate"
+      }
+    ],
+    [
+      "stage6 K5.6 with ECG assessed negative",
+      {
+        "context": {
+          "ecgChanges": "no"
+        },
+        "observations": {
+          "potassium": {
+            "value": 5.6,
+            "unit": "mmol/L",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "lowerRef": 3.5
+          }
+        }
+      },
+      {
+        "potassium": "review",
+        "protein": "candidate"
+      }
+    ],
+    [
+      "stage6 K6 exact conservative safety threshold",
+      {
+        "context": {
+          "ecgChanges": "no"
+        },
+        "observations": {
+          "potassium": {
+            "value": 6,
+            "unit": "mmol/L",
+            "date": "2026-12-05",
+            "usable": "yes",
+            "lowerRef": 3.5
+          }
+        }
+      },
+      {
+        "potassium": "urgent",
+        "protein": "blocked"
+      }
+    ],
+    [
+      "stage7 partial loss 12.5 and alcohol or drugs",
+      {
+        "massHistory": {
+          "samples": [
+            {
+              "value": 80,
+              "unit": "kg",
+              "date": "2026-09-05",
+              "kind": "actual",
+              "comparable": "yes",
+              "unintentional": "yes"
+            }
+          ],
+          "coverage": {
+            "within6m": "unknown",
+            "beyond6m": "unknown"
+          },
+          "reviewDate": "2026-12-05"
+        },
+        "nutrition": {
+          "lossWithin6mPct": null,
+          "lossBeyond6mPct": null,
+          "loss3to6mPct": null,
+          "refeedingHistory": "yes"
+        }
+      },
+      {
+        "lossNICE": null,
+        "lossNICELower": 12.5,
+        "risk": "high",
+        "protein": "blocked"
+      }
+    ],
+    [
+      "stage7 partial loss 12.5 without second minor",
+      {
+        "massHistory": {
+          "samples": [
+            {
+              "value": 80,
+              "unit": "kg",
+              "date": "2026-09-05",
+              "kind": "actual",
+              "comparable": "yes",
+              "unintentional": "yes"
+            }
+          ],
+          "coverage": {
+            "within6m": "unknown",
+            "beyond6m": "unknown"
+          },
+          "reviewDate": "2026-12-05"
+        },
+        "nutrition": {
+          "lossWithin6mPct": null,
+          "lossBeyond6mPct": null,
+          "loss3to6mPct": null
+        }
+      },
+      {
+        "lossNICE": null,
+        "lossNICELower": 12.5,
+        "risk": "incomplete",
+        "protein": "blocked"
+      }
+    ],
+    [
+      "stage7 incomplete history intentional loss not lower bound",
+      {
+        "massHistory": {
+          "samples": [
+            {
+              "value": 80,
+              "unit": "kg",
+              "date": "2026-09-05",
+              "kind": "actual",
+              "comparable": "yes",
+              "unintentional": "no"
+            }
+          ],
+          "coverage": {
+            "within6m": "unknown",
+            "beyond6m": "unknown"
+          },
+          "reviewDate": "2026-12-05"
+        },
+        "nutrition": {
+          "lossWithin6mPct": null,
+          "lossBeyond6mPct": null,
+          "loss3to6mPct": null,
+          "refeedingHistory": "yes"
+        }
+      },
+      {
+        "lossNICELower": null,
+        "risk": "incomplete",
+        "protein": "blocked"
+      }
+    ],
+    [
+      "stage7 incomparable mass no lower bound",
+      {
+        "massHistory": {
+          "samples": [
+            {
+              "value": 80,
+              "unit": "kg",
+              "date": "2026-09-05",
+              "kind": "actual",
+              "comparable": "no",
+              "unintentional": "yes"
+            }
+          ],
+          "coverage": {
+            "within6m": "unknown",
+            "beyond6m": "unknown"
+          },
+          "reviewDate": "2026-12-05"
+        },
+        "nutrition": {
+          "lossWithin6mPct": null,
+          "lossBeyond6mPct": null,
+          "loss3to6mPct": null,
+          "refeedingHistory": "yes"
+        }
+      },
+      {
+        "lossNICELower": null,
+        "risk": "incomplete",
+        "protein": "blocked"
+      }
+    ],
+    [
+      "stage7 partial exact 10 percent not minor",
+      {
+        "observations": {
+          "actualMass": {
+            "value": 72,
+            "unit": "kg",
+            "date": "2026-12-05",
+            "usable": "yes"
+          }
+        },
+        "massHistory": {
+          "samples": [
+            {
+              "value": 80,
+              "unit": "kg",
+              "date": "2026-09-05",
+              "kind": "actual",
+              "comparable": "yes",
+              "unintentional": "yes"
+            }
+          ],
+          "coverage": {
+            "within6m": "unknown",
+            "beyond6m": "unknown"
+          },
+          "reviewDate": "2026-12-05"
+        },
+        "nutrition": {
+          "lossWithin6mPct": null,
+          "lossBeyond6mPct": null,
+          "loss3to6mPct": null,
+          "refeedingHistory": "yes"
+        }
+      },
+      {
+        "lossNICELower": 10,
+        "risk": "incomplete",
+        "protein": "blocked"
+      }
+    ],
+    [
+      "stage7 nested zero all four inferred",
+      {
+        "nutrition": {
+          "negligibleDays": null,
+          "halfIntakeDays": null,
+          "lessThanHalfIntakeDays": null,
+          "loss3to6mPct": null
+        }
+      },
+      {
+        "derivedCount": 4,
+        "derivedNegligible": 0,
+        "risk": "not_met",
+        "protein": "candidate"
+      }
+    ],
+    [
+      "stage7 missing both intake counts not zero",
+      {
+        "nutrition": {
+          "negligibleDays": null,
+          "lowIntakeDays": null
+        }
+      },
+      {
+        "derivedCount": 0,
+        "risk": "incomplete",
+        "protein": "blocked"
+      }
+    ],
+    [
+      "stage7 positive little intake cannot infer negligible",
+      {
+        "nutrition": {
+          "negligibleDays": null,
+          "lowIntakeDays": 3
+        }
+      },
+      {
+        "derivedCount": 0,
+        "protein": "blocked"
+      }
+    ],
+    [
+      "stage7 contradictory explicit durations retained",
+      {
+        "nutrition": {
+          "negligibleDays": 1,
+          "lowIntakeDays": 0
+        }
+      },
+      {
+        "derivedCount": 0,
+        "protein": "blocked"
+      }
+    ],
+    [
+      "stage7 unreviewed history cannot infer zero",
+      {
+        "nutrition": {
+          "historyReviewed": "unknown",
+          "loss3to6mPct": null
+        }
+      },
+      {
+        "derivedCount": 0,
+        "risk": "incomplete",
+        "protein": "blocked"
+      }
+    ],
+    [
+      "stage7 positive loss in wide window not inferred",
+      {
+        "nutrition": {
+          "lossWithin6mPct": 5,
+          "loss3to6mPct": null
+        }
+      },
+      {
+        "derivedCount": 0,
+        "risk": "incomplete",
+        "protein": "blocked"
+      }
+    ],
+    [
+      "stage7 GLIM 2026 different comparator not inferred",
+      {
+        "nutrition": {
+          "ruleSet": "GLIM-2026-intake",
+          "halfIntakeDays": null,
+          "lessThanHalfIntakeDays": null
+        }
+      },
+      {
+        "derivedCount": 0
+      }
+    ],
+    [
+      "stage7 exact 50 percent not infer narrower from positive days",
+      {
+        "nutrition": {
+          "halfIntakeDays": 8,
+          "lessThanHalfIntakeDays": null,
+          "reducedIntakeDays": 8
+        }
+      },
+      {
+        "derivedCount": 0
+      }
+    ],
+    [
+      "stage7 explicit nonzero GLIM duration conflict",
+      {
+        "nutrition": {
+          "halfIntakeDays": 8,
+          "reducedIntakeDays": 0,
+          "lessThanHalfIntakeDays": null
+        }
+      },
+      {
+        "derivedCount": 0,
+        "protein": "blocked"
+      }
+    ],
+    [
+      "stage7 input incomplete but positive high risk retained",
+      {
+        "nutrition": {
+          "negligibleDays": null,
+          "lowIntakeDays": 11,
+          "refeedingHistory": "unknown"
+        }
+      },
+      {
+        "derivedCount": 0,
+        "risk": "high",
+        "protein": "blocked"
+      }
+    ],
+    [
+      "stage8 shared assessed BMI unknown not silently reconstructed",
+      {
+        "context": {
+          "bmiReliable": "unknown"
+        }
+      },
+      {
+        "risk": "incomplete",
+        "renalRisk": "uncertain",
+        "renalBMI": null,
+        "protein": "blocked"
+      }
+    ],
+    [
+      "stage8 shared measured BMI",
+      {},
+      {
+        "risk": "not_met",
+        "renalRisk": "not_high",
+        "renalBMI": 22.857142857142858,
+        "niceMalnutrition": "absent",
+        "niceSupportRisk": "absent",
+        "protein": "candidate"
+      }
+    ],
+    [
+      "stage8 support risk without diagnosed malnutrition",
+      {
+        "nutrition": {
+          "expectedLowIntake": "yes"
+        }
+      },
+      {
+        "risk": "not_met",
+        "renalRisk": "not_high",
+        "niceMalnutrition": "absent",
+        "niceSupportRisk": "present",
+        "protein": "blocked"
+      }
+    ],
+    [
+      "stage8 impaired absorption is support risk not diagnosis",
+      {
+        "nutrition": {
+          "poorAbsorptionOrCatabolism": "yes"
+        }
+      },
+      {
+        "risk": "not_met",
+        "renalRisk": "not_high",
+        "niceMalnutrition": "absent",
+        "niceSupportRisk": "present",
+        "protein": "blocked"
+      }
+    ],
+    [
+      "stage8 observed partial loss and second criterion consistent across modules",
+      {
+        "massHistory": {
+          "samples": [
+            {
+              "value": 80,
+              "unit": "kg",
+              "date": "2026-09-05",
+              "kind": "actual",
+              "comparable": "yes",
+              "unintentional": "yes"
+            }
+          ],
+          "coverage": {
+            "within6m": "unknown",
+            "beyond6m": "unknown"
+          },
+          "reviewDate": "2026-12-05"
+        },
+        "nutrition": {
+          "lossWithin6mPct": null,
+          "lossBeyond6mPct": null,
+          "loss3to6mPct": null,
+          "refeedingHistory": "yes"
+        }
+      },
+      {
+        "risk": "high",
+        "renalRisk": "high",
+        "niceMalnutrition": "present",
+        "protein": "blocked"
+      }
+    ]
+  ]
+}

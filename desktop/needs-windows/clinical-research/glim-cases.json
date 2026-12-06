@@ -1,0 +1,695 @@
+{
+  "base": {
+    "age": 70,
+    "pregnancy": "no",
+    "screening": "positive",
+    "screeningTool": "MUST",
+    "bmi": 25,
+    "bmiReference": "non-asian",
+    "bmiReliable": "yes",
+    "weightHistoryReliable": "yes",
+    "lossWithin6mPct": 6,
+    "lossBeyond6mPct": 0,
+    "muscleMassLow": "no",
+    "muscleMassApplicable": "yes",
+    "muscleMassMethod": "DXA",
+    "muscleMassBasis": "clinician-reviewed appendicular muscle mass and appropriate reference",
+    "halfIntakeDays": 8,
+    "reducedIntakeDays": 10,
+    "assimilationImpaired": "no",
+    "inflammationCriterion": "yes",
+    "inflammationBasis": "clinician-assessed inflammatory burden",
+    "ruleSet": "GLIM-2025"
+  },
+  "cases": [
+    [
+      "complete positive",
+      {},
+      "criteria_met",
+      "criteria_met"
+    ],
+    [
+      "all negative",
+      {
+        "lossWithin6mPct": 0,
+        "lossBeyond6mPct": 0,
+        "bmi": 25,
+        "muscleMassLow": "no",
+        "halfIntakeDays": 0,
+        "reducedIntakeDays": 0,
+        "inflammationCriterion": "no"
+      },
+      "criteria_not_met",
+      "criteria_not_met"
+    ],
+    [
+      "normal BMI and weight loss",
+      {
+        "bmi": 28
+      },
+      "criteria_met",
+      "criteria_met"
+    ],
+    [
+      "obesity and low muscle mass",
+      {
+        "bmi": 36,
+        "lossWithin6mPct": 0,
+        "lossBeyond6mPct": 0,
+        "muscleMassLow": "yes"
+      },
+      "criteria_met",
+      "criteria_met"
+    ],
+    [
+      "one positive each despite missing other measures",
+      {
+        "bmi": null,
+        "muscleMassLow": "unknown",
+        "lossBeyond6mPct": null,
+        "inflammationCriterion": "unknown"
+      },
+      "criteria_met",
+      "criteria_met"
+    ],
+    [
+      "missing muscle cannot exclude",
+      {
+        "lossWithin6mPct": 0,
+        "lossBeyond6mPct": 0,
+        "bmi": 25,
+        "muscleMassLow": "unknown",
+        "halfIntakeDays": 0,
+        "reducedIntakeDays": 0,
+        "inflammationCriterion": "no"
+      },
+      "incomplete",
+      "incomplete"
+    ],
+    [
+      "unreliable BMI and loss with edema",
+      {
+        "weightHistoryReliable": "no",
+        "bmiReliable": "no",
+        "muscleMassLow": "unknown"
+      },
+      "incomplete",
+      "incomplete"
+    ],
+    [
+      "BMI 22 at 70 not low",
+      {
+        "age": 70,
+        "bmi": 22,
+        "lossWithin6mPct": 0,
+        "lossBeyond6mPct": 0,
+        "muscleMassLow": "no"
+      },
+      "criteria_not_met",
+      "criteria_not_met"
+    ],
+    [
+      "BMI 21.99 at 70 low",
+      {
+        "age": 70,
+        "bmi": 21.99,
+        "lossWithin6mPct": 0,
+        "lossBeyond6mPct": 0,
+        "muscleMassLow": "no"
+      },
+      "criteria_met",
+      "criteria_met"
+    ],
+    [
+      "BMI 20 at 69 not low",
+      {
+        "age": 69,
+        "bmi": 20,
+        "lossWithin6mPct": 0,
+        "lossBeyond6mPct": 0,
+        "muscleMassLow": "no"
+      },
+      "criteria_not_met",
+      "criteria_not_met"
+    ],
+    [
+      "BMI 19.99 at 69 low",
+      {
+        "age": 69,
+        "bmi": 19.99,
+        "lossWithin6mPct": 0,
+        "lossBeyond6mPct": 0,
+        "muscleMassLow": "no"
+      },
+      "criteria_met",
+      "criteria_met"
+    ],
+    [
+      "weight exact limits",
+      {
+        "lossWithin6mPct": 5,
+        "lossBeyond6mPct": 10,
+        "bmi": 25,
+        "muscleMassLow": "no"
+      },
+      "criteria_not_met",
+      "criteria_not_met"
+    ],
+    [
+      "long loss above threshold",
+      {
+        "lossWithin6mPct": 0,
+        "lossBeyond6mPct": 10.01,
+        "bmi": 25,
+        "muscleMassLow": "no"
+      },
+      "criteria_met",
+      "criteria_met"
+    ],
+    [
+      "half intake exactly seven days and reduced 14",
+      {
+        "halfIntakeDays": 7,
+        "reducedIntakeDays": 14,
+        "inflammationCriterion": "no"
+      },
+      "criteria_not_met",
+      "criteria_not_met"
+    ],
+    [
+      "half intake eight days",
+      {
+        "halfIntakeDays": 8,
+        "reducedIntakeDays": 8,
+        "inflammationCriterion": "no"
+      },
+      "criteria_met",
+      "criteria_met"
+    ],
+    [
+      "any reduction fifteen days",
+      {
+        "halfIntakeDays": 0,
+        "reducedIntakeDays": 15,
+        "inflammationCriterion": "no"
+      },
+      "criteria_met",
+      "criteria_met"
+    ],
+    [
+      "GI impairment independent of intake",
+      {
+        "halfIntakeDays": 0,
+        "reducedIntakeDays": 0,
+        "assimilationImpaired": "yes",
+        "inflammationCriterion": "no"
+      },
+      "criteria_met",
+      "criteria_met"
+    ],
+    [
+      "inflammation without evidence basis",
+      {
+        "halfIntakeDays": 0,
+        "reducedIntakeDays": 0,
+        "inflammationBasis": null
+      },
+      "incomplete",
+      "incomplete"
+    ],
+    [
+      "strength is not muscle mass",
+      {
+        "lossWithin6mPct": 0,
+        "lossBeyond6mPct": 0,
+        "bmi": 25,
+        "muscleMassLow": "yes",
+        "muscleMassMethod": "unknown"
+      },
+      "incomplete",
+      "incomplete"
+    ],
+    [
+      "unconfirmed BIA applicability",
+      {
+        "lossWithin6mPct": 0,
+        "lossBeyond6mPct": 0,
+        "bmi": 25,
+        "muscleMassLow": "yes",
+        "muscleMassMethod": "BIA",
+        "muscleMassApplicable": "no"
+      },
+      "incomplete",
+      "incomplete"
+    ],
+    [
+      "negative screening and positive criteria",
+      {
+        "screening": "negative"
+      },
+      "screening_conflict",
+      "criteria_met"
+    ],
+    [
+      "missing screening tool",
+      {
+        "screeningTool": null
+      },
+      "screening_required",
+      "criteria_met"
+    ],
+    [
+      "pregnancy outside pilot",
+      {
+        "pregnancy": "yes"
+      },
+      "unsupported",
+      null
+    ],
+    [
+      "impossible loss",
+      {
+        "lossWithin6mPct": 100
+      },
+      "invalid",
+      null
+    ],
+    [
+      "contradictory intake duration",
+      {
+        "halfIntakeDays": 10,
+        "reducedIntakeDays": 5
+      },
+      "invalid",
+      null
+    ],
+    [
+      "reject grip as proxy",
+      {
+        "gripKg": 15
+      },
+      "invalid",
+      null
+    ],
+    [
+      "reject negative mass loss",
+      {
+        "lossWithin6mPct": -5
+      },
+      "invalid",
+      null
+    ],
+    [
+      "reject albumin proxy",
+      {
+        "serumAlbumin": 25
+      },
+      "invalid",
+      null
+    ],
+    [
+      "unknown historical window",
+      {
+        "lossWithin6mPct": 5,
+        "lossBeyond6mPct": null,
+        "bmi": 25,
+        "muscleMassLow": "no"
+      },
+      "incomplete",
+      "incomplete"
+    ],
+    [
+      "BMI reference unknown",
+      {
+        "lossWithin6mPct": 0,
+        "lossBeyond6mPct": 0,
+        "bmiReference": "unknown",
+        "muscleMassLow": "no"
+      },
+      "incomplete",
+      "incomplete"
+    ],
+    [
+      "negative screening not diagnosis exclusion",
+      {
+        "screening": "negative",
+        "lossWithin6mPct": 0,
+        "lossBeyond6mPct": 0,
+        "bmi": 25,
+        "muscleMassLow": "no",
+        "halfIntakeDays": 0,
+        "reducedIntakeDays": 0,
+        "inflammationCriterion": "no"
+      },
+      "screening_negative",
+      "criteria_not_met"
+    ],
+    [
+      "explicit method absent",
+      {
+        "ruleSet": null
+      },
+      "method_required",
+      null
+    ],
+    [
+      "Asian age 70 at threshold",
+      {
+        "bmiReference": "asian",
+        "age": 70,
+        "bmi": 20,
+        "lossWithin6mPct": 0,
+        "lossBeyond6mPct": 0,
+        "muscleMassLow": "no"
+      },
+      "criteria_not_met",
+      "criteria_not_met"
+    ],
+    [
+      "Asian age 70 below threshold",
+      {
+        "bmiReference": "asian",
+        "age": 70,
+        "bmi": 19.99,
+        "lossWithin6mPct": 0,
+        "lossBeyond6mPct": 0,
+        "muscleMassLow": "no"
+      },
+      "criteria_met",
+      "criteria_met"
+    ],
+    [
+      "Asian age 69 exact threshold",
+      {
+        "bmiReference": "asian",
+        "age": 69,
+        "bmi": 18.5,
+        "lossWithin6mPct": 0,
+        "lossBeyond6mPct": 0,
+        "muscleMassLow": "no"
+      },
+      "criteria_not_met",
+      "criteria_not_met"
+    ],
+    [
+      "RU exactly half for eight days, no other cause",
+      {
+        "ruleSet": "RU-615_3-2025",
+        "lessThanHalfIntakeDays": 0,
+        "inflammationCriterion": "no"
+      },
+      "criteria_not_met",
+      "criteria_not_met"
+    ],
+    [
+      "RU strictly below half for eight days",
+      {
+        "ruleSet": "RU-615_3-2025",
+        "lessThanHalfIntakeDays": 8,
+        "inflammationCriterion": "no"
+      },
+      "criteria_met",
+      "criteria_met"
+    ],
+    [
+      "RU strict threshold unknown",
+      {
+        "ruleSet": "RU-615_3-2025",
+        "inflammationCriterion": "no"
+      },
+      "incomplete",
+      "incomplete"
+    ],
+    [
+      "RU below age scope",
+      {
+        "ruleSet": "RU-615_3-2025",
+        "age": 59
+      },
+      "unsupported",
+      null
+    ],
+    [
+      "GLIM 2026 half of usual during last week",
+      {
+        "ruleSet": "GLIM-2026-intake",
+        "usualIntakeReviewed": "yes",
+        "usualHalfLastWeek": "yes",
+        "usualReducedDays": 7,
+        "intentionalDietReduction": "no",
+        "severeNutritionImpact": "no",
+        "nutritionImpactBasis": "clinician reviewed",
+        "inflammationCriterion": "no"
+      },
+      "criteria_met",
+      "criteria_met"
+    ],
+    [
+      "GLIM 2026 does not borrow old energy needs input",
+      {
+        "ruleSet": "GLIM-2026-intake",
+        "inflammationCriterion": "no"
+      },
+      "incomplete",
+      "incomplete"
+    ],
+    [
+      "GLIM 2026 two week boundary uncertain",
+      {
+        "ruleSet": "GLIM-2026-intake",
+        "usualIntakeReviewed": "yes",
+        "usualHalfLastWeek": "no",
+        "usualReducedDays": 14,
+        "intentionalDietReduction": "no",
+        "severeNutritionImpact": "no",
+        "nutritionImpactBasis": "clinician reviewed",
+        "inflammationCriterion": "no"
+      },
+      "incomplete",
+      "incomplete"
+    ],
+    [
+      "GLIM 2026 fifteen days",
+      {
+        "ruleSet": "GLIM-2026-intake",
+        "usualIntakeReviewed": "yes",
+        "usualHalfLastWeek": "no",
+        "usualReducedDays": 15,
+        "intentionalDietReduction": "no",
+        "severeNutritionImpact": "no",
+        "nutritionImpactBasis": "clinician reviewed",
+        "inflammationCriterion": "no"
+      },
+      "criteria_met",
+      "criteria_met"
+    ],
+    [
+      "GLIM 2026 deliberate diet reduction alone",
+      {
+        "ruleSet": "GLIM-2026-intake",
+        "usualIntakeReviewed": "yes",
+        "usualHalfLastWeek": "yes",
+        "usualReducedDays": 20,
+        "intentionalDietReduction": "yes",
+        "severeNutritionImpact": "no",
+        "nutritionImpactBasis": "clinician reviewed",
+        "inflammationCriterion": "no"
+      },
+      "criteria_not_met",
+      "criteria_not_met"
+    ],
+    [
+      "GLIM 2026 severe symptoms independently assessed",
+      {
+        "ruleSet": "GLIM-2026-intake",
+        "severeNutritionImpact": "yes",
+        "nutritionImpactBasis": "clinician-reviewed severity duration and causal condition",
+        "inflammationCriterion": "no"
+      },
+      "criteria_met",
+      "criteria_met"
+    ],
+    [
+      "GLIM 2026 symptom flag without basis",
+      {
+        "ruleSet": "GLIM-2026-intake",
+        "severeNutritionImpact": "yes",
+        "nutritionImpactBasis": null,
+        "inflammationCriterion": "no"
+      },
+      "incomplete",
+      "incomplete"
+    ],
+    [
+      "contradictory strict vs inclusive intake duration",
+      {
+        "lessThanHalfIntakeDays": 9,
+        "halfIntakeDays": 8
+      },
+      "invalid",
+      null
+    ]
+  ],
+  "severityCases": [
+    [
+      "moderate weight loss",
+      {},
+      "moderate_supported"
+    ],
+    [
+      "10 percent in 6 months",
+      {
+        "lossWithin6mPct": 10
+      },
+      "moderate_supported"
+    ],
+    [
+      "above 10 percent",
+      {
+        "lossWithin6mPct": 10.01
+      },
+      "severe_supported"
+    ],
+    [
+      "20 percent beyond 6 months",
+      {
+        "lossWithin6mPct": 0,
+        "lossBeyond6mPct": 20
+      },
+      "moderate_supported"
+    ],
+    [
+      "above 20 percent",
+      {
+        "lossWithin6mPct": 0,
+        "lossBeyond6mPct": 20.01
+      },
+      "severe_supported"
+    ],
+    [
+      "exact diagnostic weight boundary",
+      {
+        "lossWithin6mPct": 5,
+        "lossBeyond6mPct": 0
+      },
+      "not_applicable"
+    ],
+    [
+      "age 70 BMI 20",
+      {
+        "lossWithin6mPct": 0,
+        "bmi": 20
+      },
+      "moderate_supported"
+    ],
+    [
+      "age 70 BMI 19.99",
+      {
+        "lossWithin6mPct": 0,
+        "bmi": 19.99
+      },
+      "severe_supported"
+    ],
+    [
+      "age 69 BMI 18.5",
+      {
+        "age": 69,
+        "lossWithin6mPct": 0,
+        "bmi": 18.5
+      },
+      "moderate_supported"
+    ],
+    [
+      "age 69 BMI 18.49",
+      {
+        "age": 69,
+        "lossWithin6mPct": 0,
+        "bmi": 18.49
+      },
+      "severe_supported"
+    ],
+    [
+      "severe BMI overrides moderate weight",
+      {
+        "bmi": 19
+      },
+      "severe_supported"
+    ],
+    [
+      "low muscle only cannot grade",
+      {
+        "lossWithin6mPct": 0,
+        "muscleMassLow": "yes"
+      },
+      "ungraded"
+    ],
+    [
+      "Asian BMI cannot assign severity",
+      {
+        "bmiReference": "asian",
+        "bmi": 17,
+        "lossWithin6mPct": 0
+      },
+      "ungraded"
+    ],
+    [
+      "Asian measured weight can grade",
+      {
+        "bmiReference": "asian",
+        "bmi": 17,
+        "lossWithin6mPct": 11
+      },
+      "severe_supported"
+    ],
+    [
+      "unreliable BMI and low muscle",
+      {
+        "lossWithin6mPct": 0,
+        "bmi": 17,
+        "bmiReliable": "no",
+        "muscleMassLow": "yes"
+      },
+      "ungraded"
+    ],
+    [
+      "negative screening severe evidence",
+      {
+        "screening": "negative",
+        "lossWithin6mPct": 11
+      },
+      "severe_supported"
+    ],
+    [
+      "negative etiology no diagnosis",
+      {
+        "halfIntakeDays": 0,
+        "reducedIntakeDays": 0,
+        "inflammationCriterion": "no"
+      },
+      "not_applicable"
+    ],
+    [
+      "moderate with unknown longer history",
+      {
+        "lossBeyond6mPct": null
+      },
+      "moderate_supported"
+    ],
+    [
+      "Russian severe",
+      {
+        "ruleSet": "RU-615_3-2025",
+        "lossWithin6mPct": 11
+      },
+      "severe_supported"
+    ],
+    [
+      "updated intake severity unaffected",
+      {
+        "ruleSet": "GLIM-2026-intake",
+        "lossWithin6mPct": 11
+      },
+      "severe_supported"
+    ]
+  ]
+}

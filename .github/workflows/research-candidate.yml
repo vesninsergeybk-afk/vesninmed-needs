@@ -1,0 +1,124 @@
+name: Research candidate acceptance
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'desktop/**'
+      - 'reference/**'
+      - '.github/workflows/research-candidate.yml'
+permissions:
+  contents: read
+concurrency:
+  group: research-candidate-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Verify imported provenance
+        shell: pwsh
+        run: |
+          $p = Get-Content PROVENANCE.json -Raw | ConvertFrom-Json
+          foreach ($item in $p.files) {
+            $actual = git rev-parse "HEAD:$($item.path)"
+            if ($LASTEXITCODE -ne 0 -or $actual.Trim() -ne $item.gitBlob) { throw "Imported file differs: $($item.path)" }
+          }
+      - name: Clinical tests and same-runtime reference
+        working-directory: desktop/needs-windows/clinical-research
+        shell: pwsh
+        run: |
+          $env:NEEDS_BASELINE_DIR = (Resolve-Path "$env:GITHUB_WORKSPACE/reference/clinical-research").Path
+          foreach ($script in @('healthy-test','renal-test','refeeding-test','independent-criteria-test','clinical-case-test','glim-test','sarcopenia-test','unified-profile-test','profile-edit-test','profile-schema-test','reconciliation-test')) {
+            node "$script.mjs"
+            if ($LASTEXITCODE -ne 0) { throw "Failed: $script" }
+          }
+      - name: Build and verify autonomous HTML
+        working-directory: desktop/needs-research-windows
+        shell: pwsh
+        run: |
+          foreach ($script in @('build-snapshot-test','release-identity-test','module-bundle-test','alert-presentation-test','build','bundle-test','acceptance-invariants-test')) {
+            node "$script.mjs"
+            if ($LASTEXITCODE -ne 0) { throw "Failed: $script" }
+          }
+          npm install --no-save --no-package-lock --no-audit --no-fund playwright@1.58.2
+          if ($LASTEXITCODE -ne 0) { throw 'Browser dependency failed' }
+          npx playwright install chromium
+          if ($LASTEXITCODE -ne 0) { throw 'Chromium installation failed' }
+          node ui-test.mjs
+          if ($LASTEXITCODE -ne 0) { throw 'UI acceptance failed' }
+      - name: Compile Windows candidate
+        working-directory: desktop/needs-research-windows
+        run: dotnet publish VesninMed-Needs-Research.csproj -c Release -r win-x64 --self-contained true -o publish
+      - name: Native tests, full payload integrity and release identity
+        working-directory: desktop/needs-research-windows
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $root = (Resolve-Path publish).Path
+          $evidence = Join-Path $env:GITHUB_WORKSPACE 'candidate-evidence'
+          New-Item -ItemType Directory -Path $evidence | Out-Null
+          function Inventory {
+            $entries = @(Get-ChildItem -LiteralPath $root -Recurse -Force)
+            if ($entries | Where-Object { $_.Attributes -band [IO.FileAttributes]::ReparsePoint }) { throw 'Reparse point in payload' }
+            @($entries | Where-Object { -not $_.PSIsContainer } | Sort-Object FullName | ForEach-Object {
+              [ordered]@{ path = [IO.Path]::GetRelativePath($root, $_.FullName).Replace('\','/'); bytes = $_.Length; sha256 = (Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant() }
+            })
+          }
+          $before = ConvertTo-Json -InputObject @(Inventory) -Depth 4 -Compress
+          $html = 'dist/VesninMed-Needs-0.8.7-Research.html'
+          $hash = (Get-FileHash -LiteralPath $html -Algorithm SHA256).Hash.ToLowerInvariant()
+          $exe = Resolve-Path 'publish/VesninMed-Needs-Research.exe'
+          foreach ($test in @('--self-test','--update-self-test')) {
+            $p = Start-Process -FilePath $exe -ArgumentList $test -PassThru
+            if (-not $p.WaitForExit(90000)) { $p.Kill(); throw "Timeout: $test" }
+            $log = if ($test -eq '--self-test') {'publish/self-test.log'} else {'publish/update-self-test.log'}
+            if (-not (Test-Path -LiteralPath $log -PathType Leaf)) { throw "No log: $test" }
+            if ((Get-Item -LiteralPath $log).Length -eq 0) { throw "Empty log: $test" }
+            Get-Content -LiteralPath $log
+            Copy-Item -LiteralPath $log -Destination $evidence
+            Remove-Item -LiteralPath $log
+            if ($p.ExitCode -ne 0) { throw "Native test failed: $test" }
+          }
+          foreach ($case in @(@{v='0.8.7';h=$hash;e=0},@{v='0.8.7.invalid';h=$hash;e=2},@{v='0.8.7';h=('0'*64);e=2})) {
+            $p = Start-Process -FilePath $exe -ArgumentList @('--verify-release',$case.v,$case.h) -PassThru
+            if (-not $p.WaitForExit(30000)) { $p.Kill(); throw 'Identity check timeout' }
+            if ($p.ExitCode -ne $case.e) { throw 'Identity check failed' }
+          }
+          $after = ConvertTo-Json -InputObject @(Inventory) -Depth 4 -Compress
+          if ($before -cne $after) { throw 'Payload changed during native tests' }
+          if ((Get-FileHash -LiteralPath $html -Algorithm SHA256).Hash.ToLowerInvariant() -ne $hash) { throw 'HTML changed' }
+          $assets = Get-Content obj/project.assets.json -Raw | ConvertFrom-Json -AsHashtable
+          $passport = [ordered]@{
+            schema=1; status='candidate_checks_passed'; scope='research candidate; not official release or clinical validation'
+            sourceCommit=$env:GITHUB_SHA; run=$env:GITHUB_RUN_ID; attempt=$env:GITHUB_RUN_ATTEMPT
+            node=(node --version); npm=(npm --version); dotnet=(dotnet --version)
+            playwright=(node -p "require('./node_modules/playwright/package.json').version")
+            resolvedNuget=@($assets.libraries.Keys | Sort-Object); htmlSha256=$hash
+            inventory=($after | ConvertFrom-Json)
+          }
+          $passport | ConvertTo-Json -Depth 10 | Set-Content -LiteralPath (Join-Path $evidence 'acceptance-candidate.json') -Encoding utf8
+      - uses: actions/upload-artifact@v4
+        with:
+          name: research-candidate-evidence
+          path: candidate-evidence/
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: research-candidate-windows-html
+          path: |
+            desktop/needs-research-windows/publish/
+            desktop/needs-research-windows/dist/VesninMed-Needs-0.8.7-Research.html
+          if-no-files-found: error
+          retention-days: 7

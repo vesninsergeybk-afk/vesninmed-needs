@@ -1,0 +1,258 @@
+/* VesninMed design system. One cascade: tokens, controls, layouts, reports,
+   responsive adaptations, then print. No external fonts or resources. */
+:root {
+  font: 15px/1.5 "Segoe UI", system-ui, sans-serif;
+  --ink:#172e3b; --muted:#4e626e; --accent:#155b70; --accent-dark:#10485a;
+  --surface:#fff; --canvas:#f3f6f7; --line:#d5dfe3; --control:#82949e;
+  --selected:#e4f0f3; --focus:#096a93; --danger:#832c18; --danger-line:#b25435;
+  --danger-bg:#fff2eb; --radius:6px;
+  --macro-protein:#316b82; --macro-fat:#a3b3bd; --macro-carbs:#4c8579;
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px;
+  color:var(--ink); background:var(--canvas); color-scheme:light;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-width:0}
+header{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);flex-wrap:wrap;background:var(--surface);border-bottom:1px solid var(--line);padding:var(--s3) max(var(--s4),calc((100vw - 1200px)/2))}
+header strong{display:block;font-size:20px;letter-spacing:-.4px;font-weight:650}
+header small{display:block;font-size:12px;color:var(--muted)}
+.back-to-tools{display:inline-block;margin-top:4px;font-size:.82rem;color:var(--accent-dark);text-decoration:underline}
+header nav{display:flex;flex-wrap:wrap;gap:var(--s1)}
+header nav button{border:0;border-bottom:3px solid transparent;border-radius:0;background:transparent;padding:10px 12px;color:var(--muted);font-weight:600;min-height:44px}
+header nav button[aria-pressed=true]{color:var(--accent-dark);border-bottom-color:var(--accent);background:var(--selected)}
+main{max-width:1232px;margin:auto;padding:var(--s5) var(--s4) var(--s6)}
+.intro{margin:0 0 var(--s4)}
+h1{font-size:clamp(1.35rem,2.4vw,1.75rem);line-height:1.25;letter-spacing:-.025em;font-weight:650;margin:0 0 var(--s2)}
+h2{font-size:1.13rem;line-height:1.35;font-weight:650;margin:var(--s5) 0 var(--s2)}
+h3{font-size:1rem;font-weight:650;margin:0 0 var(--s1)}
+p{margin:var(--s1) 0 var(--s3)}
+small,.muted,.intro p{color:var(--muted)}
+small{font-size:.85rem;line-height:1.45}
+button,input,select{font:inherit}
+button{color:var(--ink);background:var(--surface);border:1px solid var(--control);border-radius:var(--radius);padding:8px 12px;min-height:40px;cursor:pointer;line-height:1.35}
+button:hover:not(:disabled){background:var(--selected)}
+button:disabled{color:#647780;background:#f1f3f4;border-color:var(--line);cursor:default}
+.primary,#calculate{background:var(--accent);color:white;border-color:var(--accent);font-weight:650}
+.primary:hover:not(:disabled),#calculate:hover:not(:disabled){background:var(--accent-dark)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+input,select{color:var(--ink);background:var(--surface);border:1px solid var(--control);border-radius:var(--radius);width:100%;min-width:0;min-height:40px;padding:8px;font-size:1rem}
+input[aria-invalid=true],select[aria-invalid=true]{border:2px solid var(--danger-line)}
+.quiet{font-size:.9rem;margin:var(--s1) var(--s1) 0 0}
+details{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);margin:0 0 var(--s2)}
+summary{font-weight:600;cursor:pointer;padding:var(--s3);min-height:40px}
+details[open]>summary{border-bottom:1px solid var(--line)}
+.wide,.hint,.obs,.history-row,.batch-panel{grid-column:1/-1}
+.hint{font-size:.9rem;color:var(--muted);margin:0}
+#demoNotice{background:var(--selected);border:1px solid var(--line);border-left:4px solid var(--accent);color:var(--accent-dark);padding:var(--s3);margin:var(--s2) 0;border-radius:var(--radius);overflow-wrap:anywhere}
+.urgent,.live-safety{background:var(--danger-bg);border:1px solid var(--danger-line);border-left:4px solid var(--danger-line);color:var(--danger);padding:var(--s3);margin:var(--s2) 0;border-radius:var(--radius);overflow-wrap:anywhere}
+.live-safety{position:sticky;top:0;z-index:5;max-height:30vh;overflow:auto;font-weight:650;white-space:pre-line}
+body:has(.live-safety:not([hidden])){scroll-padding-top:32vh}
+.live-safety:not([hidden])+#profile .section-nav{position:static}
+#profile{display:grid;grid-template-columns:220px minmax(0,1fr);align-items:start;gap:var(--s3) var(--s5)}
+.section-nav{grid-column:1;grid-row:1/3;position:sticky;top:var(--s3);display:flex;flex-direction:column;gap:var(--s1);border-right:1px solid var(--line);padding-right:var(--s3)}
+.section-nav button{background:transparent;text-align:left;border:0;border-left:3px solid transparent;border-radius:0;padding:9px 10px;font-size:.92rem;font-weight:500;min-height:40px}
+.section-nav button[aria-current=step]{background:var(--selected);border-left-color:var(--accent);font-weight:650;color:var(--accent-dark)}
+.section-nav .supplementary{padding-left:17px;font-weight:400;color:var(--muted)}
+#fields{grid-column:2;min-width:0;scroll-margin-top:var(--s3)}
+#fields>details{margin:0}
+#fields>details:not([open]){display:none}
+#fields>details>summary{list-style:none;padding:var(--s4);font-size:1.07rem;cursor:default}
+#fields>details>summary::-webkit-details-marker{display:none}
+.fields{padding:var(--s4);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:var(--s4)}
+.field{display:flex;flex-direction:column;gap:var(--s1);min-width:0}
+.field label,.healthy-fields label,.batch-actions label{font-size:.93rem;font-weight:600;line-height:1.4}
+.obs,.history-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));border-top:1px solid var(--line);padding-top:var(--s3);gap:var(--s2) var(--s3)}
+.obs strong{grid-column:1/-1;font-weight:650;font-size:1rem}
+.obs .fixed-unit{display:none}
+.actions{grid-column:2;display:flex;align-items:center;flex-wrap:wrap;gap:var(--s2);border-top:1px solid var(--line);padding:var(--s3) 0}
+.actions span{color:var(--muted);font-size:.9rem}
+.batch-panel{border-top:1px solid var(--line);padding-top:var(--s3)}
+.batch-panel p,.batch-list,.derived-hint{font-size:.86rem}
+.batch-actions{display:flex;flex-wrap:wrap;align-items:end;gap:var(--s2) var(--s3)}
+.batch-actions label{display:flex;flex-direction:column;gap:var(--s1)}
+.batch-list,.derived-report{padding-left:20px;color:var(--muted)}
+.batch-list li,.derived-report li{margin:var(--s1) 0}
+.derived-hint{color:var(--accent-dark)}
+#report,#healthyReport,.healthy-empty,#healthyForm{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:var(--s4);min-width:0;overflow-wrap:anywhere}
+#report{margin-top:var(--s5);scroll-margin-top:var(--s3)}
+#report .sample-label{font-size:.86rem;color:#70411f;border-left:3px solid #a3693c;background:#fbf4eb;padding:var(--s2);margin:var(--s2) 0}
+.measurement-summary{font-variant-numeric:tabular-nums;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:.93rem}
+th,td{text-align:left;vertical-align:top;padding:var(--s2);border-bottom:1px solid var(--line)}
+th{font-size:.85rem;color:var(--muted);font-weight:650;background:var(--canvas)}
+td:first-child{font-weight:600}
+td:nth-child(2){font-variant-numeric:tabular-nums}
+td small{display:block;margin-top:var(--s1)}
+.nutrient-table{table-layout:fixed}
+.nutrient-table th:first-child{width:18%}
+.nutrient-table th:nth-child(2){width:23%}
+.nutrient-table td:nth-child(2){font-weight:650}
+.nutrient-table tr[data-state=candidate] td:nth-child(2){color:var(--accent-dark)}
+.nutrient-table tr[data-state=urgent] td,.nutrient-table tr[data-state=review_urgent_observation] td{background:var(--danger-bg);color:var(--danger)}
+.assessment-row{border-bottom:1px solid var(--line);padding:var(--s2) 0}
+.assessment-row p{margin:var(--s1) 0}
+.sources{font-size:.85rem;color:var(--muted);padding-left:22px}
+.sources li{padding:2px 0}
+.version-info{display:block;margin-top:var(--s2);overflow-wrap:anywhere}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.8rem;background:var(--canvas);padding:var(--s3)}
+#physFrame{width:100%;height:calc(100vh - 110px);min-height:400px;border:0}
+footer{padding:var(--s4);text-align:center;color:var(--muted);font-size:.8rem}
+/* Personal needs: inputs and results next to each other on wide screens. */
+#healthy{max-width:1200px}
+.healthy-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s5);align-items:start}
+.healthy-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3) var(--s4)}
+.healthy-fields label{display:flex;flex-direction:column;gap:var(--s1);min-width:0}
+.healthy-fields small{font-weight:400}
+.healthy-actions{display:flex;gap:var(--s2);flex-wrap:wrap;margin-top:var(--s4)}
+#healthyStatus{margin:var(--s2) 0 0;font-size:.86rem}
+.healthy-empty{border-style:dashed;background:transparent;color:var(--muted)}
+.healthy-empty h2,#healthyReport h2{margin-top:0;color:var(--ink)}
+.healthy-empty p{max-width:42ch}
+.healthy-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--line);margin:var(--s3) 0}
+.healthy-tiles div{padding:var(--s3) var(--s2);min-width:0}
+.healthy-tiles div:first-child{grid-column:1/-1;border-bottom:1px solid var(--line);padding:var(--s2) 0 var(--s3)}
+.healthy-tiles span,.healthy-tiles small{display:block;color:var(--muted);font-size:.85rem}
+.healthy-tiles strong{display:block;font-size:1.65rem;line-height:1.25;font-variant-numeric:tabular-nums;font-weight:650}
+.healthy-tiles div:first-child strong{font-size:clamp(2rem,4vw,2.75rem);color:var(--accent-dark);letter-spacing:-.04em}
+.healthy-water{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s4);border-bottom:1px solid var(--line);margin-bottom:var(--s3)}
+.healthy-water strong{font-size:1.25rem;font-variant-numeric:tabular-nums}
+.healthy-water p{font-size:.86rem}
+.healthy-issues{padding-left:20px;color:var(--danger)}
+.healthy-issues a{color:var(--danger);text-decoration:underline;text-underline-offset:2px}
+.healthy-method{border:0;border-top:1px solid var(--line);border-radius:0;padding:0}
+.healthy-method summary{padding:var(--s3) 0}
+.healthy-method p,.field-error{font-size:.9rem}
+.field-error{color:var(--danger);font-weight:500}
+#healthyReport>.version-info{border-top:1px solid var(--line);padding-top:var(--s2);font-size:.8rem}
+.print-method{display:none}
+/* Clinical report navigation: actions remain distinct from clinical findings. */
+#clinicalReportJump{margin-top:var(--s2);border:1px solid var(--control);border-radius:var(--radius);text-align:center;color:var(--accent-dark);font-weight:600;background:var(--surface)}
+.clinical-review{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:var(--s3) 0;margin:var(--s3) 0}
+.clinical-review h2,.clinical-errors h2{margin-top:0}
+.shared-reasons{border-left:3px solid var(--control);padding:var(--s2) var(--s3);margin:var(--s2) 0 var(--s3)}
+.shared-reasons ol{margin:var(--s1) 0;padding-left:22px}
+.shared-reasons li+li{margin-top:var(--s1)}
+.clinical-errors{padding:var(--s3);border-left:4px solid var(--danger-line);background:var(--danger-bg);color:var(--danger);margin:var(--s3) 0}
+.clinical-errors ul{padding-left:20px;margin:var(--s2) 0}
+.clinical-errors li+li{margin-top:var(--s2)}
+.review-links{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.review-link{font-size:.87rem;font-weight:600;color:var(--accent-dark);border:1px solid var(--control);background:var(--surface);text-align:left;overflow-wrap:anywhere;max-width:100%}
+.clinical-errors .review-link,.nutrient-table .review-link{display:block;margin-top:var(--s2)}
+#report:focus-visible,#fields summary:focus-visible{outline-offset:3px}
+@media(max-width:850px){
+ main{padding:var(--s4) var(--s3) var(--s5)}
+ #profile,.healthy-layout{grid-template-columns:1fr;gap:var(--s3)}
+ .section-nav{grid-column:1;grid-row:auto;position:static;border-right:0;border-bottom:1px solid var(--line);padding:0 0 var(--s2);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr))}
+ #fields,.actions{grid-column:1}
+ .section-nav button{font-size:.86rem}
+ .healthy-empty{padding:var(--s3)}
+}
+@media(max-width:480px){
+ header{padding:var(--s3);gap:var(--s2)}
+ header nav{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ header nav button{padding:var(--s2) var(--s1);font-size:.86rem;overflow-wrap:anywhere}
+ main{padding:var(--s3) var(--s2) var(--s5)}
+ .fields,#report,#healthyForm,#healthyReport{padding:var(--s3)}
+ .section-nav{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .healthy-fields{gap:var(--s3);grid-template-columns:1fr}
+ .healthy-water{grid-template-columns:1fr;gap:0}
+ .obs,.history-row{grid-template-columns:repeat(auto-fit,minmax(min(100%,128px),1fr))}
+ table{font-size:.86rem}
+ th,td{padding:6px 4px;overflow-wrap:anywhere}
+ .nutrient-table th:first-child{width:26%}
+ .nutrient-table th:nth-child(2){width:26%}
+ button,input,select{min-height:44px}
+}
+/* Compact clinical and personal results. No change to calculation rules. */
+@media screen{
+ .report-actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;align-items:center}
+ .report-actions button{font-size:.88rem;color:var(--accent-dark)}
+ .personal-report-actions{display:none}
+ header{padding-block:14px}
+ header strong{font-size:21px;letter-spacing:-.55px}
+ header nav button{border-bottom-width:2px}
+ main{padding-top:28px}
+ .intro{margin-bottom:20px}
+ h1{font-size:clamp(1.45rem,2.4vw,1.9rem)}
+ #healthyForm,#healthyReport,#report{padding:clamp(16px,2vw,24px)}
+ #healthyForm h2,#healthyReport h2{font-size:1.2rem}
+ .healthy-tiles{margin:12px 0 0;border-bottom:0}
+ .healthy-tiles div:first-child{padding:8px 0 16px}
+ .healthy-tiles div:not(:first-child){padding:14px 0 8px}
+ .healthy-tiles div:not(:first-child)+div:not(:first-child){border-left:1px solid var(--line);padding-left:12px}
+ .healthy-tiles div:first-child strong{font-size:clamp(2.5rem,5vw,3.35rem);font-weight:650;letter-spacing:-.055em}
+ .healthy-tiles strong{font-size:1.7rem}
+ .healthy-water{padding-top:12px;border-top:1px solid var(--line)}
+ .healthy-water h3{font-size:.92rem;font-weight:600}
+ .healthy-water strong{font-size:1.32rem}
+ .section-nav button{border-left-width:2px;border-radius:3px;line-height:1.35}
+ #clinicalReportJump{background:var(--accent);border-color:var(--accent);color:white}
+ #fields>details>summary{font-size:1.12rem}
+ .nutrient-table td{padding-block:11px}
+ .nutrient-table td:nth-child(2){font-size:1.05rem;font-weight:650;letter-spacing:-.015em}
+ .nutrient-state{display:block;font-weight:600;font-size:.92rem}
+ .nutrient-table td small{line-height:1.5}
+ .nutrient-table .source-reference{padding-left:9px;border-left:2px solid var(--control);margin-top:8px}
+ .clinical-overview{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;margin:16px 0}
+ .clinical-overview h2{margin:0 0 4px;font-size:1.12rem}
+ .clinical-overview p{font-size:.88rem;margin-bottom:8px}
+ .clinical-values{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:10px 18px}
+ .clinical-values>div{min-width:0;padding:4px 0}
+ .clinical-values span{display:block;color:var(--muted);font-size:.85rem}
+ .clinical-values strong{display:block;font-size:clamp(1.15rem,2.1vw,1.5rem);color:var(--accent-dark);font-variant-numeric:tabular-nums;line-height:1.3}
+}
+.macro-distribution{margin:4px 0 16px}
+.macro-distribution h3{font-size:.84rem;color:var(--muted);font-weight:600;margin:0 0 7px}
+.macro-track{display:flex;height:9px;overflow:hidden;border-radius:3px;gap:2px}
+.macro-track span{flex-basis:0;min-width:0;background:var(--macro-color)}
+[data-macro=protein]{--macro-color:var(--macro-protein)}
+[data-macro=fat]{--macro-color:var(--macro-fat)}
+[data-macro=carbs]{--macro-color:var(--macro-carbs)}
+.macro-legend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}
+.macro-label{font-size:.8rem;color:var(--muted);display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;line-height:1.4}
+.macro-label::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--macro-color);flex:none}
+.macro-label strong{font-weight:650;color:var(--ink);font-variant-numeric:tabular-nums}
+@media screen and (max-width:560px){
+ .personal-report-actions{display:flex}
+ main{padding-top:16px}
+ #healthyForm,#healthyReport,#report{padding:14px}
+ .healthy-tiles div:first-child strong{font-size:2.55rem}
+ .healthy-tiles strong{font-size:1.45rem}
+ .clinical-values{grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr))}
+ /* Table semantics are retained by explicit roles; clinical explanations get full width. */
+ .nutrient-table,.nutrient-table tbody{display:block;width:100%}
+ .nutrient-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ .nutrient-table tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;border-bottom:1px solid var(--line);padding:10px 0}
+ .nutrient-table td{display:block;min-width:0;border:0;padding:3px 6px;font-size:.93rem;overflow-wrap:anywhere}
+ .nutrient-table td:nth-child(2){text-align:right;font-size:1.04rem}
+ .nutrient-table td:nth-child(3){grid-column:1/-1;padding-top:7px}
+ .nutrient-table tr[data-state=urgent],.nutrient-table tr[data-state=review_urgent_observation]{background:var(--danger-bg);border-left:3px solid var(--danger-line)}
+}
+@media print{.macro-track,.macro-label::before{display:none}.macro-distribution{break-inside:avoid}.macro-legend{margin-top:0}.macro-label{color:#111}}
+
+@page{size:A4;margin:15mm 14mm 16mm}
+@media print{
+ body{font:10pt/1.35 "Segoe UI",system-ui,sans-serif;background:#fff;color:#111}
+ header,footer,.intro,#profile,#phys,button,.technical,.live-safety,.healthy-empty,#healthyForm,.healthy-method,.screen-only{display:none!important}
+ main{max-width:none!important;margin:0;padding:0}
+ .healthy-layout{display:block}
+ #report,#healthyReport{border:0;margin:0;padding:0;background:#fff}
+ #report h1{font-size:17pt}
+ #report h2,#healthyReport h2{font-size:12pt;break-after:avoid;margin:10pt 0 5pt}
+ #report h3,#healthyReport h3{font-size:10pt;break-after:avoid}
+ p{margin:2pt 0 4pt}
+ table{font-size:9pt}
+ th,td{padding:3pt;line-height:1.28}
+ thead{display:table-header-group}
+ tr,.assessment-row,.healthy-tiles,.healthy-water{break-inside:avoid}
+ .assessment-row{padding:4pt 0}
+ small,.sources,.version-info{font-size:8pt}
+ .urgent,.sample-label{background:#fff!important;border-color:#777!important;color:#111!important}
+ .healthy-tiles{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .healthy-tiles div:first-child{grid-column:auto;border:0;padding:8pt 6pt}
+ .healthy-tiles strong,.healthy-tiles div:first-child strong{font-size:18pt;color:#111}
+ .healthy-water{grid-template-columns:1fr 1fr}
+ .print-method{display:block;font-size:9pt}
+ body[data-mode=clinical]:not(.printable) #report,body[data-mode=healthy]:not(.healthy-printable) #healthyReport{display:none!important}
+ body[data-mode=clinical]:not(.printable)::after,body[data-mode=healthy]:not(.healthy-printable)::after{content:"Актуальный расчёт не сформирован. Вернитесь к калькулятору.";display:block}
+}

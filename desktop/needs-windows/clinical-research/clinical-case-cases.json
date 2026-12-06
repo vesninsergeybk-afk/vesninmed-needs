@@ -1,0 +1,265 @@
+{
+  "base": {
+    "renal": {
+      "age": 65,
+      "sex": "male",
+      "pregnancy": "no",
+      "lactation": "no",
+      "ckd": "confirmed",
+      "modality": "none",
+      "stage": "G5",
+      "stable": "yes",
+      "aki": "no",
+      "pew": "no",
+      "catabolic": "no",
+      "frailty": "no",
+      "sarcopenia": "no",
+      "otherConflict": "no",
+      "edema": "no",
+      "diabetes": "no",
+      "weight": 70,
+      "height": 175,
+      "referenceMass": 70,
+      "weightBasis": "actual",
+      "lossPct": 0,
+      "lowIntakeDays": 0,
+      "expectedLowIntake": "no",
+      "lowElectrolytes": "no",
+      "refeedingHistory": "no",
+      "kidneyEstimateReliable": "yes",
+      "creatinine": 530.4,
+      "creatinineUnit": "umol/L",
+      "egfrMethod": "2021-cr",
+      "potassium": 4.5,
+      "potassiumUnit": "mmol/L",
+      "ecgChanges": "no",
+      "saltWasting": "no",
+      "labsCurrent": "yes"
+    },
+    "nutrition": {
+      "bmiReliable": "yes",
+      "lossWindow": "yes",
+      "lossUnintentional": "yes",
+      "negligibleDays": 0,
+      "lowK": "no",
+      "lowP": "no",
+      "lowMg": "no",
+      "poorAbsorptionOrCatabolism": "no"
+    },
+    "review": {
+      "contextReviewed": "yes",
+      "massConfirmed": "yes",
+      "sourceReviewed": "yes",
+      "labStandardized": "yes"
+    }
+  },
+  "cases": [
+    {
+      "label": "complete",
+      "expect": "candidate"
+    },
+    {
+      "label": "missing mass confirmation",
+      "review": {
+        "massConfirmed": "unknown"
+      },
+      "expect": "missing"
+    },
+    {
+      "label": "unreviewed context",
+      "review": {
+        "contextReviewed": "unknown"
+      },
+      "expect": "blocked"
+    },
+    {
+      "label": "unreviewed source",
+      "review": {
+        "sourceReviewed": "no"
+      },
+      "expect": "blocked"
+    },
+    {
+      "label": "missing phosphate",
+      "nutrition": {
+        "lowP": "unknown"
+      },
+      "renal": {
+        "lowElectrolytes": "unknown"
+      },
+      "expect": "blocked"
+    },
+    {
+      "label": "contradictory electrolytes",
+      "nutrition": {
+        "lowP": "yes"
+      },
+      "expect": "blocked"
+    },
+    {
+      "label": "duplicate age",
+      "nutrition": {
+        "age": 40
+      },
+      "expect": "blocked"
+    },
+    {
+      "label": "short starvation",
+      "renal": {
+        "lowIntakeDays": 6
+      },
+      "nutrition": {
+        "negligibleDays": 6
+      },
+      "expect": "blocked"
+    },
+    {
+      "label": "invalid starvation duration",
+      "nutrition": {
+        "negligibleDays": 2
+      },
+      "expect": "blocked"
+    },
+    {
+      "label": "unconfirmed loss interval",
+      "renal": {
+        "lossPct": 4
+      },
+      "nutrition": {
+        "lossWindow": "unknown"
+      },
+      "expect": "blocked"
+    },
+    {
+      "label": "urgent K with duplicate input",
+      "renal": {
+        "potassium": 6.1
+      },
+      "nutrition": {
+        "age": 40
+      },
+      "expect": "blocked",
+      "urgent": true
+    },
+    {
+      "label": "unstandardized assay",
+      "review": {
+        "labStandardized": "unknown"
+      },
+      "expect": "missing",
+      "noEgfr": true
+    },
+    {
+      "label": "unconfirmed assay cannot generate false stage conflict",
+      "renal": {
+        "creatinine": 88.4
+      },
+      "review": {
+        "labStandardized": "unknown"
+      },
+      "expect": "missing",
+      "noEgfr": true,
+      "category": null,
+      "noPerKg": true
+    },
+    {
+      "label": "reported G5 remains when assay unconfirmed",
+      "renal": {
+        "creatinine": 88.4,
+        "reportedEgfr": 10
+      },
+      "review": {
+        "labStandardized": "no"
+      },
+      "expect": "candidate",
+      "noEgfr": true,
+      "category": "G5"
+    },
+    {
+      "label": "reported G2 still conflicts with confirmed G5",
+      "renal": {
+        "reportedEgfr": 65
+      },
+      "review": {
+        "labStandardized": "no"
+      },
+      "expect": "conflict",
+      "noEgfr": true,
+      "category": "G2"
+    },
+    {
+      "label": "confirmed assay still detects conflict",
+      "renal": {
+        "creatinine": 88.4
+      },
+      "expect": "conflict",
+      "category": "G2"
+    },
+    {
+      "label": "urgent K with contradictory physiology",
+      "renal": {
+        "pregnancy": "yes",
+        "potassium": 6.1
+      },
+      "expect": "blocked",
+      "urgent": true
+    },
+    {
+      "label": "urgent K plus ECG with contradictory physiology",
+      "renal": {
+        "pregnancy": "yes",
+        "potassium": 5.7,
+        "ecgChanges": "yes"
+      },
+      "expect": "blocked",
+      "urgent": true
+    },
+    {
+      "label": "urgent K with unconfirmed assay",
+      "renal": {
+        "potassium": 6.1
+      },
+      "review": {
+        "labStandardized": "no"
+      },
+      "expect": "blocked",
+      "urgent": true,
+      "noEgfr": true
+    },
+    {
+      "label": "unconfirmed assay retains independent sodium candidate",
+      "review": {
+        "labStandardized": "no"
+      },
+      "expect": "missing",
+      "noEgfr": true,
+      "noPerKg": true,
+      "sodium": "candidate"
+    },
+    {
+      "label": "invalid creatinine not masked by unconfirmed assay",
+      "renal": {
+        "creatinine": "bad"
+      },
+      "review": {
+        "labStandardized": "no"
+      },
+      "expect": "blocked",
+      "noEgfr": true
+    },
+    {
+      "label": "unconfirmed assay still preserves independently reported conflict and emergency precedence",
+      "renal": {
+        "reportedEgfr": 65,
+        "potassium": 6.1
+      },
+      "review": {
+        "labStandardized": "no"
+      },
+      "expect": "blocked",
+      "urgent": true,
+      "noEgfr": true,
+      "category": "G2"
+    }
+  ]
+}

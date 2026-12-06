@@ -1,0 +1,330 @@
+{
+  "base": {
+    "age": 70,
+    "pregnancy": "no",
+    "sex": "male",
+    "referenceApplicable": "yes",
+    "gripKg": 26.9,
+    "gripValid": "yes",
+    "chairCompletion": "completed",
+    "chairValid": "yes",
+    "chair5Seconds": 16,
+    "asmKg": 18,
+    "heightCm": 175,
+    "massMethod": "DXA",
+    "massMetric": "ASMI",
+    "massValid": "yes",
+    "hydrationStable": "yes",
+    "gaitMps": 0.8,
+    "gaitValid": "yes",
+    "sppb": 8,
+    "sppbValid": "yes",
+    "symptoms": "yes",
+    "riskCondition": "yes",
+    "calfCm": 32,
+    "calfValid": "yes"
+  },
+  "cases": [
+    [
+      "severe base",
+      {},
+      "severe_criteria_met",
+      {
+        "strength": "low",
+        "muscleMass": "low",
+        "performance": "low"
+      },
+      false
+    ],
+    [
+      "at exact grip and chair thresholds",
+      {
+        "gripKg": 27,
+        "chair5Seconds": 15
+      },
+      "low_mass_strength_not_demonstrated",
+      {
+        "strength": "not_low"
+      }
+    ],
+    [
+      "women exact thresholds",
+      {
+        "sex": "female",
+        "gripKg": 16,
+        "chair5Seconds": 15
+      },
+      "low_strength_not_demonstrated",
+      {
+        "strength": "not_low",
+        "muscleMass": "not_low"
+      }
+    ],
+    [
+      "women low grip",
+      {
+        "sex": "female",
+        "gripKg": 15.9,
+        "chair5Seconds": 15,
+        "massMetric": "ASM",
+        "asmKg": 14.99
+      },
+      "severe_criteria_met",
+      {
+        "strength": "low",
+        "muscleMass": "low"
+      }
+    ],
+    [
+      "male absolute mass equal threshold",
+      {
+        "massMetric": "ASM",
+        "asmKg": 20
+      },
+      "probable_not_confirmed",
+      {
+        "muscleMass": "not_low"
+      }
+    ],
+    [
+      "female absolute mass equal threshold",
+      {
+        "sex": "female",
+        "massMetric": "ASM",
+        "asmKg": 15
+      },
+      "probable_not_confirmed",
+      {
+        "muscleMass": "not_low"
+      }
+    ],
+    [
+      "male ASMI exact threshold",
+      {
+        "heightCm": 200,
+        "asmKg": 28
+      },
+      "probable_not_confirmed",
+      {
+        "muscleMass": "not_low"
+      }
+    ],
+    [
+      "female ASMI exact threshold",
+      {
+        "sex": "female",
+        "heightCm": 200,
+        "asmKg": 22
+      },
+      "probable_not_confirmed",
+      {
+        "muscleMass": "not_low"
+      }
+    ],
+    [
+      "unconfirmed BIA hydration",
+      {
+        "massMethod": "BIA",
+        "hydrationStable": "unknown"
+      },
+      "probable_mass_unknown",
+      {
+        "muscleMass": "unknown"
+      }
+    ],
+    [
+      "no muscle mass measurement",
+      {
+        "asmKg": null
+      },
+      "probable_mass_unknown",
+      {
+        "muscleMass": "unknown"
+      }
+    ],
+    [
+      "calf not substitute for mass",
+      {
+        "calfCm": 29,
+        "asmKg": null
+      },
+      "probable_mass_unknown",
+      {
+        "muscleMass": "unknown"
+      }
+    ],
+    [
+      "no performance measures",
+      {
+        "gaitMps": null,
+        "sppb": null
+      },
+      "confirmed_severity_unknown",
+      {
+        "performance": "unknown"
+      }
+    ],
+    [
+      "normal performance",
+      {
+        "gaitMps": 0.81,
+        "sppb": 9
+      },
+      "confirmed_criteria_met",
+      {
+        "performance": "not_low"
+      },
+      false
+    ],
+    [
+      "RU prognostic gait boundary below",
+      {
+        "gaitMps": 0.79
+      },
+      "severe_criteria_met",
+      {
+        "performance": "low"
+      },
+      true
+    ],
+    [
+      "one low strength test",
+      {
+        "gripKg": 30,
+        "chair5Seconds": 16
+      },
+      "severe_criteria_met",
+      {
+        "strength": "low"
+      }
+    ],
+    [
+      "uncompleted chair not automatically low",
+      {
+        "gripKg": null,
+        "chairCompletion": "not_completed",
+        "chair5Seconds": null
+      },
+      "strength_unknown",
+      {
+        "chair": "unknown",
+        "strength": "unknown"
+      }
+    ],
+    [
+      "uncompleted chair with time invalid",
+      {
+        "chairCompletion": "not_completed"
+      },
+      "invalid",
+      {}
+    ],
+    [
+      "bad grip protocol",
+      {
+        "gripValid": "no",
+        "chairValid": "no"
+      },
+      "strength_unknown",
+      {
+        "strength": "unknown"
+      }
+    ],
+    [
+      "unknown reference",
+      {
+        "referenceApplicable": "unknown"
+      },
+      "strength_unknown",
+      {
+        "strength": "unknown",
+        "muscleMass": "unknown",
+        "performance": "unknown"
+      }
+    ],
+    [
+      "missing height for ASMI",
+      {
+        "heightCm": null
+      },
+      "probable_mass_unknown",
+      {
+        "muscleMass": "unknown"
+      }
+    ],
+    [
+      "mass method unknown",
+      {
+        "massMethod": "unknown"
+      },
+      "probable_mass_unknown",
+      {
+        "muscleMass": "unknown"
+      }
+    ],
+    [
+      "no age support",
+      {
+        "age": 59
+      },
+      "unsupported",
+      {}
+    ],
+    [
+      "bad SPPB",
+      {
+        "sppb": 13
+      },
+      "invalid",
+      {}
+    ],
+    [
+      "bad gait",
+      {
+        "gaitMps": -1
+      },
+      "invalid",
+      {}
+    ],
+    [
+      "reject body weight proxy",
+      {
+        "weight": 70
+      },
+      "invalid",
+      {}
+    ],
+    [
+      "reject invalid number",
+      {
+        "gripKg": "27abc"
+      },
+      "invalid",
+      {}
+    ],
+    [
+      "gait exactly .8 and SPPB above threshold",
+      {
+        "gaitMps": 0.8,
+        "sppb": 9
+      },
+      "severe_criteria_met",
+      {
+        "performance": "low"
+      },
+      false
+    ],
+    [
+      "one normal strength test incomplete other",
+      {
+        "gripKg": 30,
+        "chair5Seconds": null,
+        "chairCompletion": "unknown"
+      },
+      "low_mass_strength_not_demonstrated",
+      {
+        "strength": "not_low"
+      }
+    ]
+  ]
+}

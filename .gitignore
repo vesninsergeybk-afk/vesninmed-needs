@@ -1,0 +1,9 @@
+**/node_modules/
+**/dist/
+**/obj/
+**/bin/
+**/publish/
+.env
+*.user
+*.pfx
+*.log

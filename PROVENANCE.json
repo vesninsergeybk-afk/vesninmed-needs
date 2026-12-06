@@ -1,0 +1,269 @@
+{
+  "schema": 1,
+  "scope": "Public research source snapshot; not an accepted Windows release or clinical validation",
+  "originalSourceCommit": "83735d5134da2e4d68304e7e079a135eef5925af",
+  "clinicalReferenceCommit": "1b71ab037794caa6e1e63f4768368b4d9deb0430",
+  "files": [
+    {
+      "path": "desktop/needs-research-windows/Program.cs",
+      "gitBlob": "c8cf0f56701536224c0f63ad1af3e4ba2f46c2a6"
+    },
+    {
+      "path": "desktop/needs-research-windows/ReleaseChannel.cs",
+      "gitBlob": "da1ce280282f9e66564d045559e3072eb0333166"
+    },
+    {
+      "path": "desktop/needs-research-windows/UpdateWindow.cs",
+      "gitBlob": "dd499f10f122682249dabdcd8504f72e127b3e6c"
+    },
+    {
+      "path": "desktop/needs-research-windows/VesninMed-Needs-Research.csproj",
+      "gitBlob": "319a8494580905d88409cc82bf2a897cb0a01cbb"
+    },
+    {
+      "path": "desktop/needs-research-windows/acceptance-invariants-test.mjs",
+      "gitBlob": "a31fa1b10cb0cc52ad7893379acb487c5b6408ab"
+    },
+    {
+      "path": "desktop/needs-research-windows/alert-presentation-test.mjs",
+      "gitBlob": "a13be1fb335632be33eb2f03a056cc9b97d08028"
+    },
+    {
+      "path": "desktop/needs-research-windows/alert-presentation.js",
+      "gitBlob": "79595c95f92fb0200820c0990f3b1b9a2bf0c8bf"
+    },
+    {
+      "path": "desktop/needs-research-windows/build-snapshot-test.mjs",
+      "gitBlob": "5b204df665d6e81c4f75d97610d477d395a15894"
+    },
+    {
+      "path": "desktop/needs-research-windows/build-snapshot.mjs",
+      "gitBlob": "7ba2eae50c63e4b6afbdeb6672cba423e8c98688"
+    },
+    {
+      "path": "desktop/needs-research-windows/build.mjs",
+      "gitBlob": "9925636bb081a536e3c0c1bfc121ec70b7c0b79e"
+    },
+    {
+      "path": "desktop/needs-research-windows/bundle-test.mjs",
+      "gitBlob": "49ad37eac4a6c861caf4d81deb7798355232819c"
+    },
+    {
+      "path": "desktop/needs-research-windows/healthy-ui.js",
+      "gitBlob": "39181f30a80a1239678e5ede4d36304b0c6b0355"
+    },
+    {
+      "path": "desktop/needs-research-windows/module-bundle-test.mjs",
+      "gitBlob": "243bc6015afd4da500717a06363971254ca020f8"
+    },
+    {
+      "path": "desktop/needs-research-windows/module-bundle.mjs",
+      "gitBlob": "1ed29e116a76ed2dcd67abee6232b4334544a1e4"
+    },
+    {
+      "path": "desktop/needs-research-windows/release-contract-cases.json",
+      "gitBlob": "f9cb1c25c77d5c24fefb14f99d7381dbb2079fce"
+    },
+    {
+      "path": "desktop/needs-research-windows/release-identity-test.mjs",
+      "gitBlob": "535d0b70013b0bc8fbdf1fc222998230adbbfa4e"
+    },
+    {
+      "path": "desktop/needs-research-windows/release-identity.mjs",
+      "gitBlob": "70d54c0f32726329376d974d3859c813284cd5da"
+    },
+    {
+      "path": "desktop/needs-research-windows/research-ui.css",
+      "gitBlob": "164de8354ce59e4d4fcefe3bcc4afff493fe1e2b"
+    },
+    {
+      "path": "desktop/needs-research-windows/research-ui.js",
+      "gitBlob": "c29b86434626ee5df508a21b3a31c2a2f4a10334"
+    },
+    {
+      "path": "desktop/needs-research-windows/ui-test.mjs",
+      "gitBlob": "8cea34dcd174152f2a5410b579b8bdae5aa01272"
+    },
+    {
+      "path": "desktop/needs-windows/VesninMed-Needs-RU.html",
+      "gitBlob": "57fe8501b0760c52af534a42a88d659901f69437"
+    },
+    {
+      "path": "desktop/needs-windows/clinical-research/clinical-case-cases.json",
+      "gitBlob": "b8c33cbe65f2afd2e13408414bdb0d615d5878b3"
+    },
+    {
+      "path": "desktop/needs-windows/clinical-research/clinical-case-test.mjs",
+      "gitBlob": "784948f55b0d2607d0853192ace76153b18bf6b1"
+    },
+    {
+      "path": "desktop/needs-windows/clinical-research/clinical-case.mjs",
+      "gitBlob": "a6ccd885d4eef53bfe8335c88a2d6a068433a1d6"
+    },
+    {
+      "path": "desktop/needs-windows/clinical-research/geriatric-core.mjs",
+      "gitBlob": "c9684a855b448d15cc7f4c1caa6017666f383e70"
+    },
+    {
+      "path": "desktop/needs-windows/clinical-research/glim-cases.json",
+      "gitBlob": "af29a60fa0d01ec86de3906b1ce24c3a05fb9759"
+    },
+    {
+      "path": "desktop/needs-windows/clinical-research/glim-core.mjs",
+      "gitBlob": "041ad318ebcb4825bcbd31a1e4ad225dbe461af6"
+    },
+    {
+      "path": "desktop/needs-windows/clinical-research/glim-test.mjs",
+      "gitBlob": "2775de414041bd329671480179509a320ec01ee0"
+    },
+    {
+      "path": "desktop/needs-windows/clinical-research/healthy-core.mjs",
+      "gitBlob": "a3a2a2c19edeabad9d4bb47d9fd00d7188cfcf70"
+    },
+    {
+      "path": "desktop/needs-windows/clinical-research/healthy-test.mjs",
+      "gitBlob": "fcdc7fed0d5a35163615c663d8e2e755c2de86ad"
+    },
+    {
+      "path": "desktop/needs-windows/clinical-research/independent-criteria-test.mjs",
+      "gitBlob": "62e0e802e5ce35cac866ca9db534431ceb19d681"
+    },
+    {
+      "path": "desktop/needs-windows/clinical-research/mass-core.mjs",
+      "gitBlob": "f9fe45bd7996ad9bc16d7196ff061c164ec6d398"
+    },
+    {
+      "path": "desktop/needs-windows/clinical-research/nutrient-results.mjs",
+      "gitBlob": "8295f04953132f91ccff8cb1f43e6cd70504f51d"
+    },
+    {
+      "path": "desktop/needs-windows/clinical-research/profile-edit-test.mjs",
+      "gitBlob": "1e11c4690e822c5840df6c6f584eba30f139aa19"
+    },
+    {
+      "path": "desktop/needs-windows/clinical-research/profile-edit.mjs",
+      "gitBlob": "9391f45a2859c4a9351272df4f3882b59c543209"
+    },
+    {
+      "path": "desktop/needs-windows/clinical-research/profile-schema-test.mjs",
+      "gitBlob": "fde4e83ccc09ee1f279b0cd6b7f6c957e17f700f"
+    },
+    {
+      "path": "desktop/needs-windows/clinical-research/profile-schema.mjs",
+      "gitBlob": "fef5d7a3a3e27215c6c25680cc19b103cca01cfd"
+    },
+    {
+      "path": "desktop/needs-windows/clinical-research/reconciliation-test.mjs",
+      "gitBlob": "bd1c2f0d08ce58686fe3e1f17b2c7fa36e47386c"
+    },
+    {
+      "path": "desktop/needs-windows/clinical-research/refeeding-cases.json",
+      "gitBlob": "1235e7b74af166ea01ba85a6ec486ce5971fc32f"
+    },
+    {
+      "path": "desktop/needs-windows/clinical-research/refeeding-core.mjs",
+      "gitBlob": "8b3d0658feff31717d6edda4d97a7cb5bbb96875"
+    },
+    {
+      "path": "desktop/needs-windows/clinical-research/refeeding-test.mjs",
+      "gitBlob": "bb9a56b7e7187ba7a4b667a473e072b63e86a6a2"
+    },
+    {
+      "path": "desktop/needs-windows/clinical-research/renal-acceptance.json",
+      "gitBlob": "931df0eec1c6a3d695e45825edb8d1070419af5b"
+    },
+    {
+      "path": "desktop/needs-windows/clinical-research/renal-core.mjs",
+      "gitBlob": "82103aded9ac12795318bdc76e97f2ba01a643cc"
+    },
+    {
+      "path": "desktop/needs-windows/clinical-research/renal-details.mjs",
+      "gitBlob": "c4bbd849489d1d622e6630e435c2a399aeb1fcb4"
+    },
+    {
+      "path": "desktop/needs-windows/clinical-research/renal-reconciliation.mjs",
+      "gitBlob": "f6640cd1d0db16423255f8ce8bf03f8b8be9fa78"
+    },
+    {
+      "path": "desktop/needs-windows/clinical-research/renal-test.mjs",
+      "gitBlob": "bc16f9f50bc0904f50e3ed7cf4a9de2133341cb7"
+    },
+    {
+      "path": "desktop/needs-windows/clinical-research/sarcopenia-cases.json",
+      "gitBlob": "8d7b43b445ead47cc1a4eabf177393d2814f7261"
+    },
+    {
+      "path": "desktop/needs-windows/clinical-research/sarcopenia-core.mjs",
+      "gitBlob": "47b460145066a25c7cd70934b0a551db4fdd1998"
+    },
+    {
+      "path": "desktop/needs-windows/clinical-research/sarcopenia-test.mjs",
+      "gitBlob": "cb0cd68456df208bf1444e47a0d9eeea10077e57"
+    },
+    {
+      "path": "desktop/needs-windows/clinical-research/unified-profile-cases.json",
+      "gitBlob": "a4d6d674480fff06a90c3f78cd16633cf7c3b8cb"
+    },
+    {
+      "path": "desktop/needs-windows/clinical-research/unified-profile-test.mjs",
+      "gitBlob": "ea502ee3e0fd8626dd182dcd2a5dbaa039c54878"
+    },
+    {
+      "path": "desktop/needs-windows/clinical-research/unified-profile.mjs",
+      "gitBlob": "f9695cc03c658ddb8b4bec6a7d999d8df2f0f044"
+    },
+    {
+      "path": "desktop/needs-windows/clinical-research/volume-core.mjs",
+      "gitBlob": "a0141b415ba154760f6c52c9675a00178070321e"
+    },
+    {
+      "path": "reference/clinical-research/clinical-case.mjs",
+      "gitBlob": "a6ccd885d4eef53bfe8335c88a2d6a068433a1d6"
+    },
+    {
+      "path": "reference/clinical-research/geriatric-core.mjs",
+      "gitBlob": "c9684a855b448d15cc7f4c1caa6017666f383e70"
+    },
+    {
+      "path": "reference/clinical-research/glim-core.mjs",
+      "gitBlob": "041ad318ebcb4825bcbd31a1e4ad225dbe461af6"
+    },
+    {
+      "path": "reference/clinical-research/healthy-core.mjs",
+      "gitBlob": "a3a2a2c19edeabad9d4bb47d9fd00d7188cfcf70"
+    },
+    {
+      "path": "reference/clinical-research/mass-core.mjs",
+      "gitBlob": "f9fe45bd7996ad9bc16d7196ff061c164ec6d398"
+    },
+    {
+      "path": "reference/clinical-research/profile-edit.mjs",
+      "gitBlob": "b926bbf73bb03ba467f7b03c62eff65158126fe3"
+    },
+    {
+      "path": "reference/clinical-research/refeeding-core.mjs",
+      "gitBlob": "8b3d0658feff31717d6edda4d97a7cb5bbb96875"
+    },
+    {
+      "path": "reference/clinical-research/renal-core.mjs",
+      "gitBlob": "9790630cdddf36a6e1460abd1c25b164779c7312"
+    },
+    {
+      "path": "reference/clinical-research/renal-details.mjs",
+      "gitBlob": "c4bbd849489d1d622e6630e435c2a399aeb1fcb4"
+    },
+    {
+      "path": "reference/clinical-research/sarcopenia-core.mjs",
+      "gitBlob": "47b460145066a25c7cd70934b0a551db4fdd1998"
+    },
+    {
+      "path": "reference/clinical-research/unified-profile.mjs",
+      "gitBlob": "a99ac665fa85700f79accbe26a8c153b8f993d43"
+    },
+    {
+      "path": "reference/clinical-research/volume-core.mjs",
+      "gitBlob": "a0141b415ba154760f6c52c9675a00178070321e"
+    }
+  ],
+  "verification": "65 original file Git blobs retained byte-for-byte; pre-import pattern scan for common credentials and direct identifier field names; not a comprehensive security or rights audit"
+}
