@@ -18,7 +18,9 @@
     },
     {
       "path": "desktop/needs-research-windows/VesninMed-Needs-Research.csproj",
-      "gitBlob": "319a8494580905d88409cc82bf2a897cb0a01cbb"
+      "gitBlob": "319a8494580905d88409cc82bf2a897cb0a01cbb",
+      "currentGitBlob": "528d4f4a09f272fa9f980ebb32bff65095e6ed13",
+      "changeReason": "0.8.8 joint-distribution candidate; preserve published 0.8.7; remove unused WebView2 WPF reference and test SDK pin, 2026-12-07"
     },
     {
       "path": "desktop/needs-research-windows/acceptance-invariants-test.mjs",

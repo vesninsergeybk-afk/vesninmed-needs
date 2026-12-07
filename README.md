@@ -16,13 +16,13 @@ Research software for nutritional requirements and reproducible calculation test
 
 ## Status and scope
 
-This independent research repository contains the 0.8.7 source snapshot, historical clinical reference implementations, test fixtures and a Windows acceptance workflow. Native acceptance and release publication are separate steps. No independent clinical validation has been completed. Do not use the software to prescribe treatment. Do not submit identifiable patient information in issues.
+This independent research repository contains the 0.8.7 source snapshot and its subsequent 0.8.8 joint-distribution candidate, historical clinical reference implementations, test fixtures and a Windows acceptance workflow. The 0.8.7 candidate passed the complete CI suite on 2026-12-07; see [acceptance record](docs/acceptance-2026-12-07.md). Version 0.8.8 is not an official release until separately accepted. Native acceptance and release publication are separate steps. No independent clinical validation has been completed. Do not use the software to prescribe treatment. Do not submit identifiable patient information in issues.
 
 Public web demonstration: https://vesninmed.ru/tools/needs/runtime/0.8.7/
 
 ## Воспроизводимость / Reproducibility
 
-Node.js 22; Playwright 1.58.2; .NET SDK 10 for Windows. See PROVENANCE.json for the imported blob identifiers and reference commit. The CI checks the current implementation against a frozen reference in the same JavaScript runtime. A new repository commit changes BUILD.commit; its HTML must not replace the already published immutable 0.8.7 web file.
+Node.js 22; Playwright 1.58.2; .NET SDK 10.0.404 pinned in global.json for Windows. See PROVENANCE.json for the imported blob identifiers and reference commit. The CI checks the current implementation against a frozen reference in the same JavaScript runtime. A new repository commit changes BUILD.commit; its HTML must not replace the already published immutable 0.8.7 web file.
 
 ```sh
 cd desktop/needs-research-windows

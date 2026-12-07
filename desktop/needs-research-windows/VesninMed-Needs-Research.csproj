@@ -7,7 +7,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <AssemblyName>VesninMed-Needs-Research</AssemblyName>
-    <Version>0.8.7</Version>
+    <Version>0.8.8</Version>
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
   </PropertyGroup>
   <ItemGroup>
@@ -15,4 +15,10 @@
     <EmbeddedResource Include="dist/VesninMed-Needs-$(Version)-Research.html" LogicalName="VesninMed.Needs.html" />
     <EmbeddedResource Include="release-contract-cases.json" LogicalName="VesninMed.Needs.release-contract-cases.json" />
   </ItemGroup>
+  <Target Name="RemoveUnusedWebView2WpfReference" BeforeTargets="ResolveAssemblyReferences"
+          Condition="'$(UseWindowsForms)' == 'true' and '$(UseWPF)' != 'true'">
+    <ItemGroup>
+      <Reference Remove="@(Reference)" Condition="'%(Reference.Filename)' == 'Microsoft.Web.WebView2.Wpf'" />
+    </ItemGroup>
+  </Target>
 </Project>

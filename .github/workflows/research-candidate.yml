@@ -6,9 +6,12 @@ on:
     paths:
       - 'desktop/**'
       - 'reference/**'
+      - 'global.json'
       - '.github/workflows/research-candidate.yml'
 permissions:
   contents: read
+env:
+  NEEDS_RELEASE_VERSION: '0.8.8'
 concurrency:
   group: research-candidate-${{ github.ref }}
   cancel-in-progress: false
@@ -25,7 +28,14 @@ jobs:
           node-version: '22'
       - uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: '10.0.x'
+          dotnet-version: '10.0.404'
+      - name: Verify SDK and release version
+        shell: pwsh
+        run: |
+          $actual = dotnet --version
+          if ($LASTEXITCODE -ne 0 -or $actual.Trim() -ne '10.0.404') { throw 'Incorrect SDK selected' }
+          [xml]$project = Get-Content desktop/needs-research-windows/VesninMed-Needs-Research.csproj -Raw
+          if ($project.Project.PropertyGroup.Version -ne $env:NEEDS_RELEASE_VERSION) { throw 'Release version mismatch' }
       - name: Verify imported provenance
         shell: pwsh
         run: |
@@ -66,7 +76,7 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'UI acceptance failed' }
       - name: Compile Windows candidate
         working-directory: desktop/needs-research-windows
-        run: dotnet publish VesninMed-Needs-Research.csproj -c Release -r win-x64 --self-contained true -o publish
+        run: dotnet publish VesninMed-Needs-Research.csproj -c Release -r win-x64 --self-contained true -o publish -warnaserror:MSB3277
       - name: Native tests, full payload integrity and release identity
         working-directory: desktop/needs-research-windows
         shell: pwsh
@@ -83,7 +93,7 @@ jobs:
             })
           }
           $before = ConvertTo-Json -InputObject @(Inventory) -Depth 4 -Compress
-          $html = 'dist/VesninMed-Needs-0.8.7-Research.html'
+          $html = "dist/VesninMed-Needs-$env:NEEDS_RELEASE_VERSION-Research.html"
           $hash = (Get-FileHash -LiteralPath $html -Algorithm SHA256).Hash.ToLowerInvariant()
           $exe = Resolve-Path 'publish/VesninMed-Needs-Research.exe'
           foreach ($test in @('--self-test','--update-self-test')) {
@@ -97,7 +107,7 @@ jobs:
             Remove-Item -LiteralPath $log
             if ($p.ExitCode -ne 0) { throw "Native test failed: $test" }
           }
-          foreach ($case in @(@{v='0.8.7';h=$hash;e=0},@{v='0.8.7.invalid';h=$hash;e=2},@{v='0.8.7';h=('0'*64);e=2})) {
+          foreach ($case in @(@{v=$env:NEEDS_RELEASE_VERSION;h=$hash;e=0},@{v="$env:NEEDS_RELEASE_VERSION.invalid";h=$hash;e=2},@{v=$env:NEEDS_RELEASE_VERSION;h=('0'*64);e=2})) {
             $p = Start-Process -FilePath $exe -ArgumentList @('--verify-release',$case.v,$case.h) -PassThru
             if (-not $p.WaitForExit(30000)) { $p.Kill(); throw 'Identity check timeout' }
             if ($p.ExitCode -ne $case.e) { throw 'Identity check failed' }
@@ -108,7 +118,7 @@ jobs:
           $assets = Get-Content obj/project.assets.json -Raw | ConvertFrom-Json -AsHashtable
           $passport = [ordered]@{
             schema=1; status='candidate_checks_passed'; scope='research candidate; not official release or clinical validation'
-            sourceCommit=$env:GITHUB_SHA; run=$env:GITHUB_RUN_ID; attempt=$env:GITHUB_RUN_ATTEMPT
+            sourceCommit=$env:GITHUB_SHA; run=$env:GITHUB_RUN_ID; attempt=$env:GITHUB_RUN_ATTEMPT; releaseVersion=$env:NEEDS_RELEASE_VERSION
             node=(node --version); npm=(npm --version); dotnet=(dotnet --version)
             playwright=(node -p "require('./node_modules/playwright/package.json').version")
             resolvedNuget=@($assets.libraries.Keys | Sort-Object); htmlSha256=$hash
@@ -126,6 +136,6 @@ jobs:
           name: research-candidate-windows-html
           path: |
             desktop/needs-research-windows/publish/
-            desktop/needs-research-windows/dist/VesninMed-Needs-0.8.7-Research.html
+            desktop/needs-research-windows/dist/VesninMed-Needs-${{ env.NEEDS_RELEASE_VERSION }}-Research.html
           if-no-files-found: error
           retention-days: 7
