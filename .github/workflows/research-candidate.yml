@@ -33,7 +33,8 @@ jobs:
           $r = Get-Content reference/reconciliation-provenance.json -Raw | ConvertFrom-Json
           foreach ($item in @($p.files) + @($r.files)) {
             $actual = git rev-parse "HEAD:$($item.path)"
-            if ($LASTEXITCODE -ne 0 -or $actual.Trim() -ne $item.gitBlob) { throw "Imported file differs: $($item.path)" }
+            $expected = if ($item.currentGitBlob) { $item.currentGitBlob } else { $item.gitBlob }
+            if ($LASTEXITCODE -ne 0 -or $actual.Trim() -ne $expected) { throw "Imported file differs: $($item.path)" }
           }
       - name: Clinical tests and same-runtime reference
         working-directory: desktop/needs-windows/clinical-research

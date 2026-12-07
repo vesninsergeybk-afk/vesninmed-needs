@@ -34,11 +34,15 @@
     },
     {
       "path": "desktop/needs-research-windows/build-snapshot-test.mjs",
-      "gitBlob": "5b204df665d6e81c4f75d97610d477d395a15894"
+      "gitBlob": "5b204df665d6e81c4f75d97610d477d395a15894",
+      "currentGitBlob": "afaa9e277a6d129a06cbfc1ad434e843a8fc6bc5",
+      "changeReason": "Windows 8.3 path alias and directory-junction containment fix, 2026-12-07"
     },
     {
       "path": "desktop/needs-research-windows/build-snapshot.mjs",
-      "gitBlob": "7ba2eae50c63e4b6afbdeb6672cba423e8c98688"
+      "gitBlob": "7ba2eae50c63e4b6afbdeb6672cba423e8c98688",
+      "currentGitBlob": "52f95f17c35909ad1672d4f524deb9d3225e1716",
+      "changeReason": "Windows 8.3 path alias and directory-junction containment fix, 2026-12-07"
     },
     {
       "path": "desktop/needs-research-windows/build.mjs",

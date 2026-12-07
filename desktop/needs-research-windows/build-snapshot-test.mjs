@@ -7,12 +7,20 @@ import {openBuildSnapshot} from './build-snapshot.mjs';
 const root=fs.mkdtempSync(path.join(os.tmpdir(),'needs-build-snapshot-'));
 const git=(...args)=>execFileSync('git',args,{cwd:root,stdio:['ignore','pipe','pipe'],encoding:'utf8'}).trim();
 const file=path.join(root,'rule.mjs');
+const alias=root+'-alias', outside=root+'-outside';
+const escape=path.join(root,'escape');
 try{
  git('init','-q');git('config','user.name','Synthetic fixture');git('config','user.email','fixture@example.invalid');git('config','core.autocrlf','false');
  fs.writeFileSync(file,'export const rule=1;\n');git('add','rule.mjs');git('commit','-qm','Initial fixture');
  const s=openBuildSnapshot(root);
  assert.equal(s.commit,git('rev-parse','HEAD'));
  assert.equal(s.text(file),'export const rule=1;\n');
+ fs.symlinkSync(root,alias,process.platform==='win32'?'junction':'dir');
+ assert.equal(openBuildSnapshot(alias).text(path.join(alias,'rule.mjs')),'export const rule=1;\n');
+ assert.equal(s.text(path.join(alias,'rule.mjs')),'export const rule=1;\n');
+ fs.mkdirSync(outside);fs.writeFileSync(path.join(outside,'rule.mjs'),'export const rule=1;\n');
+ fs.symlinkSync(outside,escape,process.platform==='win32'?'junction':'dir');
+ assert.throws(()=>s.read(path.join(escape,'rule.mjs')),/outside repository/);
  fs.writeFileSync(file,'export const rule=1;\r\n');assert.equal(s.text(file),'export const rule=1;\n');
  fs.writeFileSync(file,'export const rule=2;\n');assert.throws(()=>s.read(file),/differs from commit/);
  assert.equal(git('rev-parse','HEAD'),s.commit);assert.notEqual(fs.readFileSync(file,'utf8'),git('show','HEAD:rule.mjs')+'\n');
@@ -23,4 +31,4 @@ try{
  git('commit','-qm','Second fixture');assert.throws(()=>s.read(file),/differs from commit/);
  const next=openBuildSnapshot(root);assert.notEqual(next.commit,s.commit);assert.equal(next.text(file),'export const rule=2;\n');
  console.log('PASS: clean snapshot, CRLF, dirty and staged input rejection, untracked/outside rejection, immutable commit and new snapshot');
-}finally{fs.rmSync(root,{recursive:true,force:true});}
+}finally{fs.rmSync(alias,{force:true});fs.rmSync(root,{recursive:true,force:true});fs.rmSync(outside,{recursive:true,force:true});}
