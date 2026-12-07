@@ -1,0 +1,58 @@
+{
+  "sourceCommit": "809dd441233585423244ee2b4d9b06b6dd820030",
+  "scope": "Frozen pre-reconciliation-refactor baseline; structured validationIssues already present",
+  "files": [
+    {
+      "path": "reference/reconciliation/clinical-case.mjs",
+      "gitBlob": "a6ccd885d4eef53bfe8335c88a2d6a068433a1d6"
+    },
+    {
+      "path": "reference/reconciliation/geriatric-core.mjs",
+      "gitBlob": "c9684a855b448d15cc7f4c1caa6017666f383e70"
+    },
+    {
+      "path": "reference/reconciliation/glim-core.mjs",
+      "gitBlob": "041ad318ebcb4825bcbd31a1e4ad225dbe461af6"
+    },
+    {
+      "path": "reference/reconciliation/healthy-core.mjs",
+      "gitBlob": "a3a2a2c19edeabad9d4bb47d9fd00d7188cfcf70"
+    },
+    {
+      "path": "reference/reconciliation/mass-core.mjs",
+      "gitBlob": "f9fe45bd7996ad9bc16d7196ff061c164ec6d398"
+    },
+    {
+      "path": "reference/reconciliation/profile-edit.mjs",
+      "gitBlob": "9391f45a2859c4a9351272df4f3882b59c543209"
+    },
+    {
+      "path": "reference/reconciliation/profile-schema.mjs",
+      "gitBlob": "fef5d7a3a3e27215c6c25680cc19b103cca01cfd"
+    },
+    {
+      "path": "reference/reconciliation/refeeding-core.mjs",
+      "gitBlob": "8b3d0658feff31717d6edda4d97a7cb5bbb96875"
+    },
+    {
+      "path": "reference/reconciliation/renal-core.mjs",
+      "gitBlob": "9790630cdddf36a6e1460abd1c25b164779c7312"
+    },
+    {
+      "path": "reference/reconciliation/renal-details.mjs",
+      "gitBlob": "c4bbd849489d1d622e6630e435c2a399aeb1fcb4"
+    },
+    {
+      "path": "reference/reconciliation/sarcopenia-core.mjs",
+      "gitBlob": "47b460145066a25c7cd70934b0a551db4fdd1998"
+    },
+    {
+      "path": "reference/reconciliation/unified-profile.mjs",
+      "gitBlob": "3a47af24af68a6c8e077fb15a0154b90ecc6553d"
+    },
+    {
+      "path": "reference/reconciliation/volume-core.mjs",
+      "gitBlob": "a0141b415ba154760f6c52c9675a00178070321e"
+    }
+  ]
+}

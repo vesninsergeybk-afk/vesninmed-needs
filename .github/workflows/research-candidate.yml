@@ -30,7 +30,8 @@ jobs:
         shell: pwsh
         run: |
           $p = Get-Content PROVENANCE.json -Raw | ConvertFrom-Json
-          foreach ($item in $p.files) {
+          $r = Get-Content reference/reconciliation-provenance.json -Raw | ConvertFrom-Json
+          foreach ($item in @($p.files) + @($r.files)) {
             $actual = git rev-parse "HEAD:$($item.path)"
             if ($LASTEXITCODE -ne 0 -or $actual.Trim() -ne $item.gitBlob) { throw "Imported file differs: $($item.path)" }
           }
@@ -38,8 +39,13 @@ jobs:
         working-directory: desktop/needs-windows/clinical-research
         shell: pwsh
         run: |
-          $env:NEEDS_BASELINE_DIR = (Resolve-Path "$env:GITHUB_WORKSPACE/reference/clinical-research").Path
           foreach ($script in @('healthy-test','renal-test','refeeding-test','independent-criteria-test','clinical-case-test','glim-test','sarcopenia-test','unified-profile-test','profile-edit-test','profile-schema-test','reconciliation-test')) {
+            Remove-Item Env:NEEDS_BASELINE_DIR -ErrorAction SilentlyContinue
+            if ($script -eq 'profile-schema-test') {
+              $env:NEEDS_BASELINE_DIR = (Resolve-Path "$env:GITHUB_WORKSPACE/reference/clinical-research").Path
+            } elseif ($script -eq 'reconciliation-test') {
+              $env:NEEDS_BASELINE_DIR = (Resolve-Path "$env:GITHUB_WORKSPACE/reference/reconciliation").Path
+            }
             node "$script.mjs"
             if ($LASTEXITCODE -ne 0) { throw "Failed: $script" }
           }
